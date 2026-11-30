@@ -43,7 +43,7 @@ MODES.kart={
     ctx.fillStyle=th.ground;ctx.fillRect(0,0,W,H);
     // Bäume, Schilder am Rand
     for(let i=0;i<14;i++){const y=((i*90+off)%1260)-100,x=i%2?RL-70-(i*37)%140:RR+70+(i*53)%140;ctx.fillStyle='#0003';ctx.beginPath();ctx.ellipse(x+6,y+8,26,14,0,0,7);ctx.fill();ctx.fillStyle=th.tree;ctx.beginPath();ctx.arc(x,y,24,0,7);ctx.fill();ctx.fillStyle='#ffffff22';ctx.beginPath();ctx.arc(x-8,y-8,10,0,7);ctx.fill()}
-    const sy=((off*.999)%1600)-200;ctx.fillStyle='#1e6b3a';rr(RR+20,sy,150,54,6);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#fff';ctx.font='800 13px Nunito,sans-serif';ctx.textAlign='center';ctx.fillText('Kläranlage Much',RR+95,sy+22);ctx.fillText(Math.max(1,Math.ceil(G.time/4))+' km',RR+95,sy+42);
+    const sy=((off*.999)%1600)-200;ctx.fillStyle='#1e6b3a';rr(RR+20,sy,150,54,6);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#fff';ctx.font='800 13px Nunito,sans-serif';ctx.textAlign='center';ctx.fillText('Kläranlage Lehmbach',RR+95,sy+22);ctx.fillText(Math.max(1,Math.ceil(G.time/4))+' km',RR+95,sy+42);
     // Straße
     ctx.fillStyle='#4a4f54';ctx.fillRect(RL,0,RR-RL,H);ctx.fillStyle='#e8ecee';ctx.fillRect(RL,0,6,H);ctx.fillRect(RR-6,0,6,H);
     ctx.fillStyle='#ffcf1f';for(let l=1;l<4;l++){const x=RL+l*(RR-RL)/4;for(let y=(off%60)-60;y<H;y+=60)ctx.fillRect(x-3,y,6,30)}
@@ -71,5 +71,5 @@ MODES.kart={
     ctx.restore();ctx.globalAlpha=1;
     drawParts();drawWeather(th);
   },
-  hud(){return{label:'Bis zur Kläranlage Much',frac:1-G.time/G.L.time,good:1}}
+  hud(){return{label:'Bis zur Kläranlage Lehmbach',frac:1-G.time/G.L.time,good:1}}
 };

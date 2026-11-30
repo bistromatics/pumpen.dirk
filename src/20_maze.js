@@ -1,5 +1,5 @@
 /* ---------- Level 2: Labyrinth durchs Oberbergische ---------- */
-const CHESTS=[['Radevormwald',3,1],['Hückeswagen',8,1],['Wipperfürth',14,1],['Marienheide',17,3],['Lindlar',3,3],['Engelskirchen',4,5],['Gummersbach',19,5],['Wiehl',15,7],['Bergneustadt',21,7],['Reichshof',19,9],['Nümbrecht',10,9],['Waldbröl',5,9],['Morsbach',15,10]];
+const CHESTS=[['Kürten',3,1],['Dürscheid',8,1],['Lindlar',14,1],['Ründeroth',17,3],['Rösrath',3,3],['Donrath',4,5],['Wiehl',19,5],['Homburg-Bröl',15,7],['Eckenhagen',21,7],['Brüchermühle',19,9],['Much',10,9],['Seelscheid',5,9],['Winterscheid',15,10]];
 const MZ=["#######################",
 "#o.........#.........o#",
 "#.###.####.#.####.###.#",
@@ -43,7 +43,7 @@ MODES.maze={
     if(d.next&&d.dir&&d.next===opp[d.dir]&&d.p>0){const[dx,dy]=DIRS[d.dir];d.cx+=dx;d.cy+=dy;d.p=1-d.p;d.dir=d.next}
     this.step(d,6.5,dt,false,e=>{
       const key=e.cx+','+e.cy;
-      if(m.pel.has(key)){const n=m.pel.get(key);m.pel.delete(key);addPts(10);m.ate++;pop(MX+(e.cx+.5)*MC,MY+e.cy*MC,'Kläranlage '+n+' +10','#7dff9b',20);SFX.fix()}
+      if(m.pel.has(key)){const n=m.pel.get(key);m.pel.delete(key);addPts(10);m.ate++;pop(MX+(e.cx+.5)*MC,MY+e.cy*MC,'Kläranlage '+n+'! +10','#7dff9b',20);SFX.fix()}
       if(m.pow.delete(key)){m.fright=6;pop(MX+e.cx*MC,MY+e.cy*MC,'Spülpistole!','#8fd0ef',24);SFX.reload()}
       if(e.next&&mzOpen(e.cx+DIRS[e.next][0],e.cy+DIRS[e.next][1])){e.dir=e.next}
       else if(e.dir&&!mzOpen(e.cx+DIRS[e.dir][0],e.cy+DIRS[e.dir][1]))e.dir=null;
@@ -81,7 +81,7 @@ MODES.maze={
       else if(ch==='H'){ctx.fillStyle='#7a5a3a';ctx.fillRect(x,y,MC,MC)}
       else{ctx.fillStyle='#6b7177';ctx.fillRect(x,y,MC,MC);ctx.fillStyle='#e8e2c8';
         const h=mzOpen(c-1,r)||mzOpen(c+1,r),v=mzOpen(c,r-1)||mzOpen(c,r+1);if(h&&!v)ctx.fillRect(x+8,y+MC/2-1,MC-16,2);else if(v&&!h)ctx.fillRect(x+MC/2-1,y+8,2,MC-16)}}
-    ctx.fillStyle='#ffffffcc';ctx.font='400 22px "Lilita One",sans-serif';ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillText('Oberbergischer Kreis',MX,MY-10);
+    ctx.fillStyle='#ffffffcc';ctx.font='400 22px "Lilita One",sans-serif';ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillText('Unterwegs im Bergischen',MX,MY-10);
     for(const[k,n]of m.pel){const[c,r]=k.split(',').map(Number),x=MX+(c+.5)*MC,y=MY+(r+.5)*MC+Math.sin(tclock*3+c)*1.5;
       ctx.fillStyle='#0004';ctx.fillRect(x-12,y+7,26,4);ctx.fillStyle='#8a5a2b';rr(x-13,y-6,26,16,3);ctx.fill();ctx.fillStyle='#a8703a';rr(x-13,y-12,26,9,4);ctx.fill();
       ctx.fillStyle='#ffcf1f';ctx.fillRect(x-13,y-4,26,3);ctx.fillRect(x-2,y-5,4,6);ctx.fillStyle='#2f7fb5';ctx.beginPath();ctx.arc(x,y+4,3,0,7);ctx.fill();

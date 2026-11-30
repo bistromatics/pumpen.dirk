@@ -51,7 +51,7 @@ MODES.plat={
     for(const g of p.gas){const gy=g.y+Math.sin(tclock*1.5+g.ph)*50;ctx.fillStyle='#9acb6a88';for(let k=0;k<5;k++){ctx.beginPath();ctx.arc(g.x+Math.cos(k*1.3+tclock)*18,gy+Math.sin(k*1.7+tclock)*12,22,0,7);ctx.fill()}}
     // Hauptpumpe am Ende
     ctx.save();ctx.translate(PEND+30,PGY);ctx.scale(1.4,1.4);drawPump({x:0,y:0,s:1,broken:p.done?null:'gross',hp:6,t:3,rot:tclock*(p.done?9:1),shake:0,ok:0});ctx.restore();
-    ctx.fillStyle='#fff';ctx.font='800 15px Nunito,sans-serif';ctx.textAlign='center';ctx.fillText('Hauptpumpe Ehreshoven',PEND+30,PGY-200);
+    ctx.fillStyle='#fff';ctx.font='800 15px Nunito,sans-serif';ctx.textAlign='center';ctx.fillText('Hauptpumpe Engelskirchen',PEND+30,PGY-200);
     if(G.inv>0&&Math.sin(tclock*30)>0)ctx.globalAlpha=.4;
     drawDirkS(p.x,p.y,.62,{face:p.face,run:p.on&&Math.abs(p.vx)>30?p.run:0});ctx.globalAlpha=1;
     drawParts();

@@ -80,16 +80,16 @@ ol.hslist .l{font-size:13px;opacity:.7;margin-left:6px}
     <div class="box">
       <h2>So geht's</h2>
       <ul class="how">
-        <li><b>1 Büchel:</b> Pumpen-Schießbude. Kaputte Pumpen antippen, Dichtungen im Werkzeugkasten nachfüllen.</li>
-        <li><b>2 Winterscheid:</b> Labyrinth durchs Oberbergische. Alle 13 Kläranlagen-Truhen einsammeln, Ratten meiden.</li>
-        <li><b>3 Schönenthal:</b> Leitern hoch zum Schieber, über rollende Schlammfässer springen.</li>
-        <li><b>4 Marienheide-Nord:</b> Rennfahrt zum nächsten Notfall. Kollegen überholen, Hindernisse umfahren.</li>
-        <li><b>5 Much:</b> Der Spülschlauch wird länger mit jedem abgedichteten Leck.</li>
-        <li><b>6 Lindlar:</b> Die Schlamm-Invasion mit dem Hochdruckreiniger aufhalten.</li>
-        <li><b>7 Wiehl:</b> Drei gewinnt mit Ersatzteilen.</li>
-        <li><b>8 Rösrath:</b> Dirks Lager aufräumen. Kisten zu vollen Reihen stapeln, dann wandern sie ins Regal. Weggeworfen wird nichts!</li>
-        <li><b>9 Donrath:</b> Über Straße und Klärbecken zu den kaputten Pumpen hüpfen.</li>
-        <li><b>10 Ehreshoven:</b> Jump-and-Run-Finale zur Hauptpumpe.</li>
+        <li><b>1 Büchel</b> (wie Büchse): Pumpen-Schießbude. Kaputte Pumpen antippen, Dichtungen im Werkzeugkasten nachfüllen.</li>
+        <li><b>2 Krummenohl</b> (krumme Wege): Labyrinth durchs Bergische. 13 Truhen mit echten Aggerverband-Kläranlagen einsammeln, Ratten meiden.</li>
+        <li><b>3 Hillesheim</b> (Hill wie Hügel): Leitern hoch zum Schieber, über rollende Schlammfässer springen.</li>
+        <li><b>4 Brenzingen</b> (brenzlig!): Rennfahrt zum nächsten Notfall. Kollegen überholen, Hindernisse umfahren.</li>
+        <li><b>5 Lehmbach</b> (schlängelt sich): Der Spülschlauch wird länger mit jedem abgedichteten Leck.</li>
+        <li><b>6 Overath</b> (von oben): Die Schlamm-Invasion mit dem Hochdruckreiniger aufhalten.</li>
+        <li><b>7 Bruch</b> (Ersatzteile tauschen): Drei gewinnt mit Ersatzteilen.</li>
+        <li><b>8 Schönenthal</b> (schön ordentlich): Dirks Lager aufräumen. Kisten zu vollen Reihen stapeln, dann wandern sie ins Regal. Weggeworfen wird nichts!</li>
+        <li><b>9 Ufersmühle</b> (ans andere Ufer): Über Straße und Klärbecken zu den kaputten Pumpen hüpfen.</li>
+        <li><b>10 Engelskirchen</b> (Finale): Jump-and-Run-Finale zur Hauptpumpe.</li>
         <li>Punkte: 10 pro Reparatur oder Treffer, 100 für Gummientchen. Steuerung per Tippen, Wischen und Knöpfen auf dem Handy oder mit Pfeiltasten und Leertaste.</li>
       </ul>
     </div>
@@ -287,26 +287,26 @@ function drawBlob(x,y,r,col='#6b5a2e'){const w=Math.sin(tclock*6+x)*2;ctx.fillSt
 const MODES={};
 const DIRKX=58;
 const LEVELS=[
- {mode:'pump',name:'Kläranlage Büchel',sub:'Ruppichteroth · Pumpen-Schießbude',th:'tag',pumps:4,time:40,iv:[1.6,2.6],max:3,leak:4.2,w:{leck:.8,motor:.2},
+ {mode:'pump',name:'Kläranlage Büchel',sub:'Büchel wie Büchse: die Pumpen-Schießbude',th:'tag',pumps:4,time:40,iv:[1.6,2.6],max:3,leak:4.2,w:{leck:.8,motor:.2},
   tip:'Tippe auf Pumpen mit rotem Warnlicht. Werkzeugkasten oder Leertaste füllt Dichtungen nach.',
   sc:{basins:[R(250,265,140,28),R(650,262,120,25)],bld:[['haus',430]],trees:[40,95,800,850,905],hill:[16,1]}},
- {mode:'maze',name:'Kläranlage Winterscheid',sub:'Labyrinth durchs Oberbergische',th:'frueh',time:90,
-  tip:'Sammle die Kläranlagen-Truhen in allen 13 Orten ein. Tippe in die Richtung oder wische (Pfeiltasten gehen auch). Ratten meiden, mit der Spülpistole kannst du sie wegspülen!'},
- {mode:'climb',name:'Kläranlage Schönenthal',sub:'Hoch zum Schieber, den Fässern ausweichen',th:'hitze',time:75,
+ {mode:'maze',name:'Kläranlage Krummenohl',sub:'Krumme Wege: das Labyrinth durchs Bergische',th:'frueh',time:90,
+  tip:'Sammle alle 13 Kläranlagen-Truhen ein. Tippe in die Richtung oder wische (Pfeiltasten gehen auch). Ratten meiden, mit der Spülpistole kannst du sie wegspülen!'},
+ {mode:'climb',name:'Kläranlage Hillesheim',sub:'Hill wie Hügel: hoch zum Schieber',th:'hitze',time:75,
   tip:'Laufen mit links/rechts, Leitern mit hoch/runter, springen mit dem Sprung-Knopf (Leertaste). Oben den Schieber zudrehen!'},
- {mode:'kart',name:'Kläranlage Marienheide-Nord',sub:'Mit Vollgas zum nächsten Notfall',th:'herbst',time:45,
+ {mode:'kart',name:'Kläranlage Brenzingen',sub:'Brenzlig! Mit Vollgas zum nächsten Notfall',th:'herbst',time:45,
   tip:'Lenken mit links/rechts oder mit dem Finger ziehen. Kollegen überholen, Hindernissen ausweichen!'},
- {mode:'snake',name:'Kläranlage Much',sub:'Der Spülschlauch',th:'abend',time:75,goal:12,
+ {mode:'snake',name:'Kläranlage Lehmbach',sub:'Der Spülschlauch schlängelt sich wie ein Bach',th:'abend',time:75,goal:12,
   tip:'Steuere den Schlauch zu den Lecks (Pfeile, Wischen oder Knöpfe). Nicht gegen Wand oder Schlauch fahren!'},
- {mode:'shoot',name:'Kläranlage Lindlar',sub:'Die Schlamm-Invasion',th:'nacht',time:70,
+ {mode:'shoot',name:'Kläranlage Overath',sub:'Von oben: die Schlamm-Invasion',th:'nacht',time:70,
   tip:'Bewegen mit links/rechts oder Finger ziehen. Dirks Hochdruckreiniger spritzt von allein. Halte die Schlammmonster auf!'},
- {mode:'match',name:'Kläranlage Wiehl',sub:'Drei gewinnt im Schnee',th:'schnee',time:80,goal:15,
+ {mode:'match',name:'Kläranlage Bruch',sub:'Bruch? Drei gewinnt mit Ersatzteilen',th:'schnee',time:80,goal:15,
   tip:'Tausche zwei benachbarte Ersatzteile (antippen oder wischen). Drei gleiche in einer Reihe reparieren eine Pumpe. Fünf in einer Reihe: Superkombi!'},
- {mode:'blocks',name:'Kläranlage Rösrath',sub:'Dirks Lager aufräumen',th:'regen',time:150,goal:6,
+ {mode:'blocks',name:'Kläranlage Schönenthal',sub:'Schön ordentlich: Dirks Lager aufräumen',th:'regen',time:150,goal:6,
   tip:'Dirk wirft nichts weg! Staple die Kisten zu vollen Reihen, dann sortiert er sie ins Regal. Links/rechts schieben, „Drehen“ (Pfeil hoch), runter schneller, „Abstellen“ (Leertaste) setzt die Kiste ab.'},
- {mode:'cross',name:'Kläranlage Donrath',sub:'Lohmar · Quer übers Gelände',th:'nacht',time:80,goal:3,
+ {mode:'cross',name:'Kläranlage Ufersmühle',sub:'Ab ans andere Ufer!',th:'nacht',time:80,goal:3,
   tip:'Tippe in die Richtung, in die Dirk hüpfen soll (oder Pfeiltasten). Über die Straße, dann auf Schwimmern übers Becken!'},
- {mode:'plat',name:'Kläranlage Ehreshoven',sub:'Engelskirchen · das große Finale',th:'sturm',time:110,
+ {mode:'plat',name:'Kläranlage Engelskirchen',sub:'Das große Finale, danach wartet der Ruhestand',th:'sturm',time:110,
   tip:'Links/rechts laufen, springen mit Sprung-Knopf (Leertaste). Auf Ratten springen, Schlammgruben meiden, ganz rechts wartet die Hauptpumpe!'}
 ].map(L=>({drain:4,seals:10,reloadT:.7,rat:1,...L,th:TH[L.th]}));
 
@@ -475,7 +475,7 @@ MODES.pump={init:pumpInit,update:pumpUpdate,draw:pumpDraw,down:pumpDown,move:p=>
   hud:()=>({label:'Überlauf-Pegel',frac:G.over/100}),survive:true};
 
 /* ---------- Level 2: Labyrinth durchs Oberbergische ---------- */
-const CHESTS=[['Radevormwald',3,1],['Hückeswagen',8,1],['Wipperfürth',14,1],['Marienheide',17,3],['Lindlar',3,3],['Engelskirchen',4,5],['Gummersbach',19,5],['Wiehl',15,7],['Bergneustadt',21,7],['Reichshof',19,9],['Nümbrecht',10,9],['Waldbröl',5,9],['Morsbach',15,10]];
+const CHESTS=[['Kürten',3,1],['Dürscheid',8,1],['Lindlar',14,1],['Ründeroth',17,3],['Rösrath',3,3],['Donrath',4,5],['Wiehl',19,5],['Homburg-Bröl',15,7],['Eckenhagen',21,7],['Brüchermühle',19,9],['Much',10,9],['Seelscheid',5,9],['Winterscheid',15,10]];
 const MZ=["#######################",
 "#o.........#.........o#",
 "#.###.####.#.####.###.#",
@@ -519,7 +519,7 @@ MODES.maze={
     if(d.next&&d.dir&&d.next===opp[d.dir]&&d.p>0){const[dx,dy]=DIRS[d.dir];d.cx+=dx;d.cy+=dy;d.p=1-d.p;d.dir=d.next}
     this.step(d,6.5,dt,false,e=>{
       const key=e.cx+','+e.cy;
-      if(m.pel.has(key)){const n=m.pel.get(key);m.pel.delete(key);addPts(10);m.ate++;pop(MX+(e.cx+.5)*MC,MY+e.cy*MC,'Kläranlage '+n+' +10','#7dff9b',20);SFX.fix()}
+      if(m.pel.has(key)){const n=m.pel.get(key);m.pel.delete(key);addPts(10);m.ate++;pop(MX+(e.cx+.5)*MC,MY+e.cy*MC,'Kläranlage '+n+'! +10','#7dff9b',20);SFX.fix()}
       if(m.pow.delete(key)){m.fright=6;pop(MX+e.cx*MC,MY+e.cy*MC,'Spülpistole!','#8fd0ef',24);SFX.reload()}
       if(e.next&&mzOpen(e.cx+DIRS[e.next][0],e.cy+DIRS[e.next][1])){e.dir=e.next}
       else if(e.dir&&!mzOpen(e.cx+DIRS[e.dir][0],e.cy+DIRS[e.dir][1]))e.dir=null;
@@ -557,7 +557,7 @@ MODES.maze={
       else if(ch==='H'){ctx.fillStyle='#7a5a3a';ctx.fillRect(x,y,MC,MC)}
       else{ctx.fillStyle='#6b7177';ctx.fillRect(x,y,MC,MC);ctx.fillStyle='#e8e2c8';
         const h=mzOpen(c-1,r)||mzOpen(c+1,r),v=mzOpen(c,r-1)||mzOpen(c,r+1);if(h&&!v)ctx.fillRect(x+8,y+MC/2-1,MC-16,2);else if(v&&!h)ctx.fillRect(x+MC/2-1,y+8,2,MC-16)}}
-    ctx.fillStyle='#ffffffcc';ctx.font='400 22px "Lilita One",sans-serif';ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillText('Oberbergischer Kreis',MX,MY-10);
+    ctx.fillStyle='#ffffffcc';ctx.font='400 22px "Lilita One",sans-serif';ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillText('Unterwegs im Bergischen',MX,MY-10);
     for(const[k,n]of m.pel){const[c,r]=k.split(',').map(Number),x=MX+(c+.5)*MC,y=MY+(r+.5)*MC+Math.sin(tclock*3+c)*1.5;
       ctx.fillStyle='#0004';ctx.fillRect(x-12,y+7,26,4);ctx.fillStyle='#8a5a2b';rr(x-13,y-6,26,16,3);ctx.fill();ctx.fillStyle='#a8703a';rr(x-13,y-12,26,9,4);ctx.fill();
       ctx.fillStyle='#ffcf1f';ctx.fillRect(x-13,y-4,26,3);ctx.fillRect(x-2,y-5,4,6);ctx.fillStyle='#2f7fb5';ctx.beginPath();ctx.arc(x,y+4,3,0,7);ctx.fill();
@@ -684,7 +684,7 @@ MODES.kart={
     ctx.fillStyle=th.ground;ctx.fillRect(0,0,W,H);
     // Bäume, Schilder am Rand
     for(let i=0;i<14;i++){const y=((i*90+off)%1260)-100,x=i%2?RL-70-(i*37)%140:RR+70+(i*53)%140;ctx.fillStyle='#0003';ctx.beginPath();ctx.ellipse(x+6,y+8,26,14,0,0,7);ctx.fill();ctx.fillStyle=th.tree;ctx.beginPath();ctx.arc(x,y,24,0,7);ctx.fill();ctx.fillStyle='#ffffff22';ctx.beginPath();ctx.arc(x-8,y-8,10,0,7);ctx.fill()}
-    const sy=((off*.999)%1600)-200;ctx.fillStyle='#1e6b3a';rr(RR+20,sy,150,54,6);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#fff';ctx.font='800 13px Nunito,sans-serif';ctx.textAlign='center';ctx.fillText('Kläranlage Much',RR+95,sy+22);ctx.fillText(Math.max(1,Math.ceil(G.time/4))+' km',RR+95,sy+42);
+    const sy=((off*.999)%1600)-200;ctx.fillStyle='#1e6b3a';rr(RR+20,sy,150,54,6);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#fff';ctx.font='800 13px Nunito,sans-serif';ctx.textAlign='center';ctx.fillText('Kläranlage Lehmbach',RR+95,sy+22);ctx.fillText(Math.max(1,Math.ceil(G.time/4))+' km',RR+95,sy+42);
     // Straße
     ctx.fillStyle='#4a4f54';ctx.fillRect(RL,0,RR-RL,H);ctx.fillStyle='#e8ecee';ctx.fillRect(RL,0,6,H);ctx.fillRect(RR-6,0,6,H);
     ctx.fillStyle='#ffcf1f';for(let l=1;l<4;l++){const x=RL+l*(RR-RL)/4;for(let y=(off%60)-60;y<H;y+=60)ctx.fillRect(x-3,y,6,30)}
@@ -712,7 +712,7 @@ MODES.kart={
     ctx.restore();ctx.globalAlpha=1;
     drawParts();drawWeather(th);
   },
-  hud(){return{label:'Bis zur Kläranlage Much',frac:1-G.time/G.L.time,good:1}}
+  hud(){return{label:'Bis zur Kläranlage Lehmbach',frac:1-G.time/G.L.time,good:1}}
 };
 
 /* ---------- Level 5: Der Spülschlauch ---------- */
@@ -1052,7 +1052,7 @@ MODES.plat={
     for(const g of p.gas){const gy=g.y+Math.sin(tclock*1.5+g.ph)*50;ctx.fillStyle='#9acb6a88';for(let k=0;k<5;k++){ctx.beginPath();ctx.arc(g.x+Math.cos(k*1.3+tclock)*18,gy+Math.sin(k*1.7+tclock)*12,22,0,7);ctx.fill()}}
     // Hauptpumpe am Ende
     ctx.save();ctx.translate(PEND+30,PGY);ctx.scale(1.4,1.4);drawPump({x:0,y:0,s:1,broken:p.done?null:'gross',hp:6,t:3,rot:tclock*(p.done?9:1),shake:0,ok:0});ctx.restore();
-    ctx.fillStyle='#fff';ctx.font='800 15px Nunito,sans-serif';ctx.textAlign='center';ctx.fillText('Hauptpumpe Ehreshoven',PEND+30,PGY-200);
+    ctx.fillStyle='#fff';ctx.font='800 15px Nunito,sans-serif';ctx.textAlign='center';ctx.fillText('Hauptpumpe Engelskirchen',PEND+30,PGY-200);
     if(G.inv>0&&Math.sin(tclock*30)>0)ctx.globalAlpha=.4;
     drawDirkS(p.x,p.y,.62,{face:p.face,run:p.on&&Math.abs(p.vx)>30?p.run:0});ctx.globalAlpha=1;
     drawParts();
