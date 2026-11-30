@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dirk und die Pumpen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kräftig, fröhlich, Feierabend-Arcade mit Werkstatt-Humor
+   IDEA: ein Schaltschrank im Klärwerk: das Spiel ist der Monitor, die Bedienelemente sind Warnschild-Gelb
+   PICTURE: das Spielfeld selbst: Klärbecken, Faulturm, Pumpen, Dirk auf dem Laufsteg
+   COLOUR and TYPE: Schiefer-Petrol als Gehäuse, Sicherheitsgelb als Akzent, Pumpenblau; Lilita One + Nunito
+   LAYOUT: kleiner Titel, darunter das große Spielfeld, darunter Anleitung und Bestenliste */
+:root{color-scheme:light dark;--bg:light-dark(#dfe7e9,#0f2329);--panel:light-dark(#ffffff,#16323a);--ink:light-dark(#12262c,#eaf3f4);--mute:light-dark(#4d6268,#a9bfc3);--yel:#ffcf1f;--yel-ink:#1b1b10;--house:#173a44;--line:light-dark(#c4d2d5,#2a4b54)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(3vw,12px);padding-top:max(10px,env(safe-area-inset-top))}
+h1{font:400 clamp(22px,3.2vw,32px)/1.05 "Lilita One",sans-serif;margin:0;letter-spacing:.01em}
+h1 span{color:#2f7fb5}
+.tools{display:flex;gap:8px}
+button{font:800 16px Nunito,sans-serif;border:0;border-radius:12px;min-height:44px;padding:0 18px;cursor:pointer;background:var(--yel);color:var(--yel-ink);box-shadow:0 3px 0 #b38b00}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #b38b00}
+button:focus-visible,input:focus-visible{outline:3px solid #2f7fb5;outline-offset:2px}
+button.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.wrap{padding:0 max(3vw,8px)}
+.stage{position:relative;width:100%;max-width:1400px;margin:0 auto;height:max(260px,min(56.25vw,calc(100svh - 70px),787px));background:var(--house);border-radius:16px;overflow:hidden;box-shadow:0 0 0 6px #10292f,0 12px 30px #0005;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage:fullscreen{border-radius:0;height:100%;max-width:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+.ov{position:absolute;inset:0;display:none;place-items:center;padding:14px;background:#0b1e24cc;overflow:auto;color:#eef6f7}
+.ov.on{display:grid}
+.card{width:min(560px,100%);background:#16323a;border-radius:18px;padding:clamp(16px,3vw,28px);box-shadow:0 0 0 3px var(--yel),0 10px 30px #0008}
+.card h2{font:400 clamp(26px,4vw,42px)/1.05 "Lilita One",sans-serif;margin:0 0 8px;color:var(--yel);text-wrap:balance}
+.card p{margin:0 0 12px;color:#cfe0e3}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+label{font-weight:800}
+input{font:700 16px Nunito,sans-serif;min-height:44px;border-radius:12px;border:2px solid #3d6570;background:#0f2329;color:#fff;padding:0 12px;flex:1 1 180px}
+.stats{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;margin:6px 0 4px;font-size:17px}
+.stats b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big{font:400 clamp(34px,6vw,56px)/1 "Lilita One",sans-serif;color:#fff}
+.note{font-size:14px;color:#a9c4c9}
+.below{max-width:1400px;margin:22px auto 40px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px}
+.box{background:var(--panel);border-radius:16px;padding:18px 20px;border:1px solid var(--line)}
+.box h2{font:400 24px/1.1 "Lilita One",sans-serif;margin:0 0 10px}
+.how{margin:0;padding-left:20px;color:var(--ink)}.how li{margin:4px 0}
+ol.hslist{margin:0;padding:0;list-style:none;counter-reset:r}
+ol.hslist li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:8px;padding:6px 0;border-bottom:1px solid #8aa3a833;counter-increment:r;align-items:baseline}
+ol.hslist li::before{content:counter(r) ".";font-weight:800;color:#2f7fb5}
+ol.hslist li:nth-child(1)::before{color:#e0a800}
+ol.hslist .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ol.hslist .s{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+ol.hslist .l{font-size:13px;opacity:.7;margin-left:6px}
+.ov ol.hslist li{border-color:#ffffff22}
+.empty{color:var(--mute);font-size:15px}
+.rot{display:none;text-align:center;font-weight:800;color:var(--mute);padding:8px;font-size:14px}
+@media (orientation:portrait) and (max-width:700px){.rot{display:block}}
+@media(max-width:760px){.below{grid-template-columns:minmax(0,1fr)}}
+.lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.lvb{color:#eef6f7!important;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:8px 12px;min-height:56px;font-size:15px;line-height:1.2}
+.lvb b{color:#ffcf1f;margin-right:4px}.lvb small{font-weight:600;color:#a9c4c9;font-size:13px;margin-top:2px}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Dirk <span>und die Pumpen</span></h1>
+  <div class="tools">
+    <button class="ghost" id="mute" aria-label="Ton an oder aus">Ton an</button>
+    <button class="ghost" id="fs">Vollbild</button>
+  </div>
+</header>
+<div class="wrap">
+  <div class="rot">Tipp: Handy quer halten, dann wird das Spielfeld größer.</div>
+  <div class="stage" id="stage">
+    <canvas id="cv" aria-label="Spielfeld: Kläranlage mit Pumpen"></canvas>
+    <div class="ov on" id="ov"></div>
+  </div>
+  <div class="below">
+    <div class="box">
+      <h2>So geht's</h2>
+      <ul class="how">
+        <li><b>1 Büchel:</b> Pumpen-Schießbude. Kaputte Pumpen antippen, Dichtungen im Werkzeugkasten nachfüllen.</li>
+        <li><b>2 Winterscheid:</b> Labyrinth durchs Oberbergische. Alle 13 Kläranlagen-Truhen einsammeln, Ratten meiden.</li>
+        <li><b>3 Schönenthal:</b> Leitern hoch zum Schieber, über rollende Schlammfässer springen.</li>
+        <li><b>4 Marienheide-Nord:</b> Rennfahrt zum nächsten Notfall. Kollegen überholen, Hindernisse umfahren.</li>
+        <li><b>5 Much:</b> Der Spülschlauch wird länger mit jedem abgedichteten Leck.</li>
+        <li><b>6 Lindlar:</b> Die Schlamm-Invasion mit dem Hochdruckreiniger aufhalten.</li>
+        <li><b>7 Wiehl:</b> Drei gewinnt mit Ersatzteilen.</li>
+        <li><b>8 Rösrath:</b> Fallende Betonteile zu vollen Reihen stapeln.</li>
+        <li><b>9 Donrath:</b> Über Straße und Klärbecken zu den kaputten Pumpen hüpfen.</li>
+        <li><b>10 Ehreshoven:</b> Jump-and-Run-Finale zur Hauptpumpe.</li>
+        <li>Punkte: 10 pro Reparatur oder Treffer, 100 für Gummientchen. Steuerung per Tippen, Wischen und Knöpfen auf dem Handy oder mit Pfeiltasten und Leertaste.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>Bestenliste</h2>
+      <p class="empty" id="hsState">Bestenliste wird geladen …</p>
+      <ol class="hslist"></ol>
+    </div>
+  </div>
+</div>
