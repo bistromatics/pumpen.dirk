@@ -87,7 +87,7 @@ ol.hslist .l{font-size:13px;opacity:.7;margin-left:6px}
         <li><b>5 Much:</b> Der Spülschlauch wird länger mit jedem abgedichteten Leck.</li>
         <li><b>6 Lindlar:</b> Die Schlamm-Invasion mit dem Hochdruckreiniger aufhalten.</li>
         <li><b>7 Wiehl:</b> Drei gewinnt mit Ersatzteilen.</li>
-        <li><b>8 Rösrath:</b> Fallende Betonteile zu vollen Reihen stapeln.</li>
+        <li><b>8 Rösrath:</b> Dirks Lager aufräumen. Kisten zu vollen Reihen stapeln, dann wandern sie ins Regal. Weggeworfen wird nichts!</li>
         <li><b>9 Donrath:</b> Über Straße und Klärbecken zu den kaputten Pumpen hüpfen.</li>
         <li><b>10 Ehreshoven:</b> Jump-and-Run-Finale zur Hauptpumpe.</li>
         <li>Punkte: 10 pro Reparatur oder Treffer, 100 für Gummientchen. Steuerung per Tippen, Wischen und Knöpfen auf dem Handy oder mit Pfeiltasten und Leertaste.</li>
@@ -302,8 +302,8 @@ const LEVELS=[
   tip:'Bewegen mit links/rechts oder Finger ziehen. Dirks Hochdruckreiniger spritzt von allein. Halte die Schlammmonster auf!'},
  {mode:'match',name:'Kläranlage Wiehl',sub:'Drei gewinnt im Schnee',th:'schnee',time:80,goal:15,
   tip:'Tausche zwei benachbarte Ersatzteile (antippen oder wischen). Drei gleiche in einer Reihe reparieren eine Pumpe. Fünf in einer Reihe: Superkombi!'},
- {mode:'blocks',name:'Kläranlage Rösrath',sub:'Betonteile stapeln',th:'regen',time:150,goal:6,
-  tip:'Volle Reihen dichten das Becken ab. Links/rechts schieben, „Drehen“ (Pfeil hoch), runter beschleunigt, Leertaste lässt fallen.'},
+ {mode:'blocks',name:'Kläranlage Rösrath',sub:'Dirks Lager aufräumen',th:'regen',time:150,goal:6,
+  tip:'Dirk wirft nichts weg! Staple die Kisten zu vollen Reihen, dann sortiert er sie ins Regal. Links/rechts schieben, „Drehen“ (Pfeil hoch), runter schneller, „Abstellen“ (Leertaste) setzt die Kiste ab.'},
  {mode:'cross',name:'Kläranlage Donrath',sub:'Lohmar · Quer übers Gelände',th:'nacht',time:80,goal:3,
   tip:'Tippe in die Richtung, in die Dirk hüpfen soll (oder Pfeiltasten). Über die Straße, dann auf Schwimmern übers Becken!'},
  {mode:'plat',name:'Kläranlage Ehreshoven',sub:'Engelskirchen · das große Finale',th:'sturm',time:110,
@@ -889,15 +889,15 @@ MODES.match={
   hud(){return{label:'Pumpen repariert',frac:G.mt.got/G.L.goal,good:1,text:G.mt.got+' / '+G.L.goal}}
 };
 
-/* ---------- Level 8: Betonteile stapeln ---------- */
+/* ---------- Level 8: Dirks Lager aufräumen ---------- */
 const BW=10,BH=18,BC=25,BX=355,BY=80;
 const SHAPES=[[[0,1],[1,1],[2,1],[3,1]],[[0,0],[1,0],[0,1],[1,1]],[[1,0],[0,1],[1,1],[2,1]],[[0,0],[0,1],[1,1],[2,1]],[[2,0],[0,1],[1,1],[2,1]],[[1,0],[2,0],[0,1],[1,1]],[[0,0],[1,0],[1,1],[2,1]]];
 const BCOL=['#2f7fb5','#ffcf1f','#8a6a9e','#c8322b','#d2772a','#6fbf73','#9aa4aa'];
 MODES.blocks={
-  btns:['left','right','up','down','a'],aLabel:'Fallen',
+  btns:['left','right','up','down','a'],aLabel:'Abstellen',
   init(){const b={grid:Array.from({length:BH},()=>Array(BW).fill(-1)),lines:0,acc:0,rep:0,bag:[]};G.bl=b;b.next=this.rand();this.spawn()},
   rand(){const b=G.bl;if(!b.bag.length)b.bag=[0,1,2,3,4,5,6].sort(()=>Math.random()-.5);return b.bag.pop()},
-  spawn(){const b=G.bl;b.cur={t:b.next,cells:SHAPES[b.next].map(c=>[...c]),x:3,y:0};b.next=this.rand();if(this.hit(b.cur.cells,b.cur.x,b.cur.y))lose('Das Becken ist bis oben voll.')},
+  spawn(){const b=G.bl;b.cur={t:b.next,cells:SHAPES[b.next].map(c=>[...c]),x:3,y:0};b.next=this.rand();if(this.hit(b.cur.cells,b.cur.x,b.cur.y))lose('Das Lager quillt über.')},
   hit(cells,x,y){const g=G.bl.grid;return cells.some(([cx,cy])=>{const gx=x+cx,gy=y+cy;return gx<0||gx>=BW||gy>=BH||(gy>=0&&g[gy][gx]>=0)})},
   rot(){const c=G.bl.cur;if(c.t===1)return;const n=Math.max(...c.cells.map(p=>Math.max(p[0],p[1])))+1;const r=c.cells.map(([x,y])=>[n-1-y,x]);
     for(const k of[0,-1,1,-2,2])if(!this.hit(r,c.x+k,c.y)){c.cells=r;c.x+=k;beep(700,.03,'square',.03);return}},
@@ -905,32 +905,39 @@ MODES.blocks={
   drop(){const c=G.bl.cur;while(!this.hit(c.cells,c.x,c.y+1))c.y++;this.lock()},
   press(id){const b=G.bl;if(id==='left'){this.shift(-1);b.rep=-.18}if(id==='right'){this.shift(1);b.rep=-.18}if(id==='up')this.rot();if(id==='a')this.drop()},
   down(p){if(p.x>BX&&p.x<BX+BW*BC&&p.y>BY&&p.y<BY+BH*BC)this.rot()},
-  lock(){const b=G.bl,c=b.cur;for(const[cx,cy]of c.cells){if(c.y+cy<0){lose('Das Becken ist bis oben voll.');return}b.grid[c.y+cy][c.x+cx]=c.t}
+  lock(){const b=G.bl,c=b.cur;for(const[cx,cy]of c.cells){if(c.y+cy<0){lose('Das Lager quillt über.');return}b.grid[c.y+cy][c.x+cx]=c.t}
     beep(160,.06,'square',.04);
     const full=[];b.grid.forEach((row,i)=>{if(row.every(v=>v>=0))full.push(i)});
-    if(full.length){for(const i of full){b.grid.splice(i,1);b.grid.unshift(Array(BW).fill(-1));for(let k=0;k<12;k++)G.parts.push({x:BX+rnd(0,BW*BC),y:BY+i*BC+13,vx:rnd(-150,150),vy:-rnd(60,200),g:500,life:.8,col:'#cfd6da',r:rnd(2,4)})}
-      b.lines+=full.length;const pts=full.length>=4?100:10*full.length;addPts(pts);pop(BX+BW*BC/2,BY+200,full.length>=4?'+100 Vierer!':'+'+pts+' Reihe dicht','#7dff9b',26);SFX.fix();
+    if(full.length){for(const i of full){b.grid.splice(i,1);b.grid.unshift(Array(BW).fill(-1));for(let k=0;k<12;k++)G.parts.push({x:BX+rnd(0,BW*BC),y:BY+i*BC+13,vx:rnd(-150,150),vy:-rnd(60,200),g:500,life:.8,col:BCOL[Math.floor(Math.random()*7)],r:rnd(3,5)})}
+      b.lines+=full.length;const pts=full.length>=4?100:10*full.length;addPts(pts);pop(BX+BW*BC/2,BY+200,full.length>=4?'+100 Großinventur!':'+'+pts+' ins Regal sortiert','#7dff9b',26);SFX.fix();
       if(b.lines>=G.L.goal){win(Math.round(G.time));return}}
     this.spawn()},
   update(dt){const b=G.bl;
     if(inp.left||inp.right){b.rep+=dt;if(b.rep>.06){b.rep=0;this.shift(inp.left?-1:1)}}
     const iv=inp.down?.04:Math.max(.25,.7-b.lines*.06);b.acc+=dt;
     if(b.acc>=iv){b.acc=0;const c=b.cur;if(!this.hit(c.cells,c.x,c.y+1))c.y++;else this.lock()}},
-  cellDraw(x,y,t,a=1){ctx.globalAlpha=a;ctx.fillStyle=BCOL[t];ctx.fillRect(x+1,y+1,BC-2,BC-2);ctx.fillStyle='#ffffff40';ctx.fillRect(x+1,y+1,BC-2,4);ctx.fillStyle='#00000030';ctx.fillRect(x+1,y+BC-5,BC-2,4);ctx.fillStyle='#00000022';ctx.beginPath();ctx.arc(x+BC/2,y+BC/2,3,0,7);ctx.fill();ctx.globalAlpha=1},
+  cellDraw(x,y,t,a=1){ctx.globalAlpha=a;ctx.fillStyle='#b8874f';ctx.fillRect(x+1,y+1,BC-2,BC-2);ctx.fillStyle='#d2a56a';ctx.fillRect(x+1,y+1,BC-2,3);ctx.fillStyle='#8a5f33';ctx.fillRect(x+1,y+BC-4,BC-2,3);
+    ctx.fillStyle=BCOL[t];ctx.fillRect(x+4,y+6,BC-8,BC-12);const cx=x+BC/2,cy=y+BC/2;ctx.fillStyle='#fff';ctx.strokeStyle='#fff';ctx.lineWidth=2;
+    if(t===0){ctx.fillRect(cx-6,cy-2,12,4)}else if(t===1){ctx.beginPath();ctx.arc(cx,cy,4,0,7);ctx.stroke()}else if(t===2){ctx.beginPath();ctx.moveTo(cx-6,cy);ctx.quadraticCurveTo(cx,cy-6,cx+6,cy);ctx.stroke()}else if(t===3){ctx.beginPath();ctx.arc(cx,cy,4,0,7);ctx.moveTo(cx-5,cy);ctx.lineTo(cx+5,cy);ctx.stroke()}else if(t===4){ctx.beginPath();ctx.arc(cx,cy,5,0,4.5);ctx.stroke()}else if(t===5){ctx.fillRect(cx-1.5,cy-6,3,12);ctx.fillRect(cx-4,cy-6,8,3)}else{ctx.fillRect(cx-5,cy-1,10,3);ctx.beginPath();ctx.arc(cx+5,cy,3,0,7);ctx.fill()}
+    ctx.globalAlpha=1},
   draw(){
     const b=G.bl,th=G.L.th;
-    drawSky(th);drawHills(th,0,300,24);ctx.fillStyle=th.ground;ctx.fillRect(0,430,W,110);
-    ctx.fillStyle='#8f989c';ctx.fillRect(BX-12,BY-4,BW*BC+24,BH*BC+16);ctx.fillStyle='#3f4a3c';ctx.fillRect(BX,BY,BW*BC,BH*BC);
-    ctx.fillStyle='#ffffff40';for(let i=0;i<20;i++){ctx.beginPath();ctx.arc(BX+((i*41)%(BW*BC)),BY+BH*BC-((tclock*30+i*29)%(BH*BC)),2,0,7);ctx.fill()}
+    ctx.fillStyle='#d9d2c1';ctx.fillRect(0,0,W,H);ctx.fillStyle='#cbc3b0';for(let x=0;x<W;x+=80)ctx.fillRect(x,0,3,H);ctx.fillStyle='#9a9384';ctx.fillRect(0,500,W,40);
+    // Regale im Hintergrund
+    for(const sx of[20,690]){ctx.fillStyle='#596870';ctx.fillRect(sx,110,8,390);ctx.fillRect(sx+242,110,8,390);for(let y=150;y<500;y+=70){ctx.fillStyle='#e07a1f';ctx.fillRect(sx,y,250,7);for(let i=0;i<5;i++){const t=(i+y+sx)%7;if((i*y+sx)%3)ctx.fillStyle=BCOL[t],ctx.fillRect(sx+14+i*46,y-30,38,30)}}}
+    ctx.fillStyle='#4d4a42';ctx.fillRect(BX-12,BY-4,BW*BC+24,BH*BC+16);ctx.fillStyle='#efe9da';ctx.fillRect(BX,BY,BW*BC,BH*BC);
+    ctx.strokeStyle='#00000010';ctx.lineWidth=1;for(let x=0;x<=BW;x++){ctx.beginPath();ctx.moveTo(BX+x*BC,BY);ctx.lineTo(BX+x*BC,BY+BH*BC);ctx.stroke()}
+    ctx.fillStyle='#1f4785';rr(70,92,150,34,6);ctx.fill();ctx.fillStyle='#fff';ctx.font='400 20px "Lilita One",sans-serif';ctx.textAlign='center';ctx.fillText('Dirks Lager',145,116);
     b.grid.forEach((row,y)=>row.forEach((v,x)=>{if(v>=0)this.cellDraw(BX+x*BC,BY+y*BC,v)}));
     const c=b.cur;let gy=c.y;while(!this.hit(c.cells,c.x,gy+1))gy++;
     for(const[cx,cy]of c.cells){this.cellDraw(BX+(c.x+cx)*BC,BY+(gy+cy)*BC,c.t,.25);if(c.y+cy>=0)this.cellDraw(BX+(c.x+cx)*BC,BY+(c.y+cy)*BC,c.t)}
     ctx.fillStyle='#0b1e24b0';rr(660,120,150,120,12);ctx.fill();ctx.fillStyle='#cfe0e3';ctx.font='700 13px Nunito,sans-serif';ctx.textAlign='left';ctx.fillText('Nächstes Teil',674,142);
     for(const[cx,cy]of SHAPES[b.next])this.cellDraw(690+cx*BC,160+cy*BC,b.next);
     drawDirkS(275,520,1.1,{swing:Math.max(0,Math.sin(tclock*2.5)),face:1});
-    drawWeather(th);drawParts();
+    ctx.fillStyle='#fff';rr(205,230,150,52,12);ctx.fill();ctx.beginPath();ctx.moveTo(265,280);ctx.lineTo(280,300);ctx.lineTo(285,280);ctx.fill();ctx.fillStyle='#1b1b10';ctx.font='800 14px Nunito,sans-serif';ctx.textAlign='center';ctx.fillText('Das kann man',280,252);ctx.fillText('noch gebrauchen!',280,270);
+    drawParts();
   },
-  hud(){return{label:'Reihen abgedichtet',frac:G.bl.lines/G.L.goal,good:1,text:G.bl.lines+' / '+G.L.goal}}
+  hud(){return{label:'Regalreihen einsortiert',frac:G.bl.lines/G.L.goal,good:1,text:G.bl.lines+' / '+G.L.goal}}
 };
 
 /* ---------- Level 9: Quer übers Gelände ---------- */
