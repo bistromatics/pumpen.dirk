@@ -25,13 +25,15 @@ function startLevel(i){
 function win(bonus=50,msg){if(G.done)return;G.done=true;setTimeout(()=>levelDone(bonus),700);SFX.win();pop(W/2,200,msg||'Geschafft!',msg?'#ffcf1f':'#7dff9b',48)}
 function lose(msg){if(G.done)return;if(G.M.endless){G.endMsg=msg;win(0,'Schicht vorbei!');return}G.done=true;G.loseMsg=msg;setTimeout(()=>{if(!G.practice&&G.lv<LEVELS.length-1)levelFailed();else endGame(false)},900);SFX.fail()}
 // Im Spiel geht es nach einer Niederlage trotzdem weiter, nur ohne Level-Bonus
+function quitRun(){if(!G||G.practice)return;G.done=true;G.loseMsg='Dirk macht heute etwas früher Feierabend.';endGame(false)}
 function levelFailed(){
   playMusic('menu');state='between';const N=LEVELS[G.lv+1];
   showOv(`<div class="card"><h2>Dirk hat Feierabend!</h2>
    <p>${esc(G.loseMsg||'')} Level ${G.lv+1} ist nicht ganz geschafft, aber am nächsten Morgen geht es weiter.</p>
    <div class="stats"><span>Punkte in diesem Level</span><b>${G.lvScore}</b><span>Punkte gesamt</span><b>${G.score}</b></div>
    <p class="note">Als Nächstes: Level ${G.lv+2}, ${esc(N.name)} (${esc(N.short)})</p>
-   <div class="row"><button id="go">Weiter zu Level ${G.lv+2}</button></div></div>`);
+   <div class="row"><button id="go">Weiter zu Level ${G.lv+2}</button><button class="ghost" id="quit" style="color:#eef6f7">Aufhören und Punkte speichern</button></div></div>`);
+  document.getElementById('quit').onclick=quitRun;
   document.getElementById('go').onclick=()=>startLevel(G.lv+1);
 }
 function update(dt){
@@ -64,7 +66,8 @@ function levelDone(bonus){
    <p>${esc((G.endMsg?G.endMsg+' ':'')+(G.L.done||''))}</p>
    <div class="stats"><span>Punkte in diesem Level</span><b>${G.lvScore}</b><span>davon Level-Bonus</span><b>+${bonus}</b><span>Punkte gesamt</span><b>${G.score}</b></div>
    <p class="note">Als Nächstes: Level ${G.lv+2}, ${esc(N.name)} (${esc(N.short)})</p>
-   <div class="row"><button id="go">Weiter zu Level ${G.lv+2}</button></div></div>`);
+   <div class="row"><button id="go">Weiter zu Level ${G.lv+2}</button><button class="ghost" id="quit" style="color:#eef6f7">Aufhören und Punkte speichern</button></div></div>`);
+  document.getElementById('quit').onclick=quitRun;
   document.getElementById('go').onclick=()=>startLevel(G.lv+1);
 }
 
@@ -159,8 +162,8 @@ function menu(){
   <p class="note" style="margin:0 0 8px">Ohne Bestenliste, zum Anschauen und Ausprobieren.</p>
   <div class="lvgrid">${LEVELS.map((l,i)=>`<button type="button" class="ghost lvb" data-i="${i}"><b>${i+1}</b> ${esc(l.name.replace('Kläranlage ',''))}<small>${esc(l.short)}</small></button>`).join('')}</div></div>`);
   const getName=()=>{name=document.getElementById('nm').value.trim().slice(0,16)||'Anonym';ls.set('dirk-name',name);try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}};
-  document.getElementById('f').onsubmit=e=>{e.preventDefault();getName();newGame()};
-  ov.querySelectorAll('.lvb').forEach(b=>b.onclick=()=>{getName();practice(+b.dataset.i)});
+  document.getElementById('f').onsubmit=e=>{e.preventDefault();getName();if(touchDev&&!isFull())enterFull();newGame()};
+  ov.querySelectorAll('.lvb').forEach(b=>b.onclick=()=>{getName();if(touchDev&&!isFull())enterFull();practice(+b.dataset.i)});
 }
 async function endGame(won,bonus=0){
   playMusic('menu');
@@ -231,6 +234,22 @@ mb.onclick=()=>{muted=!muted;ls.set('dirk-mute',muted);setM();refreshMusic()};
 const mub=document.getElementById('music');const setMu=()=>{mub.textContent=musOn?'Musik an':'Musik aus'};setMu();
 mub.onclick=()=>{musOn=!musOn;ls.set('dirk-music',musOn);setMu();refreshMusic()};
 addEventListener('pointerdown',()=>{try{if(ac&&ac.state==='suspended')ac.resume();else if(!ac&&musOn&&!muted)refreshMusic()}catch{}},{capture:true});
-document.getElementById('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await stage.requestFullscreen()}catch{document.getElementById('fs').textContent='Vollbild n. v.'}};
+// Vollbild: echtes Vollbild, wo möglich, sonst (iPhone) füllt das Spiel einfach den ganzen Bildschirm
+const isFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement)||document.body.classList.contains('full');
+async function enterFull(){
+  const el=document.documentElement;
+  try{if(el.requestFullscreen)await el.requestFullscreen({navigationUI:'hide'});else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();}catch{}
+  document.body.classList.add('full');
+  try{await screen.orientation.lock('landscape')}catch{}
+  setTimeout(()=>scrollTo(0,0),50);
+}
+async function exitFull(){document.body.classList.remove('full');try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen()}catch{}}
+document.getElementById('fs').onclick=()=>{isFull()?exitFull():enterFull()};
+document.getElementById('fsx').onclick=e=>{e.stopPropagation();exitFull()};
+function quitBtn(e){e.stopPropagation();if(!G||state==='menu'||state==='over')return;if(G.practice){menu();return}if(confirmQuit())quitRun()}
+document.getElementById('quitx').onclick=quitBtn;document.getElementById('quith').onclick=quitBtn;
+function confirmQuit(){return window.confirm?confirm('Aufhören und Punkte in der Bestenliste speichern?'):true}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('full')});
+const touchDev=matchMedia('(pointer:coarse)').matches;
 
 menu();initDB();requestAnimationFrame(loop);

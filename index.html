@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Dirk und die Pumpen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
@@ -27,6 +30,14 @@ button.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px 
 .wrap{padding:0 max(3vw,8px)}
 .stage{position:relative;width:100%;max-width:1400px;margin:0 auto;height:max(260px,min(56.25vw,calc(100svh - 70px),787px));background:var(--house);border-radius:16px;overflow:hidden;box-shadow:0 0 0 6px #10292f,0 12px 30px #0005;touch-action:none;user-select:none;-webkit-user-select:none}
 .stage:fullscreen{border-radius:0;height:100%;max-width:none}
+body.full{overflow:hidden;background:#000}
+body.full header,body.full .wrap>*:not(.stage),body.full main>*:not(.stage){display:none}
+body.full .stage{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;margin:0;border-radius:0;box-shadow:none;z-index:50;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box;background:#000}
+.fsx{position:absolute;z-index:5;top:calc(13.5% + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:none;gap:6px;opacity:.85}
+.fsx button{font:800 11px/1.2 Nunito,sans-serif!important;padding:3px 9px!important;min-height:0!important;border-radius:999px!important;border:0!important;box-shadow:none!important;background:#0b1e24b0!important;color:#eef6f7!important;cursor:pointer;width:auto!important}
+body.full .fsx{display:flex}
+.rot{display:none}
+@media (orientation:portrait) and (pointer:coarse){body.full .rot{display:grid;position:absolute;inset:0;z-index:6;place-items:center;background:#0b1e24ee;color:#fff;font:800 20px Nunito,sans-serif;text-align:center;padding:20px}}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
 .ov{position:absolute;inset:0;display:none;place-items:center;padding:14px;background:#0b1e24cc;overflow:auto;color:#eef6f7}
 .ov.on{display:grid}
@@ -68,12 +79,15 @@ ol.hslist .l{font-size:13px;opacity:.7;margin-left:6px}
   <div class="tools">
     <button class="ghost" id="music" aria-label="Musik an oder aus">Musik an</button>
     <button class="ghost" id="mute" aria-label="Ton an oder aus">Ton an</button>
+    <button class="ghost" id="quith">Aufhören</button>
     <button class="ghost" id="fs">Vollbild</button>
   </div>
 </header>
 <div class="wrap">
   <div class="rot">Tipp: Handy quer halten, dann wird das Spielfeld größer.</div>
   <div class="stage" id="stage">
+    <div class="fsx"><button id="quitx">Aufhören &amp; speichern</button><button id="fsx">Vollbild beenden</button></div>
+    <div class="rot">📱↻<br>Bitte das Handy quer halten</div>
     <canvas id="cv" aria-label="Spielfeld: Kläranlage mit Pumpen"></canvas>
     <div class="ov on" id="ov"></div>
   </div>
@@ -1357,13 +1371,15 @@ function startLevel(i){
 function win(bonus=50,msg){if(G.done)return;G.done=true;setTimeout(()=>levelDone(bonus),700);SFX.win();pop(W/2,200,msg||'Geschafft!',msg?'#ffcf1f':'#7dff9b',48)}
 function lose(msg){if(G.done)return;if(G.M.endless){G.endMsg=msg;win(0,'Schicht vorbei!');return}G.done=true;G.loseMsg=msg;setTimeout(()=>{if(!G.practice&&G.lv<LEVELS.length-1)levelFailed();else endGame(false)},900);SFX.fail()}
 // Im Spiel geht es nach einer Niederlage trotzdem weiter, nur ohne Level-Bonus
+function quitRun(){if(!G||G.practice)return;G.done=true;G.loseMsg='Dirk macht heute etwas früher Feierabend.';endGame(false)}
 function levelFailed(){
   playMusic('menu');state='between';const N=LEVELS[G.lv+1];
   showOv(`<div class="card"><h2>Dirk hat Feierabend!</h2>
    <p>${esc(G.loseMsg||'')} Level ${G.lv+1} ist nicht ganz geschafft, aber am nächsten Morgen geht es weiter.</p>
    <div class="stats"><span>Punkte in diesem Level</span><b>${G.lvScore}</b><span>Punkte gesamt</span><b>${G.score}</b></div>
    <p class="note">Als Nächstes: Level ${G.lv+2}, ${esc(N.name)} (${esc(N.short)})</p>
-   <div class="row"><button id="go">Weiter zu Level ${G.lv+2}</button></div></div>`);
+   <div class="row"><button id="go">Weiter zu Level ${G.lv+2}</button><button class="ghost" id="quit" style="color:#eef6f7">Aufhören und Punkte speichern</button></div></div>`);
+  document.getElementById('quit').onclick=quitRun;
   document.getElementById('go').onclick=()=>startLevel(G.lv+1);
 }
 function update(dt){
@@ -1396,7 +1412,8 @@ function levelDone(bonus){
    <p>${esc((G.endMsg?G.endMsg+' ':'')+(G.L.done||''))}</p>
    <div class="stats"><span>Punkte in diesem Level</span><b>${G.lvScore}</b><span>davon Level-Bonus</span><b>+${bonus}</b><span>Punkte gesamt</span><b>${G.score}</b></div>
    <p class="note">Als Nächstes: Level ${G.lv+2}, ${esc(N.name)} (${esc(N.short)})</p>
-   <div class="row"><button id="go">Weiter zu Level ${G.lv+2}</button></div></div>`);
+   <div class="row"><button id="go">Weiter zu Level ${G.lv+2}</button><button class="ghost" id="quit" style="color:#eef6f7">Aufhören und Punkte speichern</button></div></div>`);
+  document.getElementById('quit').onclick=quitRun;
   document.getElementById('go').onclick=()=>startLevel(G.lv+1);
 }
 
@@ -1491,8 +1508,8 @@ function menu(){
   <p class="note" style="margin:0 0 8px">Ohne Bestenliste, zum Anschauen und Ausprobieren.</p>
   <div class="lvgrid">${LEVELS.map((l,i)=>`<button type="button" class="ghost lvb" data-i="${i}"><b>${i+1}</b> ${esc(l.name.replace('Kläranlage ',''))}<small>${esc(l.short)}</small></button>`).join('')}</div></div>`);
   const getName=()=>{name=document.getElementById('nm').value.trim().slice(0,16)||'Anonym';ls.set('dirk-name',name);try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}};
-  document.getElementById('f').onsubmit=e=>{e.preventDefault();getName();newGame()};
-  ov.querySelectorAll('.lvb').forEach(b=>b.onclick=()=>{getName();practice(+b.dataset.i)});
+  document.getElementById('f').onsubmit=e=>{e.preventDefault();getName();if(touchDev&&!isFull())enterFull();newGame()};
+  ov.querySelectorAll('.lvb').forEach(b=>b.onclick=()=>{getName();if(touchDev&&!isFull())enterFull();practice(+b.dataset.i)});
 }
 async function endGame(won,bonus=0){
   playMusic('menu');
@@ -1563,7 +1580,23 @@ mb.onclick=()=>{muted=!muted;ls.set('dirk-mute',muted);setM();refreshMusic()};
 const mub=document.getElementById('music');const setMu=()=>{mub.textContent=musOn?'Musik an':'Musik aus'};setMu();
 mub.onclick=()=>{musOn=!musOn;ls.set('dirk-music',musOn);setMu();refreshMusic()};
 addEventListener('pointerdown',()=>{try{if(ac&&ac.state==='suspended')ac.resume();else if(!ac&&musOn&&!muted)refreshMusic()}catch{}},{capture:true});
-document.getElementById('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await stage.requestFullscreen()}catch{document.getElementById('fs').textContent='Vollbild n. v.'}};
+// Vollbild: echtes Vollbild, wo möglich, sonst (iPhone) füllt das Spiel einfach den ganzen Bildschirm
+const isFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement)||document.body.classList.contains('full');
+async function enterFull(){
+  const el=document.documentElement;
+  try{if(el.requestFullscreen)await el.requestFullscreen({navigationUI:'hide'});else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();}catch{}
+  document.body.classList.add('full');
+  try{await screen.orientation.lock('landscape')}catch{}
+  setTimeout(()=>scrollTo(0,0),50);
+}
+async function exitFull(){document.body.classList.remove('full');try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.webkitFullscreenElement)document.webkitExitFullscreen()}catch{}}
+document.getElementById('fs').onclick=()=>{isFull()?exitFull():enterFull()};
+document.getElementById('fsx').onclick=e=>{e.stopPropagation();exitFull()};
+function quitBtn(e){e.stopPropagation();if(!G||state==='menu'||state==='over')return;if(G.practice){menu();return}if(confirmQuit())quitRun()}
+document.getElementById('quitx').onclick=quitBtn;document.getElementById('quith').onclick=quitBtn;
+function confirmQuit(){return window.confirm?confirm('Aufhören und Punkte in der Bestenliste speichern?'):true}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('full')});
+const touchDev=matchMedia('(pointer:coarse)').matches;
 
 menu();initDB();requestAnimationFrame(loop);
 
