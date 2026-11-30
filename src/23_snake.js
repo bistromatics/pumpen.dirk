@@ -1,7 +1,6 @@
 /* ---------- Level 5: Der Spülschlauch ---------- */
 const SC=38,SX=62,SY=96,SW=22,SH=11;
 MODES.snake={
-  lives:true,
   init(){G.s={got:0,duck:null,nduck:12};this.reset();this.place()},
   reset(){const s=G.s;s.body=[{x:5,y:5},{x:4,y:5},{x:3,y:5}];s.dir='right';s.q=[];s.acc=0;s.wait=.8},
   place(){const s=G.s;let c;do{c={x:Math.floor(Math.random()*SW),y:Math.floor(Math.random()*SH)}}while(s.body.some(b=>b.x===c.x&&b.y===c.y)||(s.duck&&s.duck.x===c.x&&s.duck.y===c.y));s.leak=c},
@@ -15,7 +14,7 @@ MODES.snake={
       if(cur==='left'||cur==='right')this.turn(p.y<hy?'up':'down');else this.turn(p.x<hx?'left':'right')}
     this.sw=null},
   update(dt){
-    const s=G.s;if(s.wait>0){s.wait-=dt;return}
+    const s=G.s;if(s.dead)return;if(s.wait>0){s.wait-=dt;return}
     s.nduck-=dt;if(s.nduck<=0&&!s.duck){let c;do{c={x:Math.floor(Math.random()*SW),y:Math.floor(Math.random()*SH)}}while(s.body.some(b=>b.x===c.x&&b.y===c.y));s.duck={...c,t:7};s.nduck=rnd(14,20)}
     if(s.duck){s.duck.t-=dt;if(s.duck.t<=0)s.duck=null}
     const iv=Math.max(.085,.16-s.got*.006);s.acc+=dt;
@@ -23,10 +22,10 @@ MODES.snake={
       if(s.q.length)s.dir=s.q.shift();
       const[dx,dy]=DIRS[s.dir],h=s.body[0],n={x:h.x+dx,y:h.y+dy};
       if(n.x<0||n.y<0||n.x>=SW||n.y>=SH||s.body.slice(0,-1).some(b=>b.x===n.x&&b.y===n.y)){
-        burst(SX+(h.x+.5)*SC,SY+(h.y+.5)*SC,'#8fd0ef',20);if(hurt('Schlauch geknickt!')&&G.lives>0)this.reset();return}
+        burst(SX+(h.x+.5)*SC,SY+(h.y+.5)*SC,'#8fd0ef',20);G.red=1;SFX.miss();s.dead=1;win(0,'Schlauch geknickt!');return}
       s.body.unshift(n);
       if(n.x===s.leak.x&&n.y===s.leak.y){s.got++;addPts(10);pop(SX+n.x*SC,SY+n.y*SC,'+10 Leck dicht','#7dff9b',22);SFX.fix();
-        if(s.got>=G.L.goal){win(timeBonus());return}this.place()}
+        if(s.got%5===0)pop(W/2,170,'Schneller!','#ffcf1f',30);this.place()}
       else s.body.pop();
       if(s.duck&&n.x===s.duck.x&&n.y===s.duck.y){addPts(100);pop(SX+n.x*SC,SY+n.y*SC,'+100 Entchen!','#ffe14d');SFX.bonus();s.duck=null}
     }
@@ -58,5 +57,5 @@ MODES.snake={
     drawDirkS(30,530,.55,{face:1,swing:.3});
     drawParts();
   },
-  hud(){return{label:'Lecks abgedichtet',frac:G.s.got/G.L.goal,good:1,text:G.s.got+' / '+G.L.goal}}
+  hud(){return{label:'Lecks abgedichtet',text:G.s.got+''}}
 };

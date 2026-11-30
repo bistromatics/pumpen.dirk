@@ -23,7 +23,17 @@ function startLevel(i){
   G.M.init(L);state='play';ov.classList.remove('on');playMusic(L.mode);
 }
 function win(bonus=50,msg){if(G.done)return;G.done=true;setTimeout(()=>levelDone(bonus),700);SFX.win();pop(W/2,200,msg||'Geschafft!',msg?'#ffcf1f':'#7dff9b',48)}
-function lose(msg){if(G.done)return;G.done=true;G.loseMsg=msg;setTimeout(()=>endGame(false),900);SFX.fail()}
+function lose(msg){if(G.done)return;G.done=true;G.loseMsg=msg;setTimeout(()=>{if(!G.practice&&G.lv<LEVELS.length-1)levelFailed();else endGame(false)},900);SFX.fail()}
+// Im Spiel geht es nach einer Niederlage trotzdem weiter, nur ohne Level-Bonus
+function levelFailed(){
+  playMusic('menu');state='between';const N=LEVELS[G.lv+1];
+  showOv(`<div class="card"><h2>Dirk hat Feierabend!</h2>
+   <p>${esc(G.loseMsg||'')} Level ${G.lv+1} ist nicht ganz geschafft, aber am nächsten Morgen geht es weiter.</p>
+   <div class="stats"><span>Punkte in diesem Level</span><b>${G.lvScore}</b><span>Punkte gesamt</span><b>${G.score}</b></div>
+   <p class="note">Als Nächstes: Level ${G.lv+2}, ${esc(N.name)} (${esc(N.short)})</p>
+   <div class="row"><button id="go">Weiter zu Level ${G.lv+2}</button></div></div>`);
+  document.getElementById('go').onclick=()=>startLevel(G.lv+1);
+}
 function update(dt){
   if(state!=='play')return;
   for(const q of G.parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=(q.g||0)*dt;q.life-=dt*(q.fade||1.4)}
