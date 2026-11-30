@@ -1239,9 +1239,9 @@ function paintHS(){
   if(dbReady&&!hsDocs.length)st.textContent='Noch keine Einträge. Spiel eine Runde und trag dich als Erste oder Erster ein!';
   const oh=document.getElementById('ovhs');if(oh)oh.innerHTML=hsHTML();
 }
-/* Für GitHub Pages: hier die Supabase-Daten eintragen. Leer = Bestenliste des Claude-Artefakts. */
-const SUPA={url:'',key:''};
-const supaH=()=>({apikey:SUPA.key,Authorization:'Bearer '+SUPA.key,'Content-Type':'application/json'});
+/* Bestenliste: auf GitHub Pages über Supabase, im Claude-Artefakt über dessen eingebaute Datenbank. */
+const SUPA=/claude/.test(location.hostname)?{url:'',key:''}:{url:'https://yybzyfbsfxoucppizfry.supabase.co',key:'sb_publishable_CgyK1t0wmq-Nj3ouvhsz6w_dTXW2gFj'};
+const supaH=()=>SUPA.key.startsWith('sb_')?{apikey:SUPA.key,'Content-Type':'application/json'}:{apikey:SUPA.key,Authorization:'Bearer '+SUPA.key,'Content-Type':'application/json'};
 async function supaLoad(){
   try{const r=await fetch(SUPA.url+'/rest/v1/highscores?select=name,score,level&order=score.desc&limit=20',{headers:supaH()});if(!r.ok)throw 0;
     hsDocs=(await r.json()).filter(h=>h&&typeof h.score==='number');dbReady=true;paintHS()}
