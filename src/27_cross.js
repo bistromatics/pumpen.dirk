@@ -27,10 +27,10 @@ MODES.cross={
       if(d.row===8){const p=x.pumps.find(p=>Math.abs(p.x-d.x)<5);p.ok=true;addPts(10);pop(p.x,XR(8)-70,'Pumpe repariert! +10','#7dff9b',24);SFX.fix();burst(p.x,XR(8)-30,'#7dff9b',18);
         if(x.pumps.every(p=>p.ok)){this.nextRound();return}setTimeout(()=>{if(G&&G.x===x)this.reset()},350);d.hop=.4;return}}
     const L=XLANES[d.row];
-    if(L&&L.k==='road'){for(const o of x.objs)if(o.row===d.row&&Math.abs(o.x-d.x)<o.len/2+12){if(hurt('Überfahren! Erst gucken!')&&G.lives>0)this.reset();return}}
+    if(L&&L.k==='road'){for(const o of x.objs)if(o.row===d.row&&Math.abs(o.x-d.x)<o.len/2+12){hurt('Überfahren! Erst gucken!');if(G.lives>0)this.reset();return}}
     if(L&&L.k==='water'){const f=x.objs.find(o=>o.row===d.row&&Math.abs(o.x-d.x)<o.len/2-4);
-      if(!f){for(let i=0;i<14;i++)G.parts.push({x:d.x+rnd(-15,15),y:XR(d.row),vx:rnd(-60,60),vy:-rnd(80,200),g:500,life:.8,col:'#8fd0ef',r:rnd(2,4)});if(hurt('Platsch! Ins Klärbecken')&&G.lives>0)this.reset();return}
-      d.x+=L.dir*L.sp*x.mul*dt;if(d.x<15||d.x>945){if(hurt('Abgetrieben!')&&G.lives>0)this.reset()}}
+      if(!f){for(let i=0;i<14;i++)G.parts.push({x:d.x+rnd(-15,15),y:XR(d.row),vx:rnd(-60,60),vy:-rnd(80,200),g:500,life:.8,col:'#8fd0ef',r:rnd(2,4)});hurt('Platsch! Ins Klärbecken');if(G.lives>0)this.reset();return}
+      d.x+=L.dir*L.sp*x.mul*dt;if(d.x<15||d.x>945){hurt('Abgetrieben!');if(G.lives>0)this.reset()}}
   },
   draw(){
     const x=G.x,d=x.d,th=G.L.th;
