@@ -1,6 +1,6 @@
 /* ---------- Level 4: Kart-Rennen der Kollegen nach Lehmbach ---------- */
 const KPY=440,KHW=170,KSEG=4200,KSEGS=3;
-const RIV=[['Kalle','#d94a3a','#3b2a1e'],['Moni','#3aa655','#c9772f']];
+const RIV=[['Enzo','#d94a3a','#3b2a1e'],['Janosch','#3aa655','#c9772f']];
 const ITEMN={turbo:'Turbo',schlamm:'Schlamm',ring:'Ring',ente:'Ente'};
 function kc(s){return 480+120*Math.sin(s/620)+60*Math.sin(s/250+1)}
 function ksy(s){return KPY-(s-G.k.dist)}
