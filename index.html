@@ -1206,7 +1206,7 @@ function menu(){
   state='menu';G=null;
   showOv(`<div class="card"><h2>Dirk und die Pumpen</h2>
   <p>Dirks letzte Woche vor dem Ruhestand, und ausgerechnet jetzt spielen die Kläranlagen verrückt! Hilf ihm von Notfall zu Notfall. Jede Kläranlage ist ein anderes Spiel, und am Ende wartet der Ruhestand.</p>
-  <form id="f"><label for="nm">Dein Name für die Bestenliste</label><div class="row" style="margin-top:6px"><input id="nm" maxlength="16" autocomplete="nickname" placeholder="z. B. Papa" value="${esc(name)}"><button type="submit">Alle 10 Level spielen</button></div></form>
+  <form id="f"><label for="nm">Dein Name für die Bestenliste</label><div class="row" style="margin-top:6px"><input id="nm" maxlength="16" autocomplete="nickname" placeholder="z. B. Dirk" value="${esc(name)}"><button type="submit">Alle 10 Level spielen</button></div></form>
   <h3 style="margin:18px 0 6px;font:400 20px 'Lilita One',sans-serif;color:#ffcf1f">Einzelnes Level üben</h3>
   <p class="note" style="margin:0 0 8px">Ohne Bestenliste, zum Anschauen und Ausprobieren.</p>
   <div class="lvgrid">${LEVELS.map((l,i)=>`<button type="button" class="ghost lvb" data-i="${i}"><b>${i+1}</b> ${esc(l.name.replace('Kläranlage ',''))}<small>${esc(l.short)}</small></button>`).join('')}</div></div>`);
