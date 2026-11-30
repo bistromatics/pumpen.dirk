@@ -6,7 +6,7 @@ const LEVELS=[
   tip:'Tippe auf Pumpen mit rotem Warnlicht. Werkzeugkasten oder Leertaste füllt Dichtungen nach. Keine Uhr: Es wird immer hektischer, bis das Becken bei 100 % überläuft. Halte so lange durch wie möglich!',
   sc:{basins:[R(250,265,140,28),R(650,262,120,25)],bld:[['haus',430]],trees:[40,95,800,850,905],hill:[16,1]}},
  {mode:'maze',name:'Kläranlage Holpe',sub:'Die Ersatzteil-Truhen liegen bei 13 Kläranlagen im ganzen Bergischen. Dirk sammelt sie ein, bevor die Ratten es tun.',done:'Alle Truhen gesichert. Doch in Hillesheim klemmt der Schieber oben im Turm, und der Schlammbehälter kippt Fässer!',short:'Labyrinth',th:'frueh',time:90,
-  tip:'Sammle alle 13 Kläranlagen-Truhen ein. Tippe in die Richtung oder wische (Pfeiltasten gehen auch). Ratten meiden, mit der Spülpistole kannst du sie wegspülen!'},
+  tip:'Sammle alle Kleinteile und die 13 Kläranlagen-Truhen ein. Steuerkreuz, Wischen oder Pfeiltasten. Vier Ratten jagen dich, jede auf ihre Art. Mit der Spülpistole spülst du sie weg, und der Tunnel in der Mitte führt auf die andere Seite!'},
  {mode:'climb',name:'Kläranlage Hillesheim',sub:'In Hillesheim muss der Schieber ganz oben zu, bevor der wütende Schlammbehälter alles flutet.',done:'Schieber zu! Da kommt schon der nächste Notruf: In Lehmbach leckt das Becken an allen Ecken.',short:'Klettern',th:'hitze',time:75,
   tip:'Laufen mit links/rechts, Leitern mit hoch/runter, springen mit dem Sprung-Knopf (Leertaste). Oben den Schieber zudrehen!'},
  {mode:'kart',name:'Kläranlage Brenzingen',sub:'Notruf aus Lehmbach! Die Kollegen wollen auch hin, und wer zuletzt ankommt, gibt den Kaffee aus. Dirk springt ins Werks-Kart.',done:'Angekommen! Dirk holt den langen Spülschlauch aus dem Kart.',short:'Kart-Rennen',th:'herbst',time:90,

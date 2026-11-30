@@ -293,7 +293,7 @@ const LEVELS=[
   tip:'Tippe auf Pumpen mit rotem Warnlicht. Werkzeugkasten oder Leertaste füllt Dichtungen nach. Keine Uhr: Es wird immer hektischer, bis das Becken bei 100 % überläuft. Halte so lange durch wie möglich!',
   sc:{basins:[R(250,265,140,28),R(650,262,120,25)],bld:[['haus',430]],trees:[40,95,800,850,905],hill:[16,1]}},
  {mode:'maze',name:'Kläranlage Holpe',sub:'Die Ersatzteil-Truhen liegen bei 13 Kläranlagen im ganzen Bergischen. Dirk sammelt sie ein, bevor die Ratten es tun.',done:'Alle Truhen gesichert. Doch in Hillesheim klemmt der Schieber oben im Turm, und der Schlammbehälter kippt Fässer!',short:'Labyrinth',th:'frueh',time:90,
-  tip:'Sammle alle 13 Kläranlagen-Truhen ein. Tippe in die Richtung oder wische (Pfeiltasten gehen auch). Ratten meiden, mit der Spülpistole kannst du sie wegspülen!'},
+  tip:'Sammle alle Kleinteile und die 13 Kläranlagen-Truhen ein. Steuerkreuz, Wischen oder Pfeiltasten. Vier Ratten jagen dich, jede auf ihre Art. Mit der Spülpistole spülst du sie weg, und der Tunnel in der Mitte führt auf die andere Seite!'},
  {mode:'climb',name:'Kläranlage Hillesheim',sub:'In Hillesheim muss der Schieber ganz oben zu, bevor der wütende Schlammbehälter alles flutet.',done:'Schieber zu! Da kommt schon der nächste Notruf: In Lehmbach leckt das Becken an allen Ecken.',short:'Klettern',th:'hitze',time:75,
   tip:'Laufen mit links/rechts, Leitern mit hoch/runter, springen mit dem Sprung-Knopf (Leertaste). Oben den Schieber zudrehen!'},
  {mode:'kart',name:'Kläranlage Brenzingen',sub:'Notruf aus Lehmbach! Die Kollegen wollen auch hin, und wer zuletzt ankommt, gibt den Kaffee aus. Dirk springt ins Werks-Kart.',done:'Angekommen! Dirk holt den langen Spülschlauch aus dem Kart.',short:'Kart-Rennen',th:'herbst',time:90,
@@ -492,7 +492,7 @@ const CHESTS=[['Kürten',3,1],['Dürscheid',8,1],['Lindlar',14,1],['Ründeroth',
 const MZ=["#######################",
 "#o.........#.........o#",
 "#.###.####.#.####.###.#",
-"#.....................#",
+".......................",
 "#.###.#.#######.#.###.#",
 "#.....#....#....#.....#",
 "###.#.####.#.####.#.###",
@@ -502,7 +502,7 @@ const MZ=["#######################",
 "#o#####.#######.#####o#",
 "#######################"];
 const MC=32,MX=204,MY=122,DIRS={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};
-function mzOpen(c,r,rat){const ch=(MZ[r]||'')[c];return ch!==undefined&&ch!=='#'&&(rat||ch!=='H')}
+function mzOpen(c,r,rat){c=(c+23)%23;const ch=(MZ[r]||'')[c];return ch!==undefined&&ch!=='#'&&(rat||ch!=='H')}
 function dirTo(dx,dy){return Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up')}
 MODES.maze={
   lives:true,btns:['left','right','up','down'],
@@ -510,17 +510,18 @@ MODES.maze={
     const m={pel:new Map(),pow:new Set(),fright:0,ate:0,duck:null};
     CHESTS.forEach(([n,c,r])=>m.pel.set(c+','+r,n));
     MZ.forEach((row,r)=>[...row].forEach((ch,c)=>{if(ch==='o')m.pow.add(c+','+r)}));
-    m.total=m.pel.size;G.m=m;this.reset();
+    m.dots=new Set();MZ.forEach((row,r)=>[...row].forEach((ch,c)=>{const k=c+','+r;if(ch==='.'&&!m.pel.has(k)&&!(r===9&&c===11)&&!(r===3&&(c<2||c>20)))m.dots.add(k)}));
+    m.total=m.pel.size;m.dtotal=m.dots.size;m.mt=0;G.m=m;this.reset();
   },
   reset(){const m=G.m;m.d={cx:11,cy:9,p:0,dir:null,next:null,face:1};
-    m.rats=[0,1,2].map(i=>({cx:10+i,cy:7,p:0,dir:null,wait:1+i*3,home:true,i}));},
+    m.rats=[0,1,2,3].map(i=>({cx:[11,10,12,11][i],cy:7,p:0,dir:null,wait:[0,2.5,5,8][i],home:true,i}));m.mt=0;},
   press(id){if(DIRS[id])G.m.d.next=id},
   down(p){const d=G.m.d;this.sw=p;const x=MX+(d.cx+.5)*MC,y=MY+(d.cy+.5)*MC;d.next=dirTo(p.x-x,p.y-y)},
   up(p){if(this.sw){const dx=p.x-this.sw.x,dy=p.y-this.sw.y;if(Math.hypot(dx,dy)>30)G.m.d.next=dirTo(dx,dy)}this.sw=null},
   step(e,sp,dt,rat,choose){
     let rem=sp*dt;
     for(let guard=0;guard<4&&rem>0;guard++){
-      if(e.dir){const need=1-e.p;const mv=Math.min(rem,need);e.p+=mv;rem-=mv;if(e.p>=1){const[dx,dy]=DIRS[e.dir];e.cx+=dx;e.cy+=dy;e.p=0;choose(e)}}
+      if(e.dir){const need=1-e.p;const mv=Math.min(rem,need);e.p+=mv;rem-=mv;if(e.p>=1){const[dx,dy]=DIRS[e.dir];e.cx=(e.cx+dx+23)%23;e.cy+=dy;e.p=0;choose(e)}}
       else{choose(e);if(!e.dir)break}
     }
   },
@@ -538,24 +539,34 @@ MODES.maze={
     this.step(d,7,dt,false,e=>{
       const key=e.cx+','+e.cy;
       if(m.pel.has(key)){const n=m.pel.get(key);m.pel.delete(key);addPts(10);m.ate++;pop(MX+(e.cx+.5)*MC,MY+e.cy*MC,'Kläranlage '+n+'! +10','#7dff9b',20);SFX.fix()}
-      if(m.pow.delete(key)){m.fright=6;pop(MX+e.cx*MC,MY+e.cy*MC,'Spülpistole!','#8fd0ef',24);SFX.reload()}
+      if(m.dots.delete(key)){addPts(1);if(m.dots.size%2)beep(1100,.025,'square',.015)}
+      if(m.pow.delete(key)){m.fright=5;pop(MX+e.cx*MC,MY+e.cy*MC,'Spülpistole!','#8fd0ef',24);SFX.reload()}
       if(e.next&&mzOpen(e.cx+DIRS[e.next][0],e.cy+DIRS[e.next][1])){e.dir=e.next}
       else if(e.dir&&!mzOpen(e.cx+DIRS[e.dir][0],e.cy+DIRS[e.dir][1]))e.dir=null;
       if(e.dir)e.face=e.dir==='left'?-1:e.dir==='right'?1:e.face;
     });
     if(m.ate===5&&!m.duck&&!m.duckDone){m.duck={cx:11,cy:3,t:8};m.duckDone=1}
     if(m.duck){m.duck.t-=dt;if(m.duck.t<=0)m.duck=null;else if(d.cx===m.duck.cx&&d.cy===m.duck.cy){addPts(100);pop(MX+11*MC,MY+3*MC,'+100 Entchen!','#ffe14d');SFX.bonus();m.duck=null}}
+    m.mt+=dt;const scatter=(m.mt%27)<6,eaten=1-(m.dots.size+m.pel.size)/(m.dtotal+m.total);
+    const CORN=[[21,0],[1,0],[21,11],[1,11]];
     for(const r of m.rats){
       if(r.wait>0){r.wait-=dt;continue}
-      const sp=r.home?3:m.fright?3.4:4.6+prog*1.4;
+      const tun=r.cy===3&&(r.cx<3||r.cx>19);
+      const sp=r.home?3:m.fright?3.4:tun?3.6:5.4+eaten*1.8+prog*.6;
       this.step(r,sp,dt,true,e=>{
         if(MZ[e.cy][e.cx]!=='H')e.home=false;
         const back=e.dir?opp[e.dir]:null;let opts=Object.keys(DIRS).filter(k=>mzOpen(e.cx+DIRS[k][0],e.cy+DIRS[k][1],true)&&k!==back);
-        if(!e.home)opts=opts.filter(k=>MZ[e.cy+DIRS[k][1]][e.cx+DIRS[k][0]]!=='H');
+        if(!e.home)opts=opts.filter(k=>MZ[e.cy+DIRS[k][1]][(e.cx+DIRS[k][0]+23)%23]!=='H');
         if(!opts.length)opts=back?[back]:[];
         if(e.home){const up=opts.find(k=>k==='up');e.dir=up||(e.cx<11?'right':e.cx>11?'left':opts[0]);return}
-        if(m.fright||Math.random()<.15){e.dir=opts[Math.floor(Math.random()*opts.length)];return}
-        const tx=d.cx+(e.i===1?3*(d.face||1):0),ty=d.cy+(e.i===2?-2:0);
+        if(m.fright){e.dir=opts[Math.floor(Math.random()*opts.length)];return}
+        // Jede Ratte hat ihre eigene Art: Verfolger, Abfänger, Zangengriff, Scheue
+        let tx,ty;const fd=DIRS[d.dir||d.next||'left'];
+        if(scatter){[tx,ty]=CORN[e.i]}
+        else if(e.i===0){tx=d.cx;ty=d.cy}
+        else if(e.i===1){tx=d.cx+fd[0]*4;ty=d.cy+fd[1]*4}
+        else if(e.i===2){const a=m.rats[0];tx=d.cx+fd[0]*2;ty=d.cy+fd[1]*2;tx+=tx-a.cx;ty+=ty-a.cy}
+        else{if(Math.hypot(e.cx-d.cx,e.cy-d.cy)>7){tx=d.cx;ty=d.cy}else[tx,ty]=CORN[3]}
         opts.sort((a,b)=>Math.hypot(e.cx+DIRS[a][0]-tx,e.cy+DIRS[a][1]-ty)-Math.hypot(e.cx+DIRS[b][0]-tx,e.cy+DIRS[b][1]-ty));e.dir=opts[0];
       });
       const rx=r.cx+(r.dir?DIRS[r.dir][0]*r.p:0),ry=r.cy+(r.dir?DIRS[r.dir][1]*r.p:0),dx=d.cx+(d.dir?DIRS[d.dir][0]*d.p:0),dy=d.cy+(d.dir?DIRS[d.dir][1]*d.p:0);
@@ -564,7 +575,7 @@ MODES.maze={
         else if(hurt('Die Ratte hat dich erwischt!')){if(G.lives>0)this.reset();return}
       }
     }
-    if(m.pel.size===0)win(timeBonus());
+    if(m.pel.size===0&&m.dots.size===0)win(timeBonus());
   },
   draw(){
     const m=G.m,th=G.L.th;
@@ -580,17 +591,18 @@ MODES.maze={
       ctx.fillStyle='#0004';ctx.fillRect(x-12,y+7,26,4);ctx.fillStyle='#8a5a2b';rr(x-13,y-6,26,16,3);ctx.fill();ctx.fillStyle='#a8703a';rr(x-13,y-12,26,9,4);ctx.fill();
       ctx.fillStyle='#ffcf1f';ctx.fillRect(x-13,y-4,26,3);ctx.fillRect(x-2,y-5,4,6);ctx.fillStyle='#2f7fb5';ctx.beginPath();ctx.arc(x,y+4,3,0,7);ctx.fill();
       ctx.font='800 11px Nunito,sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#0b1e24';ctx.strokeText(n,x,y-15);ctx.fillStyle='#fff';ctx.fillText(n,x,y-15)}
+    for(const k of m.dots){const[c,r]=k.split(',').map(Number),x=MX+(c+.5)*MC,y=MY+(r+.5)*MC;ctx.fillStyle='#4a4f54';ctx.fillRect(x-7,y-7,14,14);ctx.fillStyle='#ffd23f';ctx.beginPath();ctx.arc(x,y,4.5,0,7);ctx.fill();ctx.fillStyle='#4a4f54';ctx.beginPath();ctx.arc(x,y,1.8,0,7);ctx.fill()}
     for(const k of m.pow){const[c,r]=k.split(',').map(Number),x=MX+(c+.5)*MC,y=MY+(r+.5)*MC,s=1+Math.sin(tclock*6)*.12;ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='#ffcf1f';rr(-12,-6,18,10,3);ctx.fill();ctx.fillRect(-6,2,6,9);ctx.fillStyle='#8fd0ef';ctx.beginPath();ctx.arc(10,-1,4,0,7);ctx.fill();ctx.restore()}
     if(m.duck)drawDuck({x:MX+11.5*MC,y:MY+3.6*MC,vx:1});
     for(const r of m.rats){const rx=r.cx+(r.dir?DIRS[r.dir][0]*r.p:0),ry=r.cy+(r.dir?DIRS[r.dir][1]*r.p:0);ctx.save();
       if(m.fright&&(m.fright>1.5||Math.sin(tclock*20)>0))ctx.filter='hue-rotate(180deg) brightness(1.6)';
-      ctx.translate(MX+(rx+.5)*MC,MY+(ry+.62)*MC);ctx.scale(.75,.75);drawRat({x:0,y:0,vx:r.dir==='left'?-1:1});ctx.restore()}
+      ctx.translate(MX+(rx+.5)*MC,MY+(ry+.62)*MC);ctx.scale(.75,.75);drawRat({x:0,y:0,vx:r.dir==='left'?-1:1});if(!m.fright){ctx.fillStyle=['#ff3b30','#ff7ac8','#38c8ff','#ff9f1a'][r.i];ctx.beginPath();ctx.arc(r.dir==='left'?-10:10,-14,5,0,7);ctx.fill()}ctx.restore()}
     const d=m.d,dx=d.cx+(d.dir?DIRS[d.dir][0]*d.p:0),dy=d.cy+(d.dir?DIRS[d.dir][1]*d.p:0);
     if(G.inv>0&&Math.sin(tclock*30)>0)ctx.globalAlpha=.4;
     drawDirkS(MX+(dx+.5)*MC,MY+(dy+.5)*MC+15,.33,{face:d.face,run:d.dir?tclock*14:0,tool:m.fright?'spritze':undefined});ctx.globalAlpha=1;
     drawParts();
   },
-  hud(){const m=G.m,left=m.pel.size;return{label:'Kläranlagen-Truhen',frac:1-left/m.total,good:1,text:(m.total-left)+' / '+m.total}}
+  hud(){const m=G.m,left=m.pel.size;return{label:'Kleinteile und Truhen',frac:1-(left+m.dots.size)/(m.total+m.dtotal),good:1,text:'Truhen '+(m.total-left)+' / '+m.total}}
 };
 
 /* ---------- Level 3: Hochklettern, Fässern ausweichen ---------- */
