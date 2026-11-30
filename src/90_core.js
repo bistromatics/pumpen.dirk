@@ -158,7 +158,7 @@ async function endGame(won,bonus=0){
   }
   const score=G.score,level=G.lv+1,localBest=ls.get('dirk-best',0);if(score>localBest)ls.set('dirk-best',score);
   showOv(`<div class="card"><h2>${won?'Jetzt kann Dirk beruhigt in den Ruhestand!':'Dirk hat Feierabend!'}</h2>
-  <p>${won?'Alle 10 Kläranlagen laufen wie geschmiert. Danke für all die Jahre, Dirk!':esc(G.loseMsg||'')+' Für heute ist Schluss, morgen geht es weiter!'}</p>
+  <p>${won?'Alle 10 Kläranlagen laufen wie geschmiert, und in Krummenohl ist alles in Ordnung. Danke für all die Jahre, Dirk!':esc(G.loseMsg||'')+' Für heute ist Schluss, morgen geht es weiter!'}</p>
   ${won?`<p class="note">Gerettet: ${LEVELS.map(l=>esc(l.name.replace('Kläranlage ',''))).join(', ')}</p>`:''}
   <div class="big">${score} Punkte</div>
   <div class="stats" style="margin-top:10px"><span>Erreichtes Level</span><b>${level} von ${LEVELS.length}</b><span>Dein persönlicher Rekord</span><b>${Math.max(score,localBest)}</b></div>
