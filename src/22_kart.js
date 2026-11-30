@@ -23,7 +23,7 @@ MODES.kart={
   get aLabel(){const k=G&&G.k;return k&&k.item&&!k.roll?ITEMN[k.item]:'–'},
   init(){
     const x=kc(0);
-    G.k={x,sp:0,dist:0,objs:[],shots:[],spawn:300,spin:0,boost:0,shield:0,start:3,item:null,roll:0,steerD:0,drift:0,best:3,pos:3,seg:0,duck:0,fin:false,tx:null,
+    G.k={x,sp:0,dist:0,objs:[],shots:[],spawn:300,spin:0,boost:0,shield:0,start:3,item:null,roll:0,steerD:0,drift:0,best:3,pos:3,seg:0,duck:0,nduck:700,fin:false,tx:null,
       riv:RIV.map((r,i)=>({name:r[0],col:r[1],hair:r[2],d:80+i*70,lx:i%2?52:-52,sp:0,spin:0,pref:rnd(.9,1),oil:rnd(5,10),want:i%2?52:-52}))};
   },
   press(id){const k=G.k;if(id!=='a'||!k.item||k.roll>0||k.start>0)return;
@@ -58,12 +58,12 @@ MODES.kart={
     const END=KSEG*KSEGS;
     while(k.spawn<k.dist+700&&k.spawn<END-200){
       const s=k.spawn,r=Math.random();
+      if(s>=k.nduck){k.nduck+=rnd(900,1400);k.objs.push({k:'duck',s,lx:rnd(-120,120)});k.spawn+=rnd(160,260);continue}
       if(Math.floor(s/900)!==Math.floor((s-260)/900)){for(const lx of[-90,0,90])k.objs.push({k:'box',s,lx})}
       else if(r<.22)k.objs.push({k:'boost',s,lx:rnd(-110,110)});
       else if(r<.45)k.objs.push({k:'cone',s,lx:rnd(-130,130)});
       else if(r<.62)k.objs.push({k:'puddle',s,lx:rnd(-110,110)});
       else if(r<.72)k.objs.push({k:'tractor',s,lx:rnd(-100,100),v:110});
-      else if(r<.8&&k.duck<5){k.duck++;k.objs.push({k:'duck',s,lx:rnd(-120,120)})}
       k.spawn+=rnd(160,260);
     }
     for(const o of k.objs){if(o.v)o.s+=o.v*dt;
@@ -99,7 +99,7 @@ MODES.kart={
     if(pos<k.best){addPts(10*(k.best-pos));pop(k.x,330,'Überholt! +'+10*(k.best-pos),'#7dff9b',22);k.best=pos}
     k.pos=pos;
     const seg=Math.min(KSEGS-1,Math.floor(k.dist/KSEG));if(seg>k.seg){k.seg=seg;pop(W/2,180,seg===KSEGS-1?'Letzte Etappe!':'Etappe '+(seg+1)+' von '+KSEGS,'#ffcf1f',36);SFX.reload()}
-    if(k.dist>=END){k.fin=true;const bonus=[100,50,20][pos-1];pop(W/2,260,pos===1?'1. Platz! Dirk ist zuerst da!':pos+'. Platz!','#ffe14d',40);win(bonus)}
+    if(k.dist>=END){k.fin=true;const t=G.time,bonus=Math.max(20,Math.round((75-t)/2)*10);G.kartTime=t;pop(W/2,220,(pos===1?'1. Platz! ':pos+'. Platz! ')+t.toFixed(1)+' s','#ffe14d',36);pop(W/2,290,'Tempo-Bonus +'+bonus,'#7dff9b',30);win(bonus)}
   },
   draw(){
     const k=G.k,th=G.L.th;
@@ -145,6 +145,7 @@ MODES.kart={
     const shown=k.roll>0?['turbo','schlamm','ring','ente'][Math.floor(tclock*12)%4]:k.item;
     if(shown){ctx.font='400 18px "Lilita One",sans-serif';ctx.fillStyle=shown==='turbo'?'#ffe14d':shown==='ring'?'#ffcf1f':shown==='ente'?'#fff36b':'#c99a6a';ctx.fillText(ITEMN[shown],W-66,214);ctx.fillStyle='#cfe0e3';ctx.font='700 11px Nunito,sans-serif';if(!(k.roll>0))ctx.fillText('A / Leertaste',W-66,236)}
     else{ctx.fillStyle='#ffffff77';ctx.font='700 11px Nunito,sans-serif';ctx.fillText('Bunte Kisten',W-66,212);ctx.fillText('einsammeln',W-66,226)}
+    ctx.textAlign='left';ctx.fillStyle='#0b1e24b0';rr(20,80,130,40,10);ctx.fill();ctx.fillStyle='#fff';ctx.font='400 24px "Lilita One",sans-serif';ctx.fillText(Math.max(0,G.time).toFixed(1)+' s',34,109);
     // Startampel
     if(k.start>-.8){const n=Math.ceil(k.start);ctx.fillStyle='#0b1e24e0';rr(W/2-90,120,180,64,14);ctx.fill();
       for(let i=0;i<3;i++){ctx.fillStyle=k.start<=0?'#38d66b':(3-n)>=i?'#ff3b30':'#3a2222';ctx.beginPath();ctx.arc(W/2-50+i*50,152,20,0,7);ctx.fill()}}

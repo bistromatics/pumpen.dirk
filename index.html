@@ -84,7 +84,7 @@ ol.hslist .l{font-size:13px;opacity:.7;margin-left:6px}
         <li><b>Die Geschichte:</b> Dirks letzte Woche vor dem Ruhestand. Ein Notfall jagt den nächsten, von Büchel bis zu seiner eigenen Anlage in Krummenohl.</li>
         <li><b>1 Büchel:</b> Pumpen fallen aus, immer schneller. Kaputte Pumpen antippen, Dichtungen nachfüllen und durchhalten, bis das Becken überläuft.</li>
         <li><b>2 Holpe:</b> Ersatzteil-Truhen bei 13 Kläranlagen im Bergischen einsammeln, Ratten meiden.</li>
-        <li><b>3 Hillesheim:</b> Leitern hoch zum Schieber, über rollende Schlammfässer springen.</li>
+        <li><b>3 Hillesheim:</b> 90 Sekunden lang Leitern hoch, Fässern ausweichen und einen Schieber nach dem anderen zudrehen.</li>
         <li><b>4 Brenzingen:</b> Kart-Rennen gegen Enzo und Janosch nach Lehmbach, mit Item-Kisten, Enten zum Werfen, Boost-Feldern und Drift-Turbo.</li>
         <li><b>5 Lehmbach:</b> Mit dem Spülschlauch so viele Lecks wie möglich abdichten, bis er gegen Wand oder sich selbst stößt.</li>
         <li><b>6 Overath:</b> Anrückende Kackhaufen mit dem Hochdruckreiniger wegspritzen (Leertaste oder Spritz-Knopf).</li>
@@ -105,7 +105,7 @@ ol.hslist .l{font-size:13px;opacity:.7;margin-left:6px}
 <script>
 {
 const W=960,H=540;
-const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),stage=document.getElementById('stage'),ov=document.getElementById('ov');
+const cv=document.getElementById('cv');let ctx=cv.getContext('2d');const stage=document.getElementById('stage'),ov=document.getElementById('ov');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
@@ -294,10 +294,10 @@ const LEVELS=[
   sc:{basins:[R(250,265,140,28),R(650,262,120,25)],bld:[['haus',430]],trees:[40,95,800,850,905],hill:[16,1]}},
  {mode:'maze',name:'Kläranlage Holpe',sub:'Die Ersatzteil-Truhen liegen bei 13 Kläranlagen im ganzen Bergischen. Dirk sammelt sie ein, bevor die Ratten es tun.',done:'Alle Truhen gesichert. Doch in Hillesheim klemmt der Schieber oben im Turm, und der Schlammbehälter kippt Fässer!',short:'Labyrinth',th:'frueh',time:90,
   tip:'Sammle alle Kleinteile und die 13 Kläranlagen-Truhen ein. Steuerkreuz, Wischen oder Pfeiltasten. Vier Ratten jagen dich, jede auf ihre Art. Mit der Spülpistole spülst du sie weg, und der Tunnel in der Mitte führt auf die andere Seite!'},
- {mode:'climb',name:'Kläranlage Hillesheim',sub:'In Hillesheim muss der Schieber ganz oben zu, bevor der wütende Schlammbehälter alles flutet.',done:'Schieber zu! Da kommt schon der nächste Notruf: In Lehmbach leckt das Becken an allen Ecken.',short:'Klettern',th:'hitze',time:75,
-  tip:'Laufen mit links/rechts, Leitern mit hoch/runter, springen mit dem Sprung-Knopf (Leertaste). Oben den Schieber zudrehen!'},
+ {mode:'climb',timer:1,name:'Kläranlage Hillesheim',sub:'In Hillesheim muss der Schieber ganz oben zu, bevor der wütende Schlammbehälter alles flutet.',done:'Schieber zu! Da kommt schon der nächste Notruf: In Lehmbach leckt das Becken an allen Ecken.',short:'Klettern',th:'hitze',time:90,
+  tip:'Laufen mit links/rechts, Leitern mit hoch/runter, springen mit dem Sprung-Knopf (Leertaste). Oben den Schieber zudrehen! Danach geht es mit einem neuen Schieber weiter, und die Fässer werden wilder, bis die 90 Sekunden um sind.'},
  {mode:'kart',name:'Kläranlage Brenzingen',sub:'Notruf aus Lehmbach! Enzo und Janosch wollen auch hin, und wer zuletzt ankommt, gibt den Kaffee aus. Dirk springt ins Werks-Kart.',done:'Angekommen! Dirk holt den langen Spülschlauch aus dem Kart.',short:'Kart-Rennen',th:'herbst',time:90,
-  tip:'Lenken mit Pfeiltasten, Knöpfen oder Ziehen. Bunte Kisten geben Turbo, Schlammbatzen, Schutzring oder eine Ente. Eingesammelte Entchen kannst du auf Enzo und Janosch werfen. Alles mit A oder Leertaste einsetzen. Lange in eine Richtung lenken gibt einen Drift-Turbo. Hütchen und Trecker kosten ein Herz.'},
+  tip:'Lenken mit Pfeiltasten, Knöpfen oder Ziehen. Bunte Kisten geben Turbo, Schlammbatzen, Schutzring oder eine Ente. Eingesammelte Entchen kannst du auf Enzo und Janosch werfen. Alles mit A oder Leertaste einsetzen. Lange in eine Richtung lenken gibt einen Drift-Turbo. Hütchen und Trecker kosten ein Herz. Je schneller du in Lehmbach bist, desto größer der Tempo-Bonus!'},
  {mode:'snake',name:'Kläranlage Lehmbach',sub:'Im Becken von Lehmbach sprudelt es aus jedem Leck. Mit dem Spülschlauch dichtet Dirk so viele ab, wie er nur kann.',done:'Der Schlauch ist geknickt, aber die meisten Lecks sind dicht! Doch in der Nacht steigt in Overath etwas Unheimliches aus dem Becken …',short:'Schlauch-Schlange',th:'abend',time:75,
   tip:'Steuere den Schlauch zu den Lecks (Pfeile, Wischen oder Knöpfe). Jedes Leck macht den Schlauch länger und schneller. Das Level endet erst, wenn du gegen die Wand oder den eigenen Schlauch fährst!'},
  {mode:'shoot',name:'Kläranlage Overath',sub:'Nachts in Overath: Aus dem Rechen marschiert eine Armee aus Kackhaufen heran. Dirk greift zum Hochdruckreiniger.',done:'Die Kackhaufen sind weggespült, aber dabei ist in Bruch einiges zu Bruch gegangen.',short:'Kackhaufen-Invasion',th:'nacht',time:70,
@@ -518,6 +518,9 @@ MODES.maze={
   press(id){if(DIRS[id])G.m.d.next=id},
   down(p){const d=G.m.d;this.sw=p;const x=MX+(d.cx+.5)*MC,y=MY+(d.cy+.5)*MC;d.next=dirTo(p.x-x,p.y-y)},
   up(p){if(this.sw){const dx=p.x-this.sw.x,dy=p.y-this.sw.y;if(Math.hypot(dx,dy)>30)G.m.d.next=dirTo(dx,dy)}this.sw=null},
+  collect(e){const m=G.m,key=e.cx+','+e.cy;if(m.pel.has(key)){const n=m.pel.get(key);m.pel.delete(key);addPts(10);m.ate++;pop(MX+(e.cx+.5)*MC,MY+e.cy*MC,'Kläranlage '+n+'! +10','#7dff9b',20);SFX.fix()}
+      if(m.dots.delete(key)){addPts(1);if(m.dots.size%2)beep(1100,.025,'square',.015)}
+      if(m.pow.delete(key)){m.fright=5;pop(MX+e.cx*MC,MY+e.cy*MC,'Spülpistole!','#8fd0ef',24);SFX.reload()}},
   step(e,sp,dt,rat,choose){
     let rem=sp*dt;
     for(let guard=0;guard<4&&rem>0;guard++){
@@ -533,14 +536,10 @@ MODES.maze={
     if(d.next&&d.dir&&d.next===opp[d.dir]&&d.p>0){const[dx,dy]=DIRS[d.dir];d.cx+=dx;d.cy+=dy;d.p=1-d.p;d.dir=d.next}
     // Kurven-Toleranz: kurz nach einer Kreuzung darf man noch abbiegen, kurz davor schon vorab
     else if(d.next&&d.dir&&d.next!==d.dir){const[nx,ny]=DIRS[d.next],[fx,fy]=DIRS[d.dir];
-      if(d.p<.4&&mzOpen(d.cx+nx,d.cy+ny)){d.p=0;d.dir=d.next;d.face=nx?nx:d.face}
-      else if(d.p>.6&&mzOpen(d.cx+fx+nx,d.cy+fy+ny)){d.cx+=fx;d.cy+=fy;d.p=0;d.dir=d.next;d.face=nx?nx:d.face;
-        const key=d.cx+','+d.cy;if(m.pel.has(key)||m.pow.has(key)){d.dir=null;d.next=DIRS[d.next]?d.next:null}}}
+      if(d.p<=.5&&mzOpen(d.cx+nx,d.cy+ny)){d.p=0;d.dir=d.next;d.face=nx?nx:d.face}
+      else if(d.p>.5&&mzOpen(d.cx+fx+nx,d.cy+fy+ny)){d.cx=(d.cx+fx+23)%23;d.cy+=fy;d.p=0;d.dir=d.next;d.face=nx?nx:d.face;this.collect(d)}}
     this.step(d,7,dt,false,e=>{
-      const key=e.cx+','+e.cy;
-      if(m.pel.has(key)){const n=m.pel.get(key);m.pel.delete(key);addPts(10);m.ate++;pop(MX+(e.cx+.5)*MC,MY+e.cy*MC,'Kläranlage '+n+'! +10','#7dff9b',20);SFX.fix()}
-      if(m.dots.delete(key)){addPts(1);if(m.dots.size%2)beep(1100,.025,'square',.015)}
-      if(m.pow.delete(key)){m.fright=5;pop(MX+e.cx*MC,MY+e.cy*MC,'Spülpistole!','#8fd0ef',24);SFX.reload()}
+      this.collect(e);
       if(e.next&&mzOpen(e.cx+DIRS[e.next][0],e.cy+DIRS[e.next][1])){e.dir=e.next}
       else if(e.dir&&!mzOpen(e.cx+DIRS[e.dir][0],e.cy+DIRS[e.dir][1]))e.dir=null;
       if(e.dir)e.face=e.dir==='left'?-1:e.dir==='right'?1:e.face;
@@ -577,8 +576,7 @@ MODES.maze={
     }
     if(m.pel.size===0&&m.dots.size===0)win(timeBonus());
   },
-  draw(){
-    const m=G.m,th=G.L.th;
+  drawBg(){
     ctx.fillStyle='#5f8f4a';ctx.fillRect(0,0,W,H);
     ctx.fillStyle='#6d9c55';for(let i=0;i<40;i++){ctx.beginPath();ctx.ellipse((i*137)%W,(i*71)%H,60,20,0,0,7);ctx.fill()}
     for(let r=0;r<12;r++)for(let c=0;c<23;c++){const ch=MZ[r][c],x=MX+c*MC,y=MY+r*MC;
@@ -586,6 +584,11 @@ MODES.maze={
       else if(ch==='H'){ctx.fillStyle='#7a5a3a';ctx.fillRect(x,y,MC,MC)}
       else{ctx.fillStyle='#6b7177';ctx.fillRect(x,y,MC,MC);ctx.fillStyle='#e8e2c8';
         const h=mzOpen(c-1,r)||mzOpen(c+1,r),v=mzOpen(c,r-1)||mzOpen(c,r+1);if(h&&!v)ctx.fillRect(x+8,y+MC/2-1,MC-16,2);else if(v&&!h)ctx.fillRect(x+MC/2-1,y+8,2,MC-16)}}
+  },
+  draw(){
+    const m=G.m,th=G.L.th;
+    if(!this.bg){const c=document.createElement('canvas');c.width=W*2;c.height=H*2;const real=ctx;ctx=c.getContext('2d');ctx.scale(2,2);try{this.drawBg()}finally{ctx=real}this.bg=c}
+    ctx.drawImage(this.bg,0,0,W,H);
     ctx.fillStyle='#ffffffcc';ctx.font='400 22px "Lilita One",sans-serif';ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillText('Unterwegs im Bergischen',MX,MY-14);
     for(const[k,n]of m.pel){const[c,r]=k.split(',').map(Number),x=MX+(c+.5)*MC,y=MY+(r+.5)*MC+Math.sin(tclock*3+c)*1.5;
       ctx.fillStyle='#0004';ctx.fillRect(x-12,y+7,26,4);ctx.fillStyle='#8a5a2b';rr(x-13,y-6,26,16,3);ctx.fill();ctx.fillStyle='#a8703a';rr(x-13,y-12,26,9,4);ctx.fill();
@@ -595,8 +598,8 @@ MODES.maze={
     for(const k of m.pow){const[c,r]=k.split(',').map(Number),x=MX+(c+.5)*MC,y=MY+(r+.5)*MC,s=1+Math.sin(tclock*6)*.12;ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='#ffcf1f';rr(-12,-6,18,10,3);ctx.fill();ctx.fillRect(-6,2,6,9);ctx.fillStyle='#8fd0ef';ctx.beginPath();ctx.arc(10,-1,4,0,7);ctx.fill();ctx.restore()}
     if(m.duck)drawDuck({x:MX+11.5*MC,y:MY+3.6*MC,vx:1});
     for(const r of m.rats){const rx=r.cx+(r.dir?DIRS[r.dir][0]*r.p:0),ry=r.cy+(r.dir?DIRS[r.dir][1]*r.p:0);ctx.save();
-      if(m.fright&&(m.fright>1.5||Math.sin(tclock*20)>0))ctx.filter='hue-rotate(180deg) brightness(1.6)';
-      ctx.translate(MX+(rx+.5)*MC,MY+(ry+.62)*MC);ctx.scale(.75,.75);drawRat({x:0,y:0,vx:r.dir==='left'?-1:1});if(!m.fright){ctx.fillStyle=['#ff3b30','#ff7ac8','#38c8ff','#ff9f1a'][r.i];ctx.beginPath();ctx.arc(r.dir==='left'?-10:10,-14,5,0,7);ctx.fill()}ctx.restore()}
+      const scared=m.fright&&(m.fright>1.5||Math.sin(tclock*20)>0);
+      ctx.translate(MX+(rx+.5)*MC,MY+(ry+.62)*MC);ctx.scale(.75,.75);drawRat({x:0,y:0,vx:r.dir==='left'?-1:1});if(!m.fright){ctx.fillStyle=['#ff3b30','#ff7ac8','#38c8ff','#ff9f1a'][r.i];ctx.beginPath();ctx.arc(r.dir==='left'?-10:10,-14,5,0,7);ctx.fill()}if(scared){ctx.globalAlpha=.55;ctx.fillStyle='#4aa8ff';ctx.beginPath();ctx.ellipse(0,-8,26,14,0,0,7);ctx.fill();ctx.globalAlpha=1}ctx.restore()}
     const d=m.d,dx=d.cx+(d.dir?DIRS[d.dir][0]*d.p:0),dy=d.cy+(d.dir?DIRS[d.dir][1]*d.p:0);
     if(G.inv>0&&Math.sin(tclock*30)>0)ctx.globalAlpha=.4;
     drawDirkS(MX+(dx+.5)*MC,MY+(dy+.5)*MC+15,.33,{face:d.face,run:d.dir?tclock*14:0,tool:m.fright?'spritze':undefined});ctx.globalAlpha=1;
@@ -609,12 +612,15 @@ MODES.maze={
 const CF=[515,430,345,260,175];
 const CLAD=[[0,300],[0,780],[1,180],[1,620],[2,430],[2,830],[3,240],[3,520]]; // [unteres Stockwerk, x]
 MODES.climb={
-  lives:true,btns:['left','right','up','down','a'],aLabel:'Springen',
-  init(){G.c={x:260,y:CF[0],fl:0,st:'walk',vy:0,face:1,run:0,barrels:[],next:1.5,
-    items:[{k:'seal',x:520,fl:0},{k:'seal',x:420,fl:1},{k:'seal',x:700,fl:2},{k:'duck',x:120,fl:2},{k:'seal',x:470,fl:3},{k:'seal',x:600,fl:4}]}},
+  lives:true,survive:true,bonus:()=>0,btns:['left','right','up','down','a'],aLabel:'Springen',
+  init(){G.c={round:1,vx:660,barrels:[],next:1.5};this.reset()},
+  reset(){const c=G.c;Object.assign(c,{x:260,y:CF[0],fl:0,st:'walk',vy:0,face:1,run:0,
+    items:[0,1,2,3,4].map(fl=>({k:'seal',x:rnd(120,840),fl})).concat([{k:'seal',x:rnd(120,840),fl:rnd(0,4)|0},{k:'duck',x:rnd(100,860),fl:1+(Math.random()*3|0)}])})},
+  nextRound(){const c=G.c;c.round++;c.vx=[660,790,420][(c.round-1)%3];c.barrels=[];c.next=1.2;this.reset();
+    pop(W/2,170,'Schieber '+c.round+'! Die Fässer werden wilder.','#ffcf1f',30);SFX.reload()},
   press(id){const c=G.c;if(id==='a'&&c.st==='walk'){c.st='jump';c.vy=-340;beep(500,.08,'square',.04,300)}},
   update(dt){
-    const c=G.c,prog=Math.min(1,G.time/G.L.time);
+    const c=G.c,prog=Math.min(1,G.time/G.L.time),rnd2=c.round-1;
     const lad=fl=>CLAD.find(l=>l[0]===fl&&Math.abs(l[1]-c.x)<18);
     if(c.st==='walk'||c.st==='jump'){
       const mv=(inp.right?1:0)-(inp.left?1:0);c.x+=mv*155*dt;if(mv){c.face=mv;c.run+=dt*14}c.x=Math.max(30,Math.min(930,c.x));
@@ -626,11 +632,12 @@ MODES.climb={
       const lo=CF[c.ladFrom],hi=CF[c.ladFrom+1];const v=(inp.down?1:0)-(inp.up?1:0);c.y+=v*115*dt;
       if(c.y<=hi){c.y=hi;c.fl=c.ladFrom+1;c.st='walk'}else if(c.y>=lo){c.y=lo;c.fl=c.ladFrom;c.st='walk'}
     }
-    c.next-=dt;if(c.next<=0){c.next=rnd(1.7,2.6)*(1-prog*.4);c.barrels.push({x:150,y:CF[4]-13,fl:4,dir:1,vy:0,fall:false,rot:0})}
-    const bs=150+prog*90;
+    c.next-=dt;if(c.next<=0){c.next=rnd(1.7,2.6)*(1-prog*.3)*Math.pow(.85,rnd2);c.barrels.push({x:150,y:CF[4]-13,fl:4,dir:1,vy:0,fall:false,rot:0})}
+    const bs=(150+prog*60)*(1+rnd2*.15);
     for(const b of c.barrels){
       if(b.fall){b.vy+=900*dt;b.y+=b.vy*dt;b.x+=b.dir*30*dt;const ty=CF[b.fl]-13;if(b.y>=ty){b.y=ty;b.fall=false;b.dir*=-1;b.vy=0}}
-      else{b.x+=b.dir*bs*dt;b.rot+=b.dir*dt*10;
+      else{const ox=b.x;b.x+=b.dir*bs*dt;b.rot+=b.dir*dt*10;
+        if(rnd2>0&&b.fl>0)for(const l of CLAD)if(l[0]===b.fl-1&&(ox-l[1])*(b.x-l[1])<=0&&Math.random()<.25+rnd2*.1){b.x=l[1];b.fl--;b.fall=true;b.vy=40;b.dir*=Math.random()<.5?1:-1;break}
         if((b.dir>0&&b.x>915)||(b.dir<0&&b.x<45)){if(b.fl===0)b.dead=1;else{b.fl--;b.fall=true}}}
       const hit=Math.abs(b.x-c.x)<20&&c.y>b.y-13&&c.y-58<b.y+13;
       if(hit&&!b.dead){if(hurt('Vom Schlammfass erwischt!')){b.dead=1;burst(b.x,b.y,'#6b4a2a')}}
@@ -638,7 +645,7 @@ MODES.climb={
     }
     c.barrels=c.barrels.filter(b=>!b.dead&&b.x>-30&&b.x<990);
     for(const it of c.items){if(!it.got&&it.fl===c.fl&&Math.abs(it.x-c.x)<20&&c.st!=='climb'){it.got=1;if(it.k==='duck'){addPts(100);pop(it.x,c.y-80,'+100 Entchen!','#ffe14d');SFX.bonus()}else{addPts(10);pop(it.x,c.y-80,'+10','#7dff9b',22);beep(880,.06,'square',.04)}}}
-    if(c.fl===4&&c.st==='walk'&&Math.abs(c.x-660)<30){addPts(10);pop(660,120,'Schieber zu! +10','#7dff9b',26);win(timeBonus())}
+    if(c.fl===4&&c.st==='walk'&&Math.abs(c.x-c.vx)<30){addPts(50);pop(c.vx,120,'Schieber zu! +50','#7dff9b',26);burst(c.vx,CF[4]-80,'#7dff9b',20);SFX.win();this.nextRound()}
   },
   draw(){
     const c=G.c,th=G.L.th;
@@ -658,15 +665,15 @@ MODES.climb={
     ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(80,125,9,0,7);ctx.arc(112,125,9,0,7);ctx.fill();ctx.fillStyle='#111';ctx.beginPath();ctx.arc(83,127,4,0,7);ctx.arc(115,127,4,0,7);ctx.fill();
     ctx.strokeStyle='#111';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(70,112);ctx.lineTo(90,118);ctx.moveTo(122,112);ctx.lineTo(102,118);ctx.stroke();ctx.beginPath();ctx.arc(96,152,10,3.6,5.8);ctx.stroke();
     // Schieber oben rechts
-    ctx.fillStyle='#596870';ctx.fillRect(652,CF[4]-80,16,80);ctx.save();ctx.translate(660,CF[4]-82);ctx.rotate(tclock*(G.done?6:0));ctx.strokeStyle='#c8322b';ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,0,18,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(-18,0);ctx.lineTo(18,0);ctx.moveTo(0,-18);ctx.lineTo(0,18);ctx.stroke();ctx.restore();
-    if(!G.done){ctx.fillStyle=Math.sin(tclock*8)>0?'#ff3b30':'#7a1a15';ctx.beginPath();ctx.arc(690,CF[4]-70,7,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='800 13px Nunito,sans-serif';ctx.textAlign='center';ctx.fillText('Ziel',660,CF[4]-108)}
+    ctx.fillStyle='#596870';ctx.fillRect(c.vx-8,CF[4]-80,16,80);ctx.save();ctx.translate(c.vx,CF[4]-82);ctx.rotate(tclock*(G.done?6:0));ctx.strokeStyle='#c8322b';ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,0,18,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(-18,0);ctx.lineTo(18,0);ctx.moveTo(0,-18);ctx.lineTo(0,18);ctx.stroke();ctx.restore();
+    if(!G.done){ctx.fillStyle=Math.sin(tclock*8)>0?'#ff3b30':'#7a1a15';ctx.beginPath();ctx.arc(c.vx+30,CF[4]-70,7,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='800 13px Nunito,sans-serif';ctx.textAlign='center';ctx.fillText('Ziel',c.vx,CF[4]-108)}
     for(const it of c.items)if(!it.got){if(it.k==='duck')drawDuck({x:it.x,y:CF[it.fl]-10,vx:1});else drawSeal(it.x,CF[it.fl]-16,8)}
     for(const b of c.barrels){ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.rot);ctx.fillStyle='#6b4a2a';ctx.beginPath();ctx.arc(0,0,13,0,7);ctx.fill();ctx.strokeStyle='#3e2a16';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,9,0,7);ctx.moveTo(-13,0);ctx.lineTo(13,0);ctx.stroke();ctx.restore()}
     if(G.inv>0&&Math.sin(tclock*30)>0)ctx.globalAlpha=.4;
     drawDirkS(c.x,c.y,.6,{face:c.face,run:c.st==='walk'&&(inp.left||inp.right)?c.run:0,climb:c.st==='climb'});ctx.globalAlpha=1;
     drawParts();
   },
-  hud(){return{label:'Hoch zum Schieber',frac:G.c.fl/4,good:1,text:'Etage '+(G.c.fl+1)+'/5'}}
+  hud(){return{label:'Schieber '+G.c.round+': hoch zum Ziel',frac:G.c.fl/4,good:1,text:'Etage '+(G.c.fl+1)+'/5'}}
 };
 
 /* ---------- Level 4: Kart-Rennen der Kollegen nach Lehmbach ---------- */
@@ -694,7 +701,7 @@ MODES.kart={
   get aLabel(){const k=G&&G.k;return k&&k.item&&!k.roll?ITEMN[k.item]:'–'},
   init(){
     const x=kc(0);
-    G.k={x,sp:0,dist:0,objs:[],shots:[],spawn:300,spin:0,boost:0,shield:0,start:3,item:null,roll:0,steerD:0,drift:0,best:3,pos:3,seg:0,duck:0,fin:false,tx:null,
+    G.k={x,sp:0,dist:0,objs:[],shots:[],spawn:300,spin:0,boost:0,shield:0,start:3,item:null,roll:0,steerD:0,drift:0,best:3,pos:3,seg:0,duck:0,nduck:700,fin:false,tx:null,
       riv:RIV.map((r,i)=>({name:r[0],col:r[1],hair:r[2],d:80+i*70,lx:i%2?52:-52,sp:0,spin:0,pref:rnd(.9,1),oil:rnd(5,10),want:i%2?52:-52}))};
   },
   press(id){const k=G.k;if(id!=='a'||!k.item||k.roll>0||k.start>0)return;
@@ -729,12 +736,12 @@ MODES.kart={
     const END=KSEG*KSEGS;
     while(k.spawn<k.dist+700&&k.spawn<END-200){
       const s=k.spawn,r=Math.random();
+      if(s>=k.nduck){k.nduck+=rnd(900,1400);k.objs.push({k:'duck',s,lx:rnd(-120,120)});k.spawn+=rnd(160,260);continue}
       if(Math.floor(s/900)!==Math.floor((s-260)/900)){for(const lx of[-90,0,90])k.objs.push({k:'box',s,lx})}
       else if(r<.22)k.objs.push({k:'boost',s,lx:rnd(-110,110)});
       else if(r<.45)k.objs.push({k:'cone',s,lx:rnd(-130,130)});
       else if(r<.62)k.objs.push({k:'puddle',s,lx:rnd(-110,110)});
       else if(r<.72)k.objs.push({k:'tractor',s,lx:rnd(-100,100),v:110});
-      else if(r<.8&&k.duck<5){k.duck++;k.objs.push({k:'duck',s,lx:rnd(-120,120)})}
       k.spawn+=rnd(160,260);
     }
     for(const o of k.objs){if(o.v)o.s+=o.v*dt;
@@ -770,7 +777,7 @@ MODES.kart={
     if(pos<k.best){addPts(10*(k.best-pos));pop(k.x,330,'Überholt! +'+10*(k.best-pos),'#7dff9b',22);k.best=pos}
     k.pos=pos;
     const seg=Math.min(KSEGS-1,Math.floor(k.dist/KSEG));if(seg>k.seg){k.seg=seg;pop(W/2,180,seg===KSEGS-1?'Letzte Etappe!':'Etappe '+(seg+1)+' von '+KSEGS,'#ffcf1f',36);SFX.reload()}
-    if(k.dist>=END){k.fin=true;const bonus=[100,50,20][pos-1];pop(W/2,260,pos===1?'1. Platz! Dirk ist zuerst da!':pos+'. Platz!','#ffe14d',40);win(bonus)}
+    if(k.dist>=END){k.fin=true;const t=G.time,bonus=Math.max(20,Math.round((75-t)/2)*10);G.kartTime=t;pop(W/2,220,(pos===1?'1. Platz! ':pos+'. Platz! ')+t.toFixed(1)+' s','#ffe14d',36);pop(W/2,290,'Tempo-Bonus +'+bonus,'#7dff9b',30);win(bonus)}
   },
   draw(){
     const k=G.k,th=G.L.th;
@@ -816,6 +823,7 @@ MODES.kart={
     const shown=k.roll>0?['turbo','schlamm','ring','ente'][Math.floor(tclock*12)%4]:k.item;
     if(shown){ctx.font='400 18px "Lilita One",sans-serif';ctx.fillStyle=shown==='turbo'?'#ffe14d':shown==='ring'?'#ffcf1f':shown==='ente'?'#fff36b':'#c99a6a';ctx.fillText(ITEMN[shown],W-66,214);ctx.fillStyle='#cfe0e3';ctx.font='700 11px Nunito,sans-serif';if(!(k.roll>0))ctx.fillText('A / Leertaste',W-66,236)}
     else{ctx.fillStyle='#ffffff77';ctx.font='700 11px Nunito,sans-serif';ctx.fillText('Bunte Kisten',W-66,212);ctx.fillText('einsammeln',W-66,226)}
+    ctx.textAlign='left';ctx.fillStyle='#0b1e24b0';rr(20,80,130,40,10);ctx.fill();ctx.fillStyle='#fff';ctx.font='400 24px "Lilita One",sans-serif';ctx.fillText(Math.max(0,G.time).toFixed(1)+' s',34,109);
     // Startampel
     if(k.start>-.8){const n=Math.ceil(k.start);ctx.fillStyle='#0b1e24e0';rr(W/2-90,120,180,64,14);ctx.fill();
       for(let i=0;i<3;i++){ctx.fillStyle=k.start<=0?'#38d66b':(3-n)>=i?'#ff3b30':'#3a2222';ctx.beginPath();ctx.arc(W/2-50+i*50,152,20,0,7);ctx.fill()}}
