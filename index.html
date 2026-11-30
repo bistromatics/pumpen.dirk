@@ -308,8 +308,8 @@ const LEVELS=[
   tip:'Dirk wirft nichts weg! Staple die Kisten zu vollen Reihen, dann sortiert er sie ins Regal. Links/rechts schieben, „Drehen“ (Pfeil hoch), runter schneller, „Abstellen“ (Leertaste) setzt die Kiste ab.'},
  {mode:'cross',timer:1,name:'Kläranlage Ufersmühle',sub:'Die kaputten Pumpen in Ufersmühle stehen am anderen Ufer. Dirk muss über die Straße und übers Becken.',done:'Geschafft! Morgen ist Dirks letzter Arbeitstag. Und ausgerechnet dann zieht ein Gewitter über Krummenohl auf …',short:'Übers Ufer',th:'nacht',time:60,goal:3,
   tip:'Tippe in die Richtung, in die Dirk hüpfen soll (oder Pfeiltasten). Über die Straße, dann auf Schwimmern übers Becken! Sind alle 3 Pumpen heil, geht es in die nächste, schnellere Runde, bis die Zeit um ist.'},
- {mode:'plat',name:'Kläranlage Krummenohl',sub:'Letzter Arbeitstag auf Dirks eigener Anlage, mitten im Gewitter. Läuft die Hauptpumpe, ist Feierabend für immer.',done:'',short:'Jump-and-Run-Finale',th:'sturm',time:110,
-  tip:'Heimspiel in Krummenohl! Links/rechts laufen, springen mit Sprung-Knopf (Leertaste). Auf Ratten springen, rote Werkzeugkisten von unten anstoßen (Kaffee gibt ein Herz), Schlammgruben meiden. Drei Abschnitte, ganz am Ende wartet die Hauptpumpe!'}
+ {mode:'plat',timer:1,name:'Kläranlage Krummenohl',sub:'Letzter Arbeitstag auf Dirks eigener Anlage, mitten im Gewitter. Läuft die Hauptpumpe, ist Feierabend für immer.',done:'',short:'Jump-and-Run-Finale',th:'sturm',time:90,
+  tip:'Heimspiel in Krummenohl! Links/rechts laufen, springen mit Sprung-Knopf (Leertaste). Auf Ratten springen, rote Werkzeugkisten von unten anstoßen (Kaffee gibt ein Herz), Schlammgruben meiden. Drei Abschnitte, ganz am Ende wartet die Hauptpumpe. Du hast 90 Sekunden, dann ist Feierabend, und alles bis dahin zählt!'}
 ].map(L=>({drain:4,seals:10,reloadT:.7,rat:1,...L,th:TH[L.th]}));
 
 const TYPES={
@@ -1166,7 +1166,7 @@ function platGen(n){
   return S;
 }
 MODES.plat={
-  lives:true,btns:['left','right','a'],aLabel:'Springen',
+  lives:true,survive:true,bonus:()=>0,btns:['left','right','a'],aLabel:'Springen',
   init(){G.p={stage:1,x:80,y:PGY,vx:0,vy:0,on:true,face:1,run:0,cam:0,check:80,coy:0,done:false,nb:rnd(4,7),gate:false};this.stage(1)},
   stage(n){const p=G.p;p.stage=n;p.S=platGen(n);p.x=80;p.y=PGY;p.vx=0;p.vy=0;p.on=true;p.check=80;p.cam=0;p.gate=false;p.plat=null;
     if(n>1)pop(W/2,170,'Abschnitt '+n+' von '+PSTAGES+'!','#ffcf1f',40)},

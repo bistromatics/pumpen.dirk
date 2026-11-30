@@ -31,7 +31,7 @@ function platGen(n){
   return S;
 }
 MODES.plat={
-  lives:true,btns:['left','right','a'],aLabel:'Springen',
+  lives:true,survive:true,bonus:()=>0,btns:['left','right','a'],aLabel:'Springen',
   init(){G.p={stage:1,x:80,y:PGY,vx:0,vy:0,on:true,face:1,run:0,cam:0,check:80,coy:0,done:false,nb:rnd(4,7),gate:false};this.stage(1)},
   stage(n){const p=G.p;p.stage=n;p.S=platGen(n);p.x=80;p.y=PGY;p.vx=0;p.vy=0;p.on=true;p.check=80;p.cam=0;p.gate=false;p.plat=null;
     if(n>1)pop(W/2,170,'Abschnitt '+n+' von '+PSTAGES+'!','#ffcf1f',40)},
