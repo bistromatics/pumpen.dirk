@@ -32,7 +32,7 @@ MODES.match={
     for(const k of kill){const[c,r]=k.split(',').map(Number);burst(MGX+(c+.5)*MS,MGY+(r+.5)*MS,'#ffffff',6);m.g[c][r]=null}
     for(let c=0;c<MCOLS;c++){const col=m.g[c].filter(Boolean),miss=MROWS-col.length;const fresh=Array.from({length:miss},(_,i)=>({t:Math.floor(Math.random()*6),oy:-(miss)*MS-40}));
       const nc=fresh.concat(col);nc.forEach((p,r)=>{const old=m.g[c].indexOf(p);if(old>=0)p.oy+=(old-r)*MS});m.g[c]=nc}
-    if(m.got>=G.L.goal)win(Math.round(G.time));
+    if(m.got>=G.L.goal)win(timeBonus());
   },
   update(dt){const m=G.mt;let moving=false;
     for(const col of m.g)for(const p of col)if(p&&p.oy<0){p.oy=Math.min(0,p.oy+900*dt);moving=true}

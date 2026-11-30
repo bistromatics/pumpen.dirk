@@ -6,7 +6,7 @@ const TYPES={
   gross:{taps:6,label:'Großschaden'}
 };
 function pumpInit(L){
-  G.over=0;G.seals=L.seals;G.reload=0;G.next=1.2;G.duck=null;G.rat=null;G.nduck=rnd(5,9);G.nrat=rnd(8,13);
+  G.over=0;G.stage=0;G.seals=L.seals;G.reload=0;G.next=1.2;G.duck=null;G.rat=null;G.nduck=rnd(5,9);G.nrat=rnd(8,13);
   G.cracks=[];G.ncrack=rnd(4,6);G.nbolt=rnd(5,8);G.bolt=null;G.light={x:480,y:330};
   const n=L.pumps,front=Math.ceil(n/2),back=n-front;G.pumps=[];
   const seed=G.lv*7.3;const jit=k=>Math.sin(seed+k*2.1)*22;
@@ -26,13 +26,14 @@ function pumpUpdate(dt){
   const broken=G.pumps.filter(p=>p.broken);
   if(G.next<=0){
     const ok=G.pumps.filter(p=>!p.broken);
-    if(ok.length&&broken.length<L.max){breakPump(ok[Math.floor(Math.random()*ok.length)],pickType(L.w));SFX.bad()}
-    const prog=1-G.time/L.time;G.next=rnd(L.iv[0],L.iv[1])*(1-prog*.25);
+    const D=pumpDiff();
+    if(ok.length&&broken.length<D.max){breakPump(ok[Math.floor(Math.random()*ok.length)],pickType(D.w));SFX.bad()}
+    G.next=rnd(L.iv[0],L.iv[1])*D.iv;
   }
   let rise=0;
   for(const p of G.pumps){
     p.rot+=dt*(p.broken?1:9);p.shake=Math.max(0,p.shake-dt*4);p.ok=Math.max(0,p.ok-dt);
-    if(p.broken){p.t+=dt;rise+=L.leak*(1+p.t*.06);emit(p,dt);
+    if(p.broken){p.t+=dt;rise+=L.leak*pumpDiff().leak*(1+p.t*.06);emit(p,dt);
       if(L.chain&&p.t>4&&!p.chained){p.chained=true;let best=null,bd=1e9;for(const q of G.pumps)if(!q.broken){const dd=Math.abs(q.x-p.x)+Math.abs(q.y-p.y)*2;if(dd<bd){bd=dd;best=q}}
         if(best){breakPump(best,'leck');best.chained=true;pop(best.x,best.y-150*best.s,'Kettenreaktion!','#ff8a5c',22);SFX.bad()}}}
   }
@@ -47,7 +48,17 @@ function pumpUpdate(dt){
   if(G.duck){G.duck.x+=G.duck.vx*dt;if(Math.abs(G.duck.x-G.duck.b.x)>G.duck.b.rx*.8){G.duck=null;G.nduck=rnd(7,12)}}
   if(L.rat){G.nrat-=dt;if(G.nrat<=0&&!G.rat){const dir=Math.random()<.5?1:-1;G.rat={x:dir>0?-30:W+30,y:474,vx:dir*rnd(190,260)}}}
   if(G.rat){G.rat.x+=G.rat.vx*dt;if(G.rat.x<-40||G.rat.x>W+40){G.rat=null;G.nrat=rnd(9,15)}}
-  if(G.over>=100)lose(G.L.name+' ist übergelaufen.');
+  // Endlos: Schwierigkeitsstufe ansagen
+  const st=Math.floor(G.time/30);if(L.endless&&st>(G.stage||0)){G.stage=st;pop(W/2,150,'Schicht-Stufe '+(st+1)+': alles wird schneller!','#ffcf1f',30);SFX.bad()}
+  if(G.over>=100){if(L.endless){const m=Math.floor(G.time/60),sec=Math.floor(G.time%60);G.L=Object.assign({},L,{done:'Du hast Büchel '+m+':'+String(sec).padStart(2,'0')+' Minuten lang gehalten, dann ist das Becken übergelaufen. '+L.done});win(0,'Übergelaufen! Schichtende.')}else lose(G.L.name+' ist übergelaufen.')}
+}
+// Schwierigkeit: im Endlos-Modus wächst sie mit der Zeit
+function pumpDiff(){
+  const L=G.L;
+  if(!L.endless){const prog=1-G.time/L.time;return{iv:1-prog*.25,max:L.max,leak:1,w:L.w}}
+  const t=G.time;
+  const w={leck:1,motor:Math.min(1,.2+t/60),zu:t>35?Math.min(1,(t-35)/50):0,eis:t>80?Math.min(.8,(t-80)/60):0,gross:t>120?Math.min(.7,(t-120)/80):0};
+  return{iv:Math.max(.28,1/(1+t/45)),max:Math.min(G.pumps.length,2+Math.floor(t/25)),leak:1+t/100,w};
 }
 function emit(p,dt){
   const s=p.s,b=p.broken;

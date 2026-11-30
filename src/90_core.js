@@ -3,7 +3,7 @@ let G=null,state='menu',muted=ls.get('dirk-mute',false),last=performance.now(),t
 let name=ls.get('dirk-name','');
 let hsDocs=[],db=null,dbReady=false;
 const inp={left:0,right:0,up:0,down:0,a:0};
-const BTN={left:{x:58,y:478,r:38,t:'◀'},right:{x:162,y:478,r:38,t:'▶'},up:{x:110,y:414,r:34,t:'▲'},down:{x:110,y:510,r:28,t:'▼'},a:{x:888,y:470,r:46,t:'A'}};
+const BTN={left:{x:54,y:468,r:36,t:'◀'},right:{x:170,y:468,r:36,t:'▶'},up:{x:112,y:408,r:30,t:'▲'},down:{x:112,y:516,r:24,t:'▼'},a:{x:888,y:470,r:46,t:'A'}};
 function addPts(n){G.score=Math.max(0,G.score+n);G.lvScore+=n}
 function drawParts(){for(const q of G.parts){ctx.globalAlpha=Math.max(0,Math.min(1,q.life));ctx.fillStyle=q.col;ctx.beginPath();ctx.arc(q.x,q.y,q.smoke?q.r*(2-q.life):q.r,0,7);ctx.fill()}ctx.globalAlpha=1}
 function hurt(msg){
@@ -17,12 +17,12 @@ function hurt(msg){
 function newGame(){G={lv:0,score:0,fixed:0,practice:false};startLevel(0)}
 function practice(i){G={lv:i,score:0,fixed:0,practice:true};startLevel(i)}
 function startLevel(i){
-  const L=LEVELS[i];G.lv=i;G.L=L;G.M=MODES[L.mode];G.time=L.time;G.lvFixed=0;G.lvScore=0;G.parts=[];G.pops=[];
-  G.intro=6;G.flash=0;G.red=0;G.inv=0;G.lives=3;G.done=false;
+  const L=LEVELS[i];G.lv=i;G.L=L;G.M=MODES[L.mode];G.time=L.timer?L.time:0;G.lvFixed=0;G.lvScore=0;G.parts=[];G.pops=[];
+  G.intro=1;G.go=false;G.flash=0;G.red=0;G.inv=0;G.lives=3;G.done=false;
   for(const k in inp)inp[k]=0;
   G.M.init(L);state='play';ov.classList.remove('on');
 }
-function win(bonus=50){if(G.done)return;G.done=true;setTimeout(()=>levelDone(bonus),700);SFX.win();pop(W/2,200,'Geschafft!','#7dff9b',48)}
+function win(bonus=50,msg){if(G.done)return;G.done=true;setTimeout(()=>levelDone(bonus),700);SFX.win();pop(W/2,200,msg||'Geschafft!',msg?'#ffcf1f':'#7dff9b',48)}
 function lose(msg){if(G.done)return;G.done=true;G.loseMsg=msg;setTimeout(()=>endGame(false),900);SFX.fail()}
 function update(dt){
   if(state!=='play')return;
@@ -30,11 +30,10 @@ function update(dt){
   G.parts=G.parts.filter(q=>q.life>0).slice(-500);
   for(const q of G.pops){q.y-=40*dt;q.life-=dt*.9}G.pops=G.pops.filter(q=>q.life>0);
   G.flash=Math.max(0,G.flash-dt*2.5);G.red=Math.max(0,G.red-dt*2);G.inv=Math.max(0,G.inv-dt);
-  if(G.intro>0){G.intro-=dt;return}
+  if(G.intro>0){if(G.go)G.intro-=dt;return}
   if(G.done)return;
-  G.time-=dt;
+  if(G.L.timer){G.time-=dt;if(G.time<=0){G.time=0;if(G.M.survive)win(G.M.bonus?G.M.bonus():50,'Feierabend-Glocke!');else lose('Die Zeit ist abgelaufen.');return}}else G.time+=dt;
   G.M.update(dt);
-  if(G.time<=0&&!G.done){if(G.M.survive)win(G.M.bonus?G.M.bonus():50);else lose('Die Zeit ist abgelaufen.')}
 }
 function levelDone(bonus){
   addPts(bonus);
@@ -66,7 +65,7 @@ function btnAt(p){const bs=G&&G.M.btns;if(!bs)return null;for(const id of bs){co
 function pressBtn(id){if(!inp[id]){inp[id]=1;G.M.press&&G.M.press(id)}}
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('pointerdown',e=>{
-  e.preventDefault();if(state==='play'&&G&&G.intro>.6){G.intro=.6;return}if(state!=='play'||G.intro>0||G.done)return;
+  e.preventDefault();if(state==='play'&&G&&G.intro>0){goPlay();return}if(state!=='play'||G.intro>0||G.done)return;
   try{cv.setPointerCapture(e.pointerId)}catch{}
   const p=toWorld(e);
   if(e.button===2){pressBtn('a');inp.a=0;return}
@@ -77,7 +76,9 @@ cv.addEventListener('pointermove',e=>{if(state!=='play'||!G)return;const p=toWor
 function ptrEnd(e){const b=ptrBtn.get(e.pointerId);ptrBtn.delete(e.pointerId);if(!G||state!=='play')return;if(b&&b!=='__'){inp[b]=0;G.M.release&&G.M.release(b)}else if(b==='__'){G.M.up&&G.M.up(toWorld(e))}}
 cv.addEventListener('pointerup',ptrEnd);cv.addEventListener('pointercancel',ptrEnd);
 const KEYS={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',Space:'a',KeyX:'a',KeyR:'a',Enter:'a'};
-addEventListener('keydown',e=>{const id=KEYS[e.code];if(!id||state!=='play'||!G)return;e.preventDefault();if(G.intro>0||G.done||e.repeat)return;pressBtn(id)});
+addEventListener('keydown',e=>{const id=KEYS[e.code];if(!id||state!=='play'||!G)return;e.preventDefault();if(G.intro>0){if(id==='a')goPlay();return}if(G.done||e.repeat)return;pressBtn(id)});
+function goPlay(){if(!G.go){G.go=true;G.intro=.6;SFX.reload()}}
+function timeBonus(){return Math.max(20,Math.round(G.L.timer?G.time:G.L.time-G.time))}
 addEventListener('keyup',e=>{const id=KEYS[e.code];if(!id||!G)return;inp[id]=0;G.M.release&&state==='play'&&G.M.release(id)});
 addEventListener('blur',()=>{for(const k in inp)inp[k]=0});
 
@@ -97,7 +98,8 @@ function drawHUD(){
   ctx.fillStyle='#cfe0e3';ctx.font='700 13px Nunito,sans-serif';ctx.fillText(G.practice?'Punkte (Übung)':'Punkte',22,60);
   ctx.fillStyle='#0b1e24b0';rr(W/2-130,10,260,58,12);ctx.fill();
   ctx.textAlign='center';ctx.fillStyle='#cfe0e3';ctx.font='700 13px Nunito,sans-serif';ctx.fillText('Level '+(G.lv+1)+': '+L.name,W/2,28);
-  const tl=Math.max(0,Math.ceil(G.time));ctx.fillStyle=tl<=10&&Math.sin(tclock*8)>0?'#ff6b5c':'#fff';ctx.font='400 28px "Lilita One",sans-serif';ctx.fillText(tl+' s',W/2,58);
+  if(L.timer){const tl=Math.max(0,Math.ceil(G.time));ctx.fillStyle=tl<=10&&Math.sin(tclock*8)>0?'#ff6b5c':'#fff';ctx.font='400 28px "Lilita One",sans-serif';ctx.fillText(tl+' s',W/2,58)}
+  else{ctx.fillStyle='#fff';ctx.font='400 26px "Lilita One",sans-serif';ctx.fillText(L.short,W/2,58)}
   ctx.fillStyle='#0b1e24b0';rr(W-230,10,220,58,12);ctx.fill();
   const h=G.M.hud();ctx.textAlign='left';ctx.fillStyle='#cfe0e3';ctx.font='700 13px Nunito,sans-serif';ctx.fillText(h.label,W-218,28);
   if(h.frac!=null){ctx.fillStyle='#ffffff22';rr(W-218,36,196,18,9);ctx.fill();const o=h.frac;ctx.fillStyle=h.good?'#6fbf73':o>.75?'#ff3b30':o>.45?'#ff9f1a':'#6fbf73';rr(W-218,36,Math.max(18,196*Math.min(1,o)),18,9);ctx.fill();
@@ -111,7 +113,7 @@ function drawTitleCard(){
   drawTitle('Level '+(G.lv+1)+': '+L.name,170,900,44);
   ctx.fillStyle='#ffe9a0';ctx.font='italic 700 20px Nunito,sans-serif';let y=wrapText(L.sub,W/2,208,820,26);
   ctx.fillStyle='#cfe0e3';ctx.font='700 17px Nunito,sans-serif';y=wrapText(L.tip,W/2,y+38,820,23);
-  ctx.fillStyle='#ffcf1f';ctx.font='400 30px "Lilita One",sans-serif';ctx.fillText(G.intro>.6?Math.ceil(G.intro-.6)+' …':'Los!',W/2,Math.min(425,y+48));
+  ctx.fillStyle='#ffcf1f';ctx.font='400 30px "Lilita One",sans-serif';if(G.go)ctx.fillText('Los!',W/2,Math.min(425,y+48));else{const by=Math.min(400,y+22),pl=1+Math.sin(tclock*5)*.04;ctx.save();ctx.translate(W/2,by+22);ctx.scale(pl,pl);ctx.fillStyle='#ffcf1f';rr(-150,-24,300,48,24);ctx.fill();ctx.fillStyle='#0b1e24';ctx.font='400 26px "Lilita One",sans-serif';ctx.fillText('▶ Los geht\'s!',0,9);ctx.restore();ctx.fillStyle='#cfe0e3';ctx.font='700 13px Nunito,sans-serif';ctx.fillText('Antippen oder Leertaste drücken',W/2,Math.min(436,by+62))}
 }
 function render(){
   const r=stage.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),cw=Math.round(r.width*dpr),ch=Math.round(r.height*dpr);
@@ -175,12 +177,12 @@ function paintHS(){
   const oh=document.getElementById('ovhs');if(oh)oh.innerHTML=hsHTML();
 }
 /* Bestenliste: auf GitHub Pages über Supabase, im Claude-Artefakt über dessen eingebaute Datenbank. */
-const SUPA=/claude/.test(location.hostname)?{url:'',key:''}:{url:'https://yybzyfbsfxoucppizfry.supabase.co',key:'sb_publishable_CgyK1t0wmq-Nj3ouvhsz6w_dTXW2gFj'};
+const SUPA={url:'https://yybzyfbsfxoucppizfry.supabase.co',key:'sb_publishable_CgyK1t0wmq-Nj3ouvhsz6w_dTXW2gFj'};
 const supaH=()=>SUPA.key.startsWith('sb_')?{apikey:SUPA.key,'Content-Type':'application/json'}:{apikey:SUPA.key,Authorization:'Bearer '+SUPA.key,'Content-Type':'application/json'};
 async function supaLoad(){
   try{const r=await fetch(SUPA.url+'/rest/v1/highscores?select=name,score,level&order=score.desc&limit=20',{headers:supaH()});if(!r.ok)throw 0;
-    hsDocs=(await r.json()).filter(h=>h&&typeof h.score==='number');dbReady=true;paintHS()}
-  catch{document.getElementById('hsState').textContent='Bestenliste ist gerade nicht erreichbar.'}
+    hsDocs=(await r.json()).filter(h=>h&&typeof h.score==='number');dbReady=true;paintHS();return true}
+  catch{if(SUPA.url)document.getElementById('hsState').textContent='Bestenliste ist gerade nicht erreichbar.';return false}
 }
 async function saveScore(score,level){
   if(score<=0)return'0 Punkte kommen nicht in die Bestenliste.';
@@ -198,7 +200,8 @@ async function saveScore(score,level){
   catch(e){return e&&e.code==='invalid_argument'?'Du darfst hier nur mitlesen. Bitte die Besitzerin, dich als Mitwirkende/n freizugeben.':e&&e.code==='quota_exceeded'?'Die Bestenliste ist voll.':'Speichern hat nicht geklappt. Dein Rekord bleibt auf diesem Gerät.'}
 }
 async function initDB(tries=0){
-  if(SUPA.url){supaLoad();setInterval(()=>{if(state!=='play')supaLoad()},30000);return}
+  if(SUPA.url&&tries===0){if(await supaLoad()){setInterval(()=>{if(state!=='play')supaLoad()},30000);return}
+    if(!/claude/.test(location.hostname))return;SUPA.url=''}
   if(!window.claude||!window.claude.use){if(tries<10)setTimeout(()=>initDB(tries+1),500);else noDB();return}
   try{db=await window.claude.use('db')}catch{db=null}
   if(!db){noDB();return}
@@ -208,7 +211,7 @@ async function initDB(tries=0){
     if(!s.metadata.fromCache){dbReady=true;clearTimeout(timer)}paintHS();
   },()=>{clearTimeout(timer);document.getElementById('hsState').textContent='Bestenliste ist gerade nicht erreichbar.'});
 }
-function noDB(){const b=ls.get('dirk-best',0);document.getElementById('hsState').textContent='Globale Bestenliste nicht verfügbar (nicht angemeldet?). Dein Rekord auf diesem Gerät: '+b+' Punkte.'}
+function noDB(){const b=ls.get('dirk-best',0);document.getElementById('hsState').innerHTML='Die globale Bestenliste gibt es auf <a href="https://bistromatics.github.io/pumpen.dirk/" target="_blank" rel="noopener">bistromatics.github.io/pumpen.dirk</a>. Dein Rekord auf diesem Gerät: '+b+' Punkte.'}
 
 /* ---------- Buttons ---------- */
 const mb=document.getElementById('mute');const setM=()=>{mb.textContent=muted?'Ton aus':'Ton an'};setM();

@@ -7,7 +7,7 @@ MODES.climb={
     items:[{k:'seal',x:520,fl:0},{k:'seal',x:420,fl:1},{k:'seal',x:700,fl:2},{k:'duck',x:120,fl:2},{k:'seal',x:470,fl:3},{k:'seal',x:600,fl:4}]}},
   press(id){const c=G.c;if(id==='a'&&c.st==='walk'){c.st='jump';c.vy=-340;beep(500,.08,'square',.04,300)}},
   update(dt){
-    const c=G.c,prog=1-G.time/G.L.time;
+    const c=G.c,prog=Math.min(1,G.time/G.L.time);
     const lad=fl=>CLAD.find(l=>l[0]===fl&&Math.abs(l[1]-c.x)<18);
     if(c.st==='walk'||c.st==='jump'){
       const mv=(inp.right?1:0)-(inp.left?1:0);c.x+=mv*155*dt;if(mv){c.face=mv;c.run+=dt*14}c.x=Math.max(30,Math.min(930,c.x));
@@ -31,7 +31,7 @@ MODES.climb={
     }
     c.barrels=c.barrels.filter(b=>!b.dead&&b.x>-30&&b.x<990);
     for(const it of c.items){if(!it.got&&it.fl===c.fl&&Math.abs(it.x-c.x)<20&&c.st!=='climb'){it.got=1;if(it.k==='duck'){addPts(100);pop(it.x,c.y-80,'+100 Entchen!','#ffe14d');SFX.bonus()}else{addPts(10);pop(it.x,c.y-80,'+10','#7dff9b',22);beep(880,.06,'square',.04)}}}
-    if(c.fl===4&&c.st==='walk'&&Math.abs(c.x-660)<30){addPts(10);pop(660,120,'Schieber zu! +10','#7dff9b',26);win(Math.round(G.time))}
+    if(c.fl===4&&c.st==='walk'&&Math.abs(c.x-660)<30){addPts(10);pop(660,120,'Schieber zu! +10','#7dff9b',26);win(timeBonus())}
   },
   draw(){
     const c=G.c,th=G.L.th;

@@ -16,10 +16,14 @@ MODES.blocks={
   down(p){if(p.x>BX&&p.x<BX+BW*BC&&p.y>BY&&p.y<BY+BH*BC)this.rot()},
   lock(){const b=G.bl,c=b.cur;for(const[cx,cy]of c.cells){if(c.y+cy<0){lose('Das Lager quillt über.');return}b.grid[c.y+cy][c.x+cx]=c.t}
     beep(160,.06,'square',.04);
-    const full=[];b.grid.forEach((row,i)=>{if(row.every(v=>v>=0))full.push(i)});
-    if(full.length){for(const i of full){b.grid.splice(i,1);b.grid.unshift(Array(BW).fill(-1));for(let k=0;k<12;k++)G.parts.push({x:BX+rnd(0,BW*BC),y:BY+i*BC+13,vx:rnd(-150,150),vy:-rnd(60,200),g:500,life:.8,col:BCOL[Math.floor(Math.random()*7)],r:rnd(3,5)})}
+    // Volle Reihen räumen, danach rutscht alles nach unten in die Lücken (auch mehrfach hintereinander)
+    const full=[];
+    for(let pass=0;pass<10;pass++){const now=[];b.grid.forEach((row,i)=>{if(row.every(v=>v>=0))now.push(i)});if(!now.length)break;
+      for(const i of now){b.grid[i]=Array(BW).fill(-1);full.push(i);for(let k=0;k<12;k++)G.parts.push({x:BX+rnd(0,BW*BC),y:BY+i*BC+13,vx:rnd(-150,150),vy:-rnd(60,200),g:500,life:.8,col:BCOL[Math.floor(Math.random()*7)],r:rnd(3,5)})}
+      for(let x=0;x<BW;x++){let w=BH-1;for(let y=BH-1;y>=0;y--)if(b.grid[y][x]>=0){const v=b.grid[y][x];b.grid[y][x]=-1;b.grid[w][x]=v;w--}}}
+    if(full.length){
       b.lines+=full.length;const pts=full.length>=4?100:10*full.length;addPts(pts);pop(BX+BW*BC/2,BY+200,full.length>=4?'+100 Großinventur!':'+'+pts+' ins Regal sortiert','#7dff9b',26);SFX.fix();
-      if(b.lines>=G.L.goal){win(Math.round(G.time));return}}
+      if(b.lines>=G.L.goal){win(timeBonus());return}}
     this.spawn()},
   update(dt){const b=G.bl;
     if(inp.left||inp.right){b.rep+=dt;if(b.rep>.06){b.rep=0;this.shift(inp.left?-1:1)}}

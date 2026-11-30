@@ -26,7 +26,7 @@ MODES.snake={
         burst(SX+(h.x+.5)*SC,SY+(h.y+.5)*SC,'#8fd0ef',20);if(hurt('Schlauch geknickt!')&&G.lives>0)this.reset();return}
       s.body.unshift(n);
       if(n.x===s.leak.x&&n.y===s.leak.y){s.got++;addPts(10);pop(SX+n.x*SC,SY+n.y*SC,'+10 Leck dicht','#7dff9b',22);SFX.fix();
-        if(s.got>=G.L.goal){win(Math.round(G.time));return}this.place()}
+        if(s.got>=G.L.goal){win(timeBonus());return}this.place()}
       else s.body.pop();
       if(s.duck&&n.x===s.duck.x&&n.y===s.duck.y){addPts(100);pop(SX+n.x*SC,SY+n.y*SC,'+100 Entchen!','#ffe14d');SFX.bonus();s.duck=null}
     }

@@ -12,11 +12,11 @@ const MZ=["#######################",
 "#.......#..D..#.......#",
 "#o#####.#######.#####o#",
 "#######################"];
-const MC=36,MX=66,MY=92,DIRS={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};
+const MC=32,MX=204,MY=122,DIRS={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};
 function mzOpen(c,r,rat){const ch=(MZ[r]||'')[c];return ch!==undefined&&ch!=='#'&&(rat||ch!=='H')}
 function dirTo(dx,dy){return Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up')}
 MODES.maze={
-  lives:true,
+  lives:true,btns:['left','right','up','down'],
   init(){
     const m={pel:new Map(),pow:new Set(),fright:0,ate:0,duck:null};
     CHESTS.forEach(([n,c,r])=>m.pel.set(c+','+r,n));
@@ -36,12 +36,17 @@ MODES.maze={
     }
   },
   update(dt){
-    const m=G.m,d=m.d,prog=1-G.time/G.L.time;
+    const m=G.m,d=m.d,prog=Math.min(1,G.time/G.L.time);
     m.fright=Math.max(0,m.fright-dt);
     // Umkehr sofort erlauben
     const opp={left:'right',right:'left',up:'down',down:'up'};
     if(d.next&&d.dir&&d.next===opp[d.dir]&&d.p>0){const[dx,dy]=DIRS[d.dir];d.cx+=dx;d.cy+=dy;d.p=1-d.p;d.dir=d.next}
-    this.step(d,6.5,dt,false,e=>{
+    // Kurven-Toleranz: kurz nach einer Kreuzung darf man noch abbiegen, kurz davor schon vorab
+    else if(d.next&&d.dir&&d.next!==d.dir){const[nx,ny]=DIRS[d.next],[fx,fy]=DIRS[d.dir];
+      if(d.p<.4&&mzOpen(d.cx+nx,d.cy+ny)){d.p=0;d.dir=d.next;d.face=nx?nx:d.face}
+      else if(d.p>.6&&mzOpen(d.cx+fx+nx,d.cy+fy+ny)){d.cx+=fx;d.cy+=fy;d.p=0;d.dir=d.next;d.face=nx?nx:d.face;
+        const key=d.cx+','+d.cy;if(m.pel.has(key)||m.pow.has(key)){d.dir=null;d.next=DIRS[d.next]?d.next:null}}}
+    this.step(d,7,dt,false,e=>{
       const key=e.cx+','+e.cy;
       if(m.pel.has(key)){const n=m.pel.get(key);m.pel.delete(key);addPts(10);m.ate++;pop(MX+(e.cx+.5)*MC,MY+e.cy*MC,'Kläranlage '+n+'! +10','#7dff9b',20);SFX.fix()}
       if(m.pow.delete(key)){m.fright=6;pop(MX+e.cx*MC,MY+e.cy*MC,'Spülpistole!','#8fd0ef',24);SFX.reload()}
@@ -70,7 +75,7 @@ MODES.maze={
         else if(hurt('Die Ratte hat dich erwischt!')){if(G.lives>0)this.reset();return}
       }
     }
-    if(m.pel.size===0)win(Math.round(G.time));
+    if(m.pel.size===0)win(timeBonus());
   },
   draw(){
     const m=G.m,th=G.L.th;
@@ -81,7 +86,7 @@ MODES.maze={
       else if(ch==='H'){ctx.fillStyle='#7a5a3a';ctx.fillRect(x,y,MC,MC)}
       else{ctx.fillStyle='#6b7177';ctx.fillRect(x,y,MC,MC);ctx.fillStyle='#e8e2c8';
         const h=mzOpen(c-1,r)||mzOpen(c+1,r),v=mzOpen(c,r-1)||mzOpen(c,r+1);if(h&&!v)ctx.fillRect(x+8,y+MC/2-1,MC-16,2);else if(v&&!h)ctx.fillRect(x+MC/2-1,y+8,2,MC-16)}}
-    ctx.fillStyle='#ffffffcc';ctx.font='400 22px "Lilita One",sans-serif';ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillText('Unterwegs im Bergischen',MX,MY-10);
+    ctx.fillStyle='#ffffffcc';ctx.font='400 22px "Lilita One",sans-serif';ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillText('Unterwegs im Bergischen',MX,MY-14);
     for(const[k,n]of m.pel){const[c,r]=k.split(',').map(Number),x=MX+(c+.5)*MC,y=MY+(r+.5)*MC+Math.sin(tclock*3+c)*1.5;
       ctx.fillStyle='#0004';ctx.fillRect(x-12,y+7,26,4);ctx.fillStyle='#8a5a2b';rr(x-13,y-6,26,16,3);ctx.fill();ctx.fillStyle='#a8703a';rr(x-13,y-12,26,9,4);ctx.fill();
       ctx.fillStyle='#ffcf1f';ctx.fillRect(x-13,y-4,26,3);ctx.fillRect(x-2,y-5,4,6);ctx.fillStyle='#2f7fb5';ctx.beginPath();ctx.arc(x,y+4,3,0,7);ctx.fill();
