@@ -3,6 +3,7 @@ const BW=10,BH=18,BC=25,BX=355,BY=80;
 const SHAPES=[[[0,1],[1,1],[2,1],[3,1]],[[0,0],[1,0],[0,1],[1,1]],[[1,0],[0,1],[1,1],[2,1]],[[0,0],[0,1],[1,1],[2,1]],[[2,0],[0,1],[1,1],[2,1]],[[1,0],[2,0],[0,1],[1,1]],[[0,0],[1,0],[1,1],[2,1]]];
 const BCOL=['#2f7fb5','#ffcf1f','#8a6a9e','#c8322b','#d2772a','#6fbf73','#9aa4aa'];
 MODES.blocks={
+  endless:true,
   btns:['left','right','up','down','a'],aLabel:'Abstellen',
   init(){const b={grid:Array.from({length:BH},()=>Array(BW).fill(-1)),lines:0,acc:0,rep:0,bag:[]};G.bl=b;b.next=this.rand();this.spawn()},
   rand(){const b=G.bl;if(!b.bag.length)b.bag=[0,1,2,3,4,5,6].sort(()=>Math.random()-.5);return b.bag.pop()},
@@ -23,11 +24,11 @@ MODES.blocks={
       for(let x=0;x<BW;x++){let w=BH-1;for(let y=BH-1;y>=0;y--)if(b.grid[y][x]>=0){const v=b.grid[y][x];b.grid[y][x]=-1;b.grid[w][x]=v;w--}}}
     if(full.length){
       b.lines+=full.length;const pts=full.length>=4?100:10*full.length;addPts(pts);pop(BX+BW*BC/2,BY+200,full.length>=4?'+100 Großinventur!':'+'+pts+' ins Regal sortiert','#7dff9b',26);SFX.fix();
-      if(b.lines>=G.L.goal){win(timeBonus());return}}
+      if(Math.floor(b.lines/5)>Math.floor((b.lines-full.length)/5))pop(BX+BW*BC/2,BY+150,'Schneller!','#ffcf1f',30)}
     this.spawn()},
   update(dt){const b=G.bl;
     if(inp.left||inp.right){b.rep+=dt;if(b.rep>.06){b.rep=0;this.shift(inp.left?-1:1)}}
-    const iv=inp.down?.04:Math.max(.25,.7-b.lines*.06);b.acc+=dt;
+    const iv=inp.down?.04:Math.max(.07,.7*Math.pow(.93,b.lines));b.acc+=dt;
     if(b.acc>=iv){b.acc=0;const c=b.cur;if(!this.hit(c.cells,c.x,c.y+1))c.y++;else this.lock()}},
   cellDraw(x,y,t,a=1){ctx.globalAlpha=a;ctx.fillStyle='#b8874f';ctx.fillRect(x+1,y+1,BC-2,BC-2);ctx.fillStyle='#d2a56a';ctx.fillRect(x+1,y+1,BC-2,3);ctx.fillStyle='#8a5f33';ctx.fillRect(x+1,y+BC-4,BC-2,3);
     ctx.fillStyle=BCOL[t];ctx.fillRect(x+4,y+6,BC-8,BC-12);const cx=x+BC/2,cy=y+BC/2;ctx.fillStyle='#fff';ctx.strokeStyle='#fff';ctx.lineWidth=2;

@@ -3,7 +3,7 @@ const XR=i=>500-i*46;
 const XLANES=[null,{k:'road',dir:1,sp:110,len:70,gap:280,t:'van'},{k:'road',dir:-1,sp:150,len:130,gap:380,t:'truck'},{k:'road',dir:1,sp:210,len:60,gap:260,t:'car'},null,
   {k:'water',dir:-1,sp:70,len:170,gap:270},{k:'water',dir:1,sp:100,len:130,gap:240},{k:'water',dir:-1,sp:85,len:180,gap:300},null];
 MODES.cross={
-  lives:true,survive:true,
+  lives:true,endless:true,
   init(){const x={round:1,mul:1,objs:[],pumps:[200,480,760].map(px=>({x:px,ok:false}))};G.x=x;
     XLANES.forEach((L,i)=>{if(!L)return;for(let p=-300+Math.random()*L.gap;p<W+300;p+=L.gap+rnd(-30,40))x.objs.push({row:i,x:p,len:L.len,L})});this.reset()},
   reset(){G.x.d={row:0,x:480,hop:0,fx:480,frow:0,face:1}},

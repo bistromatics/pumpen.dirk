@@ -16,13 +16,15 @@ const MC=32,MX=204,MY=122,DIRS={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};
 function mzOpen(c,r,rat){c=(c+23)%23;const ch=(MZ[r]||'')[c];return ch!==undefined&&ch!=='#'&&(rat||ch!=='H')}
 function dirTo(dx,dy){return Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up')}
 MODES.maze={
-  lives:true,btns:['left','right','up','down'],
+  lives:true,endless:true,btns:['left','right','up','down'],
   init(){
-    const m={pel:new Map(),pow:new Set(),fright:0,ate:0,duck:null};
+    G.m={round:1};this.fill()},
+  fill(){
+    const m=Object.assign(G.m,{pel:new Map(),pow:new Set(),fright:0,ate:0,duck:null,duckDone:0});
     CHESTS.forEach(([n,c,r])=>m.pel.set(c+','+r,n));
     MZ.forEach((row,r)=>[...row].forEach((ch,c)=>{if(ch==='o')m.pow.add(c+','+r)}));
     m.dots=new Set();MZ.forEach((row,r)=>[...row].forEach((ch,c)=>{const k=c+','+r;if(ch==='.'&&!m.pel.has(k)&&!(r===9&&c===11)&&!(r===3&&(c<2||c>20)))m.dots.add(k)}));
-    m.total=m.pel.size;m.dtotal=m.dots.size;m.mt=0;G.m=m;this.reset();
+    m.total=m.pel.size;m.dtotal=m.dots.size;m.mt=0;this.reset();
   },
   reset(){const m=G.m;m.d={cx:11,cy:9,p:0,dir:null,next:null,face:1};
     m.rats=[0,1,2,3].map(i=>({cx:[11,10,12,11][i],cy:7,p:0,dir:null,wait:[0,2.5,5,8][i],home:true,i}));m.mt=0;},
@@ -31,7 +33,7 @@ MODES.maze={
   up(p){if(this.sw){const dx=p.x-this.sw.x,dy=p.y-this.sw.y;if(Math.hypot(dx,dy)>30)G.m.d.next=dirTo(dx,dy)}this.sw=null},
   collect(e){const m=G.m,key=e.cx+','+e.cy;if(m.pel.has(key)){const n=m.pel.get(key);m.pel.delete(key);addPts(10);m.ate++;pop(MX+(e.cx+.5)*MC,MY+e.cy*MC,'Kläranlage '+n+'! +10','#7dff9b',20);SFX.fix()}
       if(m.dots.delete(key)){addPts(1);if(m.dots.size%2)beep(1100,.025,'square',.015)}
-      if(m.pow.delete(key)){m.fright=5;pop(MX+e.cx*MC,MY+e.cy*MC,'Spülpistole!','#8fd0ef',24);SFX.reload()}},
+      if(m.pow.delete(key)){m.fright=Math.max(2,5.5-m.round*.5);pop(MX+e.cx*MC,MY+e.cy*MC,'Spülpistole!','#8fd0ef',24);SFX.reload()}},
   step(e,sp,dt,rat,choose){
     let rem=sp*dt;
     for(let guard=0;guard<4&&rem>0;guard++){
@@ -62,7 +64,7 @@ MODES.maze={
     for(const r of m.rats){
       if(r.wait>0){r.wait-=dt;continue}
       const tun=r.cy===3&&(r.cx<3||r.cx>19);
-      const sp=r.home?3:m.fright?3.4:tun?3.6:5.4+eaten*1.8+prog*.6;
+      const sp=r.home?3:m.fright?3.4:tun?3.6:Math.min(7.4,5.2+eaten*1.6+(m.round-1)*.5);
       this.step(r,sp,dt,true,e=>{
         if(MZ[e.cy][e.cx]!=='H')e.home=false;
         const back=e.dir?opp[e.dir]:null;let opts=Object.keys(DIRS).filter(k=>mzOpen(e.cx+DIRS[k][0],e.cy+DIRS[k][1],true)&&k!==back);
@@ -85,7 +87,7 @@ MODES.maze={
         else if(hurt('Die Ratte hat dich erwischt!')){if(G.lives>0)this.reset();return}
       }
     }
-    if(m.pel.size===0&&m.dots.size===0)win(timeBonus());
+    if(m.pel.size===0&&m.dots.size===0){m.round++;addPts(50);pop(W/2,170,'Alles eingesammelt! +50  Runde '+m.round,'#ffcf1f',30);SFX.win();this.fill()}
   },
   drawBg(){
     ctx.fillStyle='#5f8f4a';ctx.fillRect(0,0,W,H);
@@ -116,5 +118,5 @@ MODES.maze={
     drawDirkS(MX+(dx+.5)*MC,MY+(dy+.5)*MC+15,.33,{face:d.face,run:d.dir?tclock*14:0,tool:m.fright?'spritze':undefined});ctx.globalAlpha=1;
     drawParts();
   },
-  hud(){const m=G.m,left=m.pel.size;return{label:'Kleinteile und Truhen',frac:1-(left+m.dots.size)/(m.total+m.dtotal),good:1,text:'Truhen '+(m.total-left)+' / '+m.total}}
+  hud(){const m=G.m,left=m.pel.size;return{label:'Runde '+m.round+': Kleinteile und Truhen',frac:1-(left+m.dots.size)/(m.total+m.dtotal),good:1,text:'Truhen '+(m.total-left)+' / '+m.total}}
 };

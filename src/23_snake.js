@@ -1,6 +1,7 @@
 /* ---------- Level 5: Der Spülschlauch ---------- */
 const SC=38,SX=62,SY=96,SW=22,SH=11;
 MODES.snake={
+  endless:true,
   init(){G.s={got:0,duck:null,nduck:12};this.reset();this.place()},
   reset(){const s=G.s;s.body=[{x:5,y:5},{x:4,y:5},{x:3,y:5}];s.dir='right';s.q=[];s.acc=0;s.wait=.8},
   place(){const s=G.s;let c;do{c={x:Math.floor(Math.random()*SW),y:Math.floor(Math.random()*SH)}}while(s.body.some(b=>b.x===c.x&&b.y===c.y)||(s.duck&&s.duck.x===c.x&&s.duck.y===c.y));s.leak=c},

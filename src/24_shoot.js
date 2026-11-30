@@ -7,12 +7,12 @@ function drawPoo(x,y,r,sc=1,col='#6b4423',frame=0){ctx.save();ctx.translate(x,y)
   ctx.strokeStyle='#111';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-5,-3.5);ctx.lineTo(-1.5,-2.5);ctx.moveTo(5,-3.5);ctx.lineTo(1.5,-2.5);ctx.stroke();ctx.restore()}
 const BUNK=['..####..','.######.','########','###..###','##....##'];
 MODES.shoot={
-  lives:true,btns:['left','right','a'],aLabel:'Spritzen',
+  lives:true,endless:true,btns:['left','right','a'],aLabel:'Spritzen',
   init(){G.sh={x:480,tx:null,wave:0,shots:[],drops:[],cd:0,duck:null,nduck:10,stepT:0,frame:0,note:0,bunk:[]};
     for(const bx of[170,370,590,790])BUNK.forEach((row,r)=>[...row].forEach((ch,c)=>{if(ch==='#')G.sh.bunk.push({x:bx-32+c*8,y:404+r*8})}));
     this.wave()},
   wave(){const s=G.sh,rows=5,cols=9;s.inv=[];s.dx=1;s.stepT=.5;
-    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)s.inv.push({x:190+c*62,y:118+r*44+s.wave*30,r,alive:true});
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)s.inv.push({x:190+c*62,y:118+r*44+Math.min(s.wave,4)*18,r,alive:true});
     s.drop=1.5;s.total=s.inv.length},
   press(id){if(id==='a')this.fire()},
   fire(){const s=G.sh;if(s.shots.length>=1||s.cd>0)return;s.cd=.12;s.shots.push({x:s.x+22,y:470});beep(1400,.05,'triangle',.03,-600);
@@ -27,13 +27,13 @@ MODES.shoot={
     const alive=s.inv.filter(i=>i.alive),n=alive.length;
     // Marsch in Schritten, je weniger übrig, desto schneller
     s.stepT-=dt;
-    if(s.stepT<=0&&n){s.stepT=Math.max(.045,.55*(n/s.total))*(1-s.wave*.15);s.frame^=1;
+    if(s.stepT<=0&&n){s.stepT=Math.max(.04,.55*(n/s.total))*Math.pow(.88,s.wave);s.frame^=1;
       beep([98,87,78,73][s.note++%4],.09,'square',.06);
       let edge=false;for(const i of alive){if((s.dx>0&&i.x+12>928)||(s.dx<0&&i.x-12<32))edge=true}
       if(edge){s.dx*=-1;for(const i of alive)i.y+=18}else for(const i of alive)i.x+=s.dx*12}
-    s.drop-=dt;if(s.drop<=0&&n){s.drop=rnd(.5,1.2)*(.4+.6*n/s.total)*(1-s.wave*.2);const cols={};for(const i of alive){const k=Math.round(i.x);if(!cols[k]||cols[k].y<i.y)cols[k]=i}
+    s.drop-=dt;if(s.drop<=0&&n){s.drop=rnd(.5,1.2)*(.4+.6*n/s.total)*Math.pow(.85,s.wave);const cols={};for(const i of alive){const k=Math.round(i.x);if(!cols[k]||cols[k].y<i.y)cols[k]=i}
       const cand=Object.values(cols);let i=cand[Math.floor(Math.random()*cand.length)];if(Math.random()<.4)i=cand.sort((a,b)=>Math.abs(a.x-s.x)-Math.abs(b.x-s.x))[0];s.drops.push({x:i.x,y:i.y+16,t:0})}
-    for(const d of s.drops){d.y+=(220+s.wave*40)*dt;d.t+=dt}
+    for(const d of s.drops){d.y+=Math.min(420,220+s.wave*35)*dt;d.t+=dt}
     s.nduck-=dt;if(s.nduck<=0&&!s.duck){const dir=Math.random()<.5?1:-1;s.duck={x:dir>0?-30:W+30,vx:dir*150};s.nduck=rnd(14,20)}
     if(s.duck){s.duck.x+=s.duck.vx*dt;if(s.duck.x>W+40||s.duck.x<-40)s.duck=null}
     for(const b of s.shots){
@@ -51,7 +51,7 @@ MODES.shoot={
     s.bunk=s.bunk.filter(c=>!c.dead);
     s.shots=s.shots.filter(b=>!b.dead&&b.y>60);s.drops=s.drops.filter(d=>!d.dead&&d.y<560);
     if(alive.some(i=>i.alive&&i.y>455)){lose('Die Kackhaufen haben Dirk erreicht.');return}
-    if(!s.inv.some(i=>i.alive)){if(s.wave===0){s.wave=1;s.drops=[];pop(W/2,260,'Zweite Welle!','#ffcf1f',40);this.wave()}else win(timeBonus())}
+    if(!s.inv.some(i=>i.alive)){s.wave++;s.drops=[];addPts(50);pop(W/2,260,'Welle '+(s.wave+1)+'! +50','#ffcf1f',40);SFX.win();if(s.wave%2===0)for(const bx of[170,370,590,790])BUNK.forEach((row,r)=>[...row].forEach((ch,c)=>{if(ch==='#'&&!s.bunk.some(q=>q.x===bx-32+c*8&&q.y===404+r*8))s.bunk.push({x:bx-32+c*8,y:404+r*8})}));this.wave()}
   },
   draw(){
     const s=G.sh,th=G.L.th;
@@ -67,5 +67,5 @@ MODES.shoot={
     drawDirkS(s.x,532,.62,{tool:'spritze',swing:1.1});ctx.globalAlpha=1;
     drawParts();
   },
-  hud(){const s=G.sh,a=s.inv.filter(i=>i.alive).length;return{label:'Welle '+(s.wave+1)+' von 2',frac:1-a/s.inv.length,good:1,text:'noch '+a}}
+  hud(){const s=G.sh,a=s.inv.filter(i=>i.alive).length;return{label:'Welle '+(s.wave+1),frac:1-a/s.inv.length,good:1,text:'noch '+a}}
 };

@@ -81,17 +81,18 @@ ol.hslist .l{font-size:13px;opacity:.7;margin-left:6px}
     <div class="box">
       <h2>So geht's</h2>
       <ul class="how">
+        <li><b>Punkte ohne Obergrenze:</b> Fast jedes Level läuft so lange, bis Dirk keine Herzen mehr hat oder etwas überläuft, und wird dabei immer schwerer. Nur Level 7 hat eine Uhr (60 Sekunden), und Level 4 ist ein Rennen auf Zeit.</li>
         <li><b>Die Geschichte:</b> Dirks letzte Woche vor dem Ruhestand. Ein Notfall jagt den nächsten, von Büchel bis zu seiner eigenen Anlage in Krummenohl.</li>
         <li><b>1 Büchel:</b> Pumpen fallen aus, immer schneller. Kaputte Pumpen antippen, Dichtungen nachfüllen und durchhalten, bis das Becken überläuft.</li>
-        <li><b>2 Holpe:</b> Ersatzteil-Truhen bei 13 Kläranlagen im Bergischen einsammeln, Ratten meiden.</li>
-        <li><b>3 Hillesheim:</b> 90 Sekunden lang Leitern hoch, Fässern ausweichen und einen Schieber nach dem anderen zudrehen.</li>
+        <li><b>2 Holpe:</b> Kleinteile und Truhen von 13 Kläranlagen einsammeln, Ratten meiden. Runde für Runde schneller.</li>
+        <li><b>3 Hillesheim:</b> Leitern hoch, Fässern ausweichen und einen Schieber nach dem anderen zudrehen.</li>
         <li><b>4 Brenzingen:</b> Kart-Rennen gegen Enzo und Janosch nach Lehmbach, mit Item-Kisten, Enten zum Werfen, Boost-Feldern und Drift-Turbo.</li>
         <li><b>5 Lehmbach:</b> Mit dem Spülschlauch so viele Lecks wie möglich abdichten, bis er gegen Wand oder sich selbst stößt.</li>
-        <li><b>6 Overath:</b> Anrückende Kackhaufen mit dem Hochdruckreiniger wegspritzen (Leertaste oder Spritz-Knopf).</li>
+        <li><b>6 Overath:</b> Anrückende Kackhaufen mit dem Hochdruckreiniger wegspritzen (Leertaste oder Spritz-Knopf), Welle um Welle.</li>
         <li><b>7 Bruch:</b> 60 Sekunden lang Ersatzteile sortieren, drei gleiche reparieren eine Pumpe.</li>
-        <li><b>8 Schönenthal:</b> Dirk wirft nichts weg! Kisten ordentlich ins Lager stapeln.</li>
-        <li><b>9 Ufersmühle:</b> Über Straße und Becken zu den kaputten Pumpen. Jede Runde wird schneller, bis die Zeit um ist.</li>
-        <li><b>10 Krummenohl:</b> Letzter Arbeitstag im Gewitter: drei Abschnitte mit Rohren, Werkzeugkisten und Ratten bis zur Hauptpumpe.</li>
+        <li><b>8 Schönenthal:</b> Dirk wirft nichts weg! Kisten ordentlich ins Lager stapeln, bis es überquillt.</li>
+        <li><b>9 Ufersmühle:</b> Über Straße und Becken zu den kaputten Pumpen. Jede Runde wird schneller.</li>
+        <li><b>10 Krummenohl:</b> Letzter Arbeitstag im Gewitter: drei Abschnitte mit Rohren, Werkzeugkisten und Ratten bis zur Hauptpumpe, danach Überstunden.</li>
         <li>Punkte: 10 pro Reparatur oder Treffer, 100 für Gummientchen. Steuerung per Tippen, Wischen und Knöpfen auf dem Handy oder mit Pfeiltasten und Leertaste. Tippen überspringt die Levelansage.</li>
       </ul>
     </div>
@@ -293,23 +294,23 @@ const LEVELS=[
   tip:'Tippe auf Pumpen mit rotem Warnlicht. Werkzeugkasten oder Leertaste füllt Dichtungen nach. Keine Uhr: Es wird immer hektischer, bis das Becken bei 100 % überläuft. Halte so lange durch wie möglich!',
   sc:{basins:[R(250,265,140,28),R(650,262,120,25)],bld:[['haus',430]],trees:[40,95,800,850,905],hill:[16,1]}},
  {mode:'maze',name:'Kläranlage Holpe',sub:'Die Ersatzteil-Truhen liegen bei 13 Kläranlagen im ganzen Bergischen. Dirk sammelt sie ein, bevor die Ratten es tun.',done:'Alle Truhen gesichert. Doch in Hillesheim klemmt der Schieber oben im Turm, und der Schlammbehälter kippt Fässer!',short:'Labyrinth',th:'frueh',time:90,
-  tip:'Sammle alle Kleinteile und die 13 Kläranlagen-Truhen ein. Steuerkreuz, Wischen oder Pfeiltasten. Vier Ratten jagen dich, jede auf ihre Art. Mit der Spülpistole spülst du sie weg, und der Tunnel in der Mitte führt auf die andere Seite!'},
- {mode:'climb',timer:1,name:'Kläranlage Hillesheim',sub:'In Hillesheim muss der Schieber ganz oben zu, bevor der wütende Schlammbehälter alles flutet.',done:'Schieber zu! Da kommt schon der nächste Notruf: In Lehmbach leckt das Becken an allen Ecken.',short:'Klettern',th:'hitze',time:90,
-  tip:'Laufen mit links/rechts, Leitern mit hoch/runter, springen mit dem Sprung-Knopf (Leertaste). Oben den Schieber zudrehen! Danach geht es mit einem neuen Schieber weiter, und die Fässer werden wilder, bis die 90 Sekunden um sind.'},
+  tip:'Sammle alle Kleinteile und die 13 Kläranlagen-Truhen ein. Steuerkreuz, Wischen oder Pfeiltasten. Vier Ratten jagen dich, jede auf ihre Art. Mit der Spülpistole spülst du sie weg, und der Tunnel in der Mitte führt auf die andere Seite! Ist alles eingesammelt, geht es mit schnelleren Ratten von vorn los. Die Schicht endet erst, wenn alle Herzen weg sind.'},
+ {mode:'climb',name:'Kläranlage Hillesheim',sub:'In Hillesheim muss der Schieber ganz oben zu, bevor der wütende Schlammbehälter alles flutet.',done:'Schieber zu! Da kommt schon der nächste Notruf: In Lehmbach leckt das Becken an allen Ecken.',short:'Klettern',th:'hitze',time:90,
+  tip:'Laufen mit links/rechts, Leitern mit hoch/runter, springen mit dem Sprung-Knopf (Leertaste). Oben den Schieber zudrehen! Danach geht es mit einem neuen Schieber weiter, und die Fässer werden immer wilder. Die Schicht endet erst, wenn alle Herzen weg sind.'},
  {mode:'kart',name:'Kläranlage Brenzingen',sub:'Notruf aus Lehmbach! Enzo und Janosch wollen auch hin, und wer zuletzt ankommt, gibt den Kaffee aus. Dirk springt ins Werks-Kart.',done:'Angekommen! Dirk holt den langen Spülschlauch aus dem Kart.',short:'Kart-Rennen',th:'herbst',time:90,
   tip:'Lenken mit Pfeiltasten, Knöpfen oder Ziehen. Bunte Kisten geben Turbo, Schlammbatzen, Schutzring oder eine Ente. Eingesammelte Entchen kannst du auf Enzo und Janosch werfen. Alles mit A oder Leertaste einsetzen. Lange in eine Richtung lenken gibt einen Drift-Turbo. Hütchen und Trecker kosten ein Herz. Je schneller du in Lehmbach bist, desto größer der Tempo-Bonus!'},
  {mode:'snake',name:'Kläranlage Lehmbach',sub:'Im Becken von Lehmbach sprudelt es aus jedem Leck. Mit dem Spülschlauch dichtet Dirk so viele ab, wie er nur kann.',done:'Der Schlauch ist geknickt, aber die meisten Lecks sind dicht! Doch in der Nacht steigt in Overath etwas Unheimliches aus dem Becken …',short:'Schlauch-Schlange',th:'abend',time:75,
   tip:'Steuere den Schlauch zu den Lecks (Pfeile, Wischen oder Knöpfe). Jedes Leck macht den Schlauch länger und schneller. Das Level endet erst, wenn du gegen die Wand oder den eigenen Schlauch fährst!'},
  {mode:'shoot',name:'Kläranlage Overath',sub:'Nachts in Overath: Aus dem Rechen marschiert eine Armee aus Kackhaufen heran. Dirk greift zum Hochdruckreiniger.',done:'Die Kackhaufen sind weggespült, aber dabei ist in Bruch einiges zu Bruch gegangen.',short:'Kackhaufen-Invasion',th:'nacht',time:70,
-  tip:'Bewegen mit links/rechts oder Finger ziehen. Spritzen mit Leertaste oder dem Spritz-Knopf, immer ein Strahl auf einmal. Hinter den Mauern bist du sicher, aber sie bröckeln. Lass die Kackhaufen nicht bis nach unten kommen!'},
+  tip:'Bewegen mit links/rechts oder Finger ziehen. Spritzen mit Leertaste oder dem Spritz-Knopf, immer ein Strahl auf einmal. Hinter den Mauern bist du sicher, aber sie bröckeln. Lass die Kackhaufen nicht bis nach unten kommen! Jede Welle ist schneller als die letzte. Die Schicht endet erst, wenn alle Herzen weg sind.'},
  {mode:'match',timer:1,name:'Kläranlage Bruch',sub:'In Bruch liegt alles in Einzelteilen. Dirk sortiert die Ersatzteile und baut die Pumpen wieder zusammen.',done:'Alles läuft wieder, doch übrig sind Kisten voller Teile. Wegwerfen? Niemals!',short:'Drei gewinnt',th:'schnee',time:60,
   tip:'Tausche zwei benachbarte Ersatzteile (antippen oder wischen). Drei gleiche in einer Reihe reparieren eine Pumpe. Fünf in einer Reihe: Superkombi! Du hast 60 Sekunden, sammle so viele Punkte wie möglich.'},
  {mode:'blocks',name:'Kläranlage Schönenthal',sub:'Dirk wirft nichts weg! Jede Kiste kommt ordentlich ins Lager nach Schönenthal, man kann ja alles noch gebrauchen.',done:'Das Lager ist picobello. Nur die Pumpen in Ufersmühle stehen still, und die sind auf der anderen Seite von Straße und Becken.',short:'Lager aufräumen',th:'regen',time:150,goal:6,
-  tip:'Dirk wirft nichts weg! Staple die Kisten zu vollen Reihen, dann sortiert er sie ins Regal. Links/rechts schieben, „Drehen“ (Pfeil hoch), runter schneller, „Abstellen“ (Leertaste) setzt die Kiste ab.'},
- {mode:'cross',timer:1,name:'Kläranlage Ufersmühle',sub:'Die kaputten Pumpen in Ufersmühle stehen am anderen Ufer. Dirk muss über die Straße und übers Becken.',done:'Geschafft! Morgen ist Dirks letzter Arbeitstag. Und ausgerechnet dann zieht ein Gewitter über Krummenohl auf …',short:'Übers Ufer',th:'nacht',time:60,goal:3,
-  tip:'Tippe in die Richtung, in die Dirk hüpfen soll (oder Pfeiltasten). Über die Straße, dann auf Schwimmern übers Becken! Sind alle 3 Pumpen heil, geht es in die nächste, schnellere Runde, bis die Zeit um ist.'},
- {mode:'plat',timer:1,name:'Kläranlage Krummenohl',sub:'Letzter Arbeitstag auf Dirks eigener Anlage, mitten im Gewitter. Läuft die Hauptpumpe, ist Feierabend für immer.',done:'',short:'Jump-and-Run-Finale',th:'sturm',time:90,
-  tip:'Heimspiel in Krummenohl! Links/rechts laufen, springen mit Sprung-Knopf (Leertaste). Auf Ratten springen, rote Werkzeugkisten von unten anstoßen (Kaffee gibt ein Herz), Schlammgruben meiden. Drei Abschnitte, ganz am Ende wartet die Hauptpumpe. Du hast 90 Sekunden, dann ist Feierabend, und alles bis dahin zählt!'}
+  tip:'Dirk wirft nichts weg! Staple die Kisten zu vollen Reihen, dann sortiert er sie ins Regal. Links/rechts schieben, „Drehen“ (Pfeil hoch), runter schneller, „Abstellen“ (Leertaste) setzt die Kiste ab. Es wird immer schneller, bis das Lager oben überquillt.'},
+ {mode:'cross',name:'Kläranlage Ufersmühle',sub:'Die kaputten Pumpen in Ufersmühle stehen am anderen Ufer. Dirk muss über die Straße und übers Becken.',done:'Geschafft! Morgen ist Dirks letzter Arbeitstag. Und ausgerechnet dann zieht ein Gewitter über Krummenohl auf …',short:'Übers Ufer',th:'nacht',time:60,goal:3,
+  tip:'Tippe in die Richtung, in die Dirk hüpfen soll (oder Pfeiltasten). Über die Straße, dann auf Schwimmern übers Becken! Sind alle 3 Pumpen heil, geht es in die nächste, schnellere Runde. Die Schicht endet erst, wenn alle Herzen weg sind.'},
+ {mode:'plat',name:'Kläranlage Krummenohl',sub:'Letzter Arbeitstag auf Dirks eigener Anlage, mitten im Gewitter. Läuft die Hauptpumpe, ist Feierabend für immer.',done:'',short:'Jump-and-Run-Finale',th:'sturm',time:90,
+  tip:'Heimspiel in Krummenohl! Links/rechts laufen, springen mit Sprung-Knopf (Leertaste). Auf Ratten springen, rote Werkzeugkisten von unten anstoßen (Kaffee gibt ein Herz), Schlammgruben meiden. Nach drei Abschnitten wartet die Hauptpumpe, danach geht es in die Überstunden. Die Schicht endet erst, wenn alle Herzen weg sind.'}
 ].map(L=>({drain:4,seals:10,reloadT:.7,rat:1,...L,th:TH[L.th]}));
 
 const TYPES={
@@ -505,13 +506,15 @@ const MC=32,MX=204,MY=122,DIRS={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};
 function mzOpen(c,r,rat){c=(c+23)%23;const ch=(MZ[r]||'')[c];return ch!==undefined&&ch!=='#'&&(rat||ch!=='H')}
 function dirTo(dx,dy){return Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up')}
 MODES.maze={
-  lives:true,btns:['left','right','up','down'],
+  lives:true,endless:true,btns:['left','right','up','down'],
   init(){
-    const m={pel:new Map(),pow:new Set(),fright:0,ate:0,duck:null};
+    G.m={round:1};this.fill()},
+  fill(){
+    const m=Object.assign(G.m,{pel:new Map(),pow:new Set(),fright:0,ate:0,duck:null,duckDone:0});
     CHESTS.forEach(([n,c,r])=>m.pel.set(c+','+r,n));
     MZ.forEach((row,r)=>[...row].forEach((ch,c)=>{if(ch==='o')m.pow.add(c+','+r)}));
     m.dots=new Set();MZ.forEach((row,r)=>[...row].forEach((ch,c)=>{const k=c+','+r;if(ch==='.'&&!m.pel.has(k)&&!(r===9&&c===11)&&!(r===3&&(c<2||c>20)))m.dots.add(k)}));
-    m.total=m.pel.size;m.dtotal=m.dots.size;m.mt=0;G.m=m;this.reset();
+    m.total=m.pel.size;m.dtotal=m.dots.size;m.mt=0;this.reset();
   },
   reset(){const m=G.m;m.d={cx:11,cy:9,p:0,dir:null,next:null,face:1};
     m.rats=[0,1,2,3].map(i=>({cx:[11,10,12,11][i],cy:7,p:0,dir:null,wait:[0,2.5,5,8][i],home:true,i}));m.mt=0;},
@@ -520,7 +523,7 @@ MODES.maze={
   up(p){if(this.sw){const dx=p.x-this.sw.x,dy=p.y-this.sw.y;if(Math.hypot(dx,dy)>30)G.m.d.next=dirTo(dx,dy)}this.sw=null},
   collect(e){const m=G.m,key=e.cx+','+e.cy;if(m.pel.has(key)){const n=m.pel.get(key);m.pel.delete(key);addPts(10);m.ate++;pop(MX+(e.cx+.5)*MC,MY+e.cy*MC,'Kläranlage '+n+'! +10','#7dff9b',20);SFX.fix()}
       if(m.dots.delete(key)){addPts(1);if(m.dots.size%2)beep(1100,.025,'square',.015)}
-      if(m.pow.delete(key)){m.fright=5;pop(MX+e.cx*MC,MY+e.cy*MC,'Spülpistole!','#8fd0ef',24);SFX.reload()}},
+      if(m.pow.delete(key)){m.fright=Math.max(2,5.5-m.round*.5);pop(MX+e.cx*MC,MY+e.cy*MC,'Spülpistole!','#8fd0ef',24);SFX.reload()}},
   step(e,sp,dt,rat,choose){
     let rem=sp*dt;
     for(let guard=0;guard<4&&rem>0;guard++){
@@ -551,7 +554,7 @@ MODES.maze={
     for(const r of m.rats){
       if(r.wait>0){r.wait-=dt;continue}
       const tun=r.cy===3&&(r.cx<3||r.cx>19);
-      const sp=r.home?3:m.fright?3.4:tun?3.6:5.4+eaten*1.8+prog*.6;
+      const sp=r.home?3:m.fright?3.4:tun?3.6:Math.min(7.4,5.2+eaten*1.6+(m.round-1)*.5);
       this.step(r,sp,dt,true,e=>{
         if(MZ[e.cy][e.cx]!=='H')e.home=false;
         const back=e.dir?opp[e.dir]:null;let opts=Object.keys(DIRS).filter(k=>mzOpen(e.cx+DIRS[k][0],e.cy+DIRS[k][1],true)&&k!==back);
@@ -574,7 +577,7 @@ MODES.maze={
         else if(hurt('Die Ratte hat dich erwischt!')){if(G.lives>0)this.reset();return}
       }
     }
-    if(m.pel.size===0&&m.dots.size===0)win(timeBonus());
+    if(m.pel.size===0&&m.dots.size===0){m.round++;addPts(50);pop(W/2,170,'Alles eingesammelt! +50  Runde '+m.round,'#ffcf1f',30);SFX.win();this.fill()}
   },
   drawBg(){
     ctx.fillStyle='#5f8f4a';ctx.fillRect(0,0,W,H);
@@ -605,14 +608,14 @@ MODES.maze={
     drawDirkS(MX+(dx+.5)*MC,MY+(dy+.5)*MC+15,.33,{face:d.face,run:d.dir?tclock*14:0,tool:m.fright?'spritze':undefined});ctx.globalAlpha=1;
     drawParts();
   },
-  hud(){const m=G.m,left=m.pel.size;return{label:'Kleinteile und Truhen',frac:1-(left+m.dots.size)/(m.total+m.dtotal),good:1,text:'Truhen '+(m.total-left)+' / '+m.total}}
+  hud(){const m=G.m,left=m.pel.size;return{label:'Runde '+m.round+': Kleinteile und Truhen',frac:1-(left+m.dots.size)/(m.total+m.dtotal),good:1,text:'Truhen '+(m.total-left)+' / '+m.total}}
 };
 
 /* ---------- Level 3: Hochklettern, Fässern ausweichen ---------- */
 const CF=[515,430,345,260,175];
 const CLAD=[[0,300],[0,780],[1,180],[1,620],[2,430],[2,830],[3,240],[3,520]]; // [unteres Stockwerk, x]
 MODES.climb={
-  lives:true,survive:true,bonus:()=>0,btns:['left','right','up','down','a'],aLabel:'Springen',
+  lives:true,endless:true,btns:['left','right','up','down','a'],aLabel:'Springen',
   init(){G.c={round:1,vx:660,barrels:[],next:1.5};this.reset()},
   reset(){const c=G.c;Object.assign(c,{x:260,y:CF[0],fl:0,st:'walk',vy:0,face:1,run:0,
     items:[0,1,2,3,4].map(fl=>({k:'seal',x:rnd(120,840),fl})).concat([{k:'seal',x:rnd(120,840),fl:rnd(0,4)|0},{k:'duck',x:rnd(100,860),fl:1+(Math.random()*3|0)}])})},
@@ -835,6 +838,7 @@ MODES.kart={
 /* ---------- Level 5: Der Spülschlauch ---------- */
 const SC=38,SX=62,SY=96,SW=22,SH=11;
 MODES.snake={
+  endless:true,
   init(){G.s={got:0,duck:null,nduck:12};this.reset();this.place()},
   reset(){const s=G.s;s.body=[{x:5,y:5},{x:4,y:5},{x:3,y:5}];s.dir='right';s.q=[];s.acc=0;s.wait=.8},
   place(){const s=G.s;let c;do{c={x:Math.floor(Math.random()*SW),y:Math.floor(Math.random()*SH)}}while(s.body.some(b=>b.x===c.x&&b.y===c.y)||(s.duck&&s.duck.x===c.x&&s.duck.y===c.y));s.leak=c},
@@ -903,12 +907,12 @@ function drawPoo(x,y,r,sc=1,col='#6b4423',frame=0){ctx.save();ctx.translate(x,y)
   ctx.strokeStyle='#111';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-5,-3.5);ctx.lineTo(-1.5,-2.5);ctx.moveTo(5,-3.5);ctx.lineTo(1.5,-2.5);ctx.stroke();ctx.restore()}
 const BUNK=['..####..','.######.','########','###..###','##....##'];
 MODES.shoot={
-  lives:true,btns:['left','right','a'],aLabel:'Spritzen',
+  lives:true,endless:true,btns:['left','right','a'],aLabel:'Spritzen',
   init(){G.sh={x:480,tx:null,wave:0,shots:[],drops:[],cd:0,duck:null,nduck:10,stepT:0,frame:0,note:0,bunk:[]};
     for(const bx of[170,370,590,790])BUNK.forEach((row,r)=>[...row].forEach((ch,c)=>{if(ch==='#')G.sh.bunk.push({x:bx-32+c*8,y:404+r*8})}));
     this.wave()},
   wave(){const s=G.sh,rows=5,cols=9;s.inv=[];s.dx=1;s.stepT=.5;
-    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)s.inv.push({x:190+c*62,y:118+r*44+s.wave*30,r,alive:true});
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)s.inv.push({x:190+c*62,y:118+r*44+Math.min(s.wave,4)*18,r,alive:true});
     s.drop=1.5;s.total=s.inv.length},
   press(id){if(id==='a')this.fire()},
   fire(){const s=G.sh;if(s.shots.length>=1||s.cd>0)return;s.cd=.12;s.shots.push({x:s.x+22,y:470});beep(1400,.05,'triangle',.03,-600);
@@ -923,13 +927,13 @@ MODES.shoot={
     const alive=s.inv.filter(i=>i.alive),n=alive.length;
     // Marsch in Schritten, je weniger übrig, desto schneller
     s.stepT-=dt;
-    if(s.stepT<=0&&n){s.stepT=Math.max(.045,.55*(n/s.total))*(1-s.wave*.15);s.frame^=1;
+    if(s.stepT<=0&&n){s.stepT=Math.max(.04,.55*(n/s.total))*Math.pow(.88,s.wave);s.frame^=1;
       beep([98,87,78,73][s.note++%4],.09,'square',.06);
       let edge=false;for(const i of alive){if((s.dx>0&&i.x+12>928)||(s.dx<0&&i.x-12<32))edge=true}
       if(edge){s.dx*=-1;for(const i of alive)i.y+=18}else for(const i of alive)i.x+=s.dx*12}
-    s.drop-=dt;if(s.drop<=0&&n){s.drop=rnd(.5,1.2)*(.4+.6*n/s.total)*(1-s.wave*.2);const cols={};for(const i of alive){const k=Math.round(i.x);if(!cols[k]||cols[k].y<i.y)cols[k]=i}
+    s.drop-=dt;if(s.drop<=0&&n){s.drop=rnd(.5,1.2)*(.4+.6*n/s.total)*Math.pow(.85,s.wave);const cols={};for(const i of alive){const k=Math.round(i.x);if(!cols[k]||cols[k].y<i.y)cols[k]=i}
       const cand=Object.values(cols);let i=cand[Math.floor(Math.random()*cand.length)];if(Math.random()<.4)i=cand.sort((a,b)=>Math.abs(a.x-s.x)-Math.abs(b.x-s.x))[0];s.drops.push({x:i.x,y:i.y+16,t:0})}
-    for(const d of s.drops){d.y+=(220+s.wave*40)*dt;d.t+=dt}
+    for(const d of s.drops){d.y+=Math.min(420,220+s.wave*35)*dt;d.t+=dt}
     s.nduck-=dt;if(s.nduck<=0&&!s.duck){const dir=Math.random()<.5?1:-1;s.duck={x:dir>0?-30:W+30,vx:dir*150};s.nduck=rnd(14,20)}
     if(s.duck){s.duck.x+=s.duck.vx*dt;if(s.duck.x>W+40||s.duck.x<-40)s.duck=null}
     for(const b of s.shots){
@@ -947,7 +951,7 @@ MODES.shoot={
     s.bunk=s.bunk.filter(c=>!c.dead);
     s.shots=s.shots.filter(b=>!b.dead&&b.y>60);s.drops=s.drops.filter(d=>!d.dead&&d.y<560);
     if(alive.some(i=>i.alive&&i.y>455)){lose('Die Kackhaufen haben Dirk erreicht.');return}
-    if(!s.inv.some(i=>i.alive)){if(s.wave===0){s.wave=1;s.drops=[];pop(W/2,260,'Zweite Welle!','#ffcf1f',40);this.wave()}else win(timeBonus())}
+    if(!s.inv.some(i=>i.alive)){s.wave++;s.drops=[];addPts(50);pop(W/2,260,'Welle '+(s.wave+1)+'! +50','#ffcf1f',40);SFX.win();if(s.wave%2===0)for(const bx of[170,370,590,790])BUNK.forEach((row,r)=>[...row].forEach((ch,c)=>{if(ch==='#'&&!s.bunk.some(q=>q.x===bx-32+c*8&&q.y===404+r*8))s.bunk.push({x:bx-32+c*8,y:404+r*8})}));this.wave()}
   },
   draw(){
     const s=G.sh,th=G.L.th;
@@ -963,7 +967,7 @@ MODES.shoot={
     drawDirkS(s.x,532,.62,{tool:'spritze',swing:1.1});ctx.globalAlpha=1;
     drawParts();
   },
-  hud(){const s=G.sh,a=s.inv.filter(i=>i.alive).length;return{label:'Welle '+(s.wave+1)+' von 2',frac:1-a/s.inv.length,good:1,text:'noch '+a}}
+  hud(){const s=G.sh,a=s.inv.filter(i=>i.alive).length;return{label:'Welle '+(s.wave+1),frac:1-a/s.inv.length,good:1,text:'noch '+a}}
 };
 
 /* ---------- Level 7: Drei gewinnt mit Ersatzteilen ---------- */
@@ -1027,6 +1031,7 @@ const BW=10,BH=18,BC=25,BX=355,BY=80;
 const SHAPES=[[[0,1],[1,1],[2,1],[3,1]],[[0,0],[1,0],[0,1],[1,1]],[[1,0],[0,1],[1,1],[2,1]],[[0,0],[0,1],[1,1],[2,1]],[[2,0],[0,1],[1,1],[2,1]],[[1,0],[2,0],[0,1],[1,1]],[[0,0],[1,0],[1,1],[2,1]]];
 const BCOL=['#2f7fb5','#ffcf1f','#8a6a9e','#c8322b','#d2772a','#6fbf73','#9aa4aa'];
 MODES.blocks={
+  endless:true,
   btns:['left','right','up','down','a'],aLabel:'Abstellen',
   init(){const b={grid:Array.from({length:BH},()=>Array(BW).fill(-1)),lines:0,acc:0,rep:0,bag:[]};G.bl=b;b.next=this.rand();this.spawn()},
   rand(){const b=G.bl;if(!b.bag.length)b.bag=[0,1,2,3,4,5,6].sort(()=>Math.random()-.5);return b.bag.pop()},
@@ -1047,11 +1052,11 @@ MODES.blocks={
       for(let x=0;x<BW;x++){let w=BH-1;for(let y=BH-1;y>=0;y--)if(b.grid[y][x]>=0){const v=b.grid[y][x];b.grid[y][x]=-1;b.grid[w][x]=v;w--}}}
     if(full.length){
       b.lines+=full.length;const pts=full.length>=4?100:10*full.length;addPts(pts);pop(BX+BW*BC/2,BY+200,full.length>=4?'+100 Großinventur!':'+'+pts+' ins Regal sortiert','#7dff9b',26);SFX.fix();
-      if(b.lines>=G.L.goal){win(timeBonus());return}}
+      if(Math.floor(b.lines/5)>Math.floor((b.lines-full.length)/5))pop(BX+BW*BC/2,BY+150,'Schneller!','#ffcf1f',30)}
     this.spawn()},
   update(dt){const b=G.bl;
     if(inp.left||inp.right){b.rep+=dt;if(b.rep>.06){b.rep=0;this.shift(inp.left?-1:1)}}
-    const iv=inp.down?.04:Math.max(.25,.7-b.lines*.06);b.acc+=dt;
+    const iv=inp.down?.04:Math.max(.07,.7*Math.pow(.93,b.lines));b.acc+=dt;
     if(b.acc>=iv){b.acc=0;const c=b.cur;if(!this.hit(c.cells,c.x,c.y+1))c.y++;else this.lock()}},
   cellDraw(x,y,t,a=1){ctx.globalAlpha=a;ctx.fillStyle='#b8874f';ctx.fillRect(x+1,y+1,BC-2,BC-2);ctx.fillStyle='#d2a56a';ctx.fillRect(x+1,y+1,BC-2,3);ctx.fillStyle='#8a5f33';ctx.fillRect(x+1,y+BC-4,BC-2,3);
     ctx.fillStyle=BCOL[t];ctx.fillRect(x+4,y+6,BC-8,BC-12);const cx=x+BC/2,cy=y+BC/2;ctx.fillStyle='#fff';ctx.strokeStyle='#fff';ctx.lineWidth=2;
@@ -1082,7 +1087,7 @@ const XR=i=>500-i*46;
 const XLANES=[null,{k:'road',dir:1,sp:110,len:70,gap:280,t:'van'},{k:'road',dir:-1,sp:150,len:130,gap:380,t:'truck'},{k:'road',dir:1,sp:210,len:60,gap:260,t:'car'},null,
   {k:'water',dir:-1,sp:70,len:170,gap:270},{k:'water',dir:1,sp:100,len:130,gap:240},{k:'water',dir:-1,sp:85,len:180,gap:300},null];
 MODES.cross={
-  lives:true,survive:true,
+  lives:true,endless:true,
   init(){const x={round:1,mul:1,objs:[],pumps:[200,480,760].map(px=>({x:px,ok:false}))};G.x=x;
     XLANES.forEach((L,i)=>{if(!L)return;for(let p=-300+Math.random()*L.gap;p<W+300;p+=L.gap+rnd(-30,40))x.objs.push({row:i,x:p,len:L.len,L})});this.reset()},
   reset(){G.x.d={row:0,x:480,hop:0,fx:480,frow:0,face:1}},
@@ -1143,13 +1148,13 @@ MODES.cross={
 
 /* ---------- Level 10: Jump-and-Run-Finale in 3 Abschnitten ---------- */
 const PGY=470,PSTAGES=3,PH=66,PWH=12;
-function platGen(n){
-  const S={solids:[],rats:[],gas:[],items:[],flags:[],len:3600+n*1300};
+function platGen(N){
+  const n=Math.min(N,5),S={solids:[],rats:[],gas:[],items:[],flags:[],len:3600+Math.min(N,4)*1300};
   const R=(a,b)=>a+Math.random()*(b-a);
   let x=0,first=true;
   const ground=(a,b)=>S.solids.push({x:a,y:PGY,w:b-a,h:120,k:'ground'});
   while(x<S.len-700){
-    const segLen=first?700:R(420,780-n*60);const a=x,b=x+segLen;ground(a,b);
+    const segLen=first?700:R(400,Math.max(520,780-n*60));const a=x,b=x+segLen;ground(a,b);
     if(!first){
       const r=Math.random();
       if(r<.35){const h=R(60,105+n*5),px=a+R(120,segLen-180);S.solids.push({x:px,y:PGY-h,w:56,h,k:'pipe'});
@@ -1165,7 +1170,7 @@ function platGen(n){
     }else for(let i=0;i<4;i++)S.items.push({x:200+i*70,y:PGY-40,k:'seal'});
     first=false;x=b;
     const g=Math.random();
-    if(g<.55){const w=R(80,120+n*20);for(let i=0;i<3;i++)S.items.push({x:x+w*(i+1)/4,y:PGY-110-Math.sin((i+1)/4*Math.PI)*40,k:'seal'});x+=w}
+    if(g<.55){const w=R(80,Math.min(185,120+n*20));for(let i=0;i<3;i++)S.items.push({x:x+w*(i+1)/4,y:PGY-110-Math.sin((i+1)/4*Math.PI)*40,k:'seal'});x+=w}
     else if(g<.8||n===1){const w=R(220,300);S.solids.push({x:x+w/2-50,y:PGY-90,w:100,h:12,k:'plat',oneway:1});S.items.push({x:x+w/2,y:PGY-130,k:'seal'});x+=w}
     else{const w=R(320,400);S.solids.push({x:x+40,y:PGY-60,w:100,h:12,k:'plat',oneway:1,mv:{a:x+20,b:x+w-120,sp:70+n*15,dir:1}});x+=w}
   }
@@ -1174,10 +1179,10 @@ function platGen(n){
   return S;
 }
 MODES.plat={
-  lives:true,survive:true,bonus:()=>0,btns:['left','right','a'],aLabel:'Springen',
+  lives:true,endless:true,btns:['left','right','a'],aLabel:'Springen',
   init(){G.p={stage:1,x:80,y:PGY,vx:0,vy:0,on:true,face:1,run:0,cam:0,check:80,coy:0,done:false,nb:rnd(4,7),gate:false};this.stage(1)},
   stage(n){const p=G.p;p.stage=n;p.S=platGen(n);p.x=80;p.y=PGY;p.vx=0;p.vy=0;p.on=true;p.check=80;p.cam=0;p.gate=false;p.plat=null;
-    if(n>1)pop(W/2,170,'Abschnitt '+n+' von '+PSTAGES+'!','#ffcf1f',40)},
+    if(n>1)pop(W/2,170,n>PSTAGES?'Überstunden! Abschnitt '+n:'Abschnitt '+n+' von '+PSTAGES+'!','#ffcf1f',40)},
   press(id){const p=G.p;if(id==='a'&&(p.on||p.coy>0)&&!p.gate){p.vy=-660;p.on=false;p.coy=0;beep(520,.08,'square',.04,300)}},
   release(id){if(id==='a'&&G.p.vy<-260)G.p.vy=-260},
   bump(s){const p=G.p;s.bump=.15;beep(180,.06,'square',.05);
@@ -1214,9 +1219,9 @@ MODES.plat={
     for(const f of S.flags)if(!f.hit&&p.x>f.x){f.hit=true;p.check=f.x+20;pop(W/2,180,'Zwischenstation!','#7dff9b',30);SFX.reload()}
     p.nb-=dt;if(p.nb<=0){p.nb=rnd(5,9);G.flash=.8;beep(60,.5,'sawtooth',.06,-30)}
     p.cam+=((Math.max(0,Math.min(S.len+300-W,p.x-320)))-p.cam)*Math.min(1,dt*6);
-    if(p.x>S.len){
-      if(p.stage<PSTAGES){p.gate=true;p.gateT=1.6;addPts(50);pop(W/2,180,'Abschnitt '+p.stage+' geschafft! +50','#7dff9b',34);SFX.win()}
-      else{p.done=true;addPts(10);pop(W/2,180,'Hauptpumpe läuft wieder!','#7dff9b',34);burst(S.len+60,PGY-60,'#7dff9b',30);win(50)}}
+    if(p.x>S.len){p.gate=true;p.gateT=1.6;
+      if(p.stage===PSTAGES){addPts(100);pop(W/2,180,'Hauptpumpe läuft wieder! +100','#7dff9b',34);burst(S.len+60,PGY-60,'#7dff9b',30)}
+      else{addPts(50);pop(W/2,180,'Abschnitt '+p.stage+' geschafft! +50','#7dff9b',34)}SFX.win()}
   },
   draw(){
     const p=G.p,S=p.S,th=G.L.th,cam=p.cam;
@@ -1243,10 +1248,10 @@ MODES.plat={
     for(const r of S.rats)if(r.alive)drawRat({x:r.x,y:PGY-8,vx:r.vx});
     for(const g of S.gas){const gy=g.y+Math.sin(tclock*1.5+g.ph)*50;ctx.fillStyle='#9acb6a88';for(let k=0;k<5;k++){ctx.beginPath();ctx.arc(g.x+Math.cos(k*1.3+tclock)*18,gy+Math.sin(k*1.7+tclock)*12,22,0,7);ctx.fill()}}
     const E=S.len;
-    if(p.stage<PSTAGES){ctx.fillStyle='#2b3840';ctx.fillRect(E,PGY-170,12,170);ctx.fillRect(E+110,PGY-170,12,170);ctx.fillStyle='#1e6b3a';rr(E-10,PGY-200,142,36,6);ctx.fill();
-      ctx.fillStyle='#fff';ctx.font='800 14px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillText('Schieber '+p.stage,E+61,PGY-177);
+    if(p.stage!==PSTAGES){ctx.fillStyle='#2b3840';ctx.fillRect(E,PGY-170,12,170);ctx.fillRect(E+110,PGY-170,12,170);ctx.fillStyle='#1e6b3a';rr(E-10,PGY-200,142,36,6);ctx.fill();
+      ctx.fillStyle='#fff';ctx.font='800 14px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillText(p.stage>PSTAGES?'Überstunde '+(p.stage-PSTAGES):'Schieber '+p.stage,E+61,PGY-177);
       ctx.fillStyle='#ffcf1f';ctx.fillRect(E+12,PGY-120+Math.sin(tclock*2)*40,98,8)}
-    else{ctx.save();ctx.translate(E+60,PGY);ctx.scale(1.4,1.4);drawPump({x:0,y:0,s:1,broken:p.done?null:'gross',hp:6,t:3,rot:tclock*(p.done?9:1),shake:0,ok:0});ctx.restore();
+    else{ctx.save();ctx.translate(E+60,PGY);ctx.scale(1.4,1.4);drawPump({x:0,y:0,s:1,broken:p.gate?null:'gross',hp:6,t:3,rot:tclock*(p.gate?9:1),shake:0,ok:0});ctx.restore();
       ctx.fillStyle='#fff';ctx.font='800 15px Nunito,sans-serif';ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillText('Hauptpumpe Krummenohl',E+60,PGY-200)}
     if(G.inv>0&&Math.sin(tclock*30)>0)ctx.globalAlpha=.4;
     drawDirkS(p.x,p.y,.62,{face:p.face,run:(p.on||p.gate)&&Math.abs(p.vx)>30?p.run:0});ctx.globalAlpha=1;
@@ -1254,7 +1259,7 @@ MODES.plat={
     ctx.restore();
     drawWeather(th);
   },
-  hud(){const p=G.p;return{label:'Abschnitt '+p.stage+' von '+PSTAGES+(p.stage===PSTAGES?': zur Hauptpumpe':''),frac:Math.min(1,p.x/p.S.len),good:1}}
+  hud(){const p=G.p;return{label:p.stage>PSTAGES?'Überstunden, Abschnitt '+p.stage:'Abschnitt '+p.stage+' von '+PSTAGES+(p.stage===PSTAGES?': zur Hauptpumpe':''),frac:Math.min(1,p.x/p.S.len),good:1}}
 };
 
 /* ---------- Hintergrundmusik: eigene Chiptune-Stücke im Handheld-Stil ---------- */
@@ -1344,13 +1349,13 @@ function hurt(msg){
 function newGame(){G={lv:0,score:0,fixed:0,practice:false};startLevel(0)}
 function practice(i){G={lv:i,score:0,fixed:0,practice:true};startLevel(i)}
 function startLevel(i){
-  const L=LEVELS[i];G.lv=i;G.L=L;G.M=MODES[L.mode];G.time=L.timer?L.time:0;G.lvFixed=0;G.lvScore=0;G.parts=[];G.pops=[];
+  const L=LEVELS[i];G.lv=i;G.L=L;G.M=MODES[L.mode];G.time=L.timer?L.time:0;G.lvFixed=0;G.lvScore=0;G.endMsg='';G.parts=[];G.pops=[];
   G.intro=1;G.go=false;G.flash=0;G.red=0;G.inv=0;G.lives=3;G.done=false;
   for(const k in inp)inp[k]=0;
   G.M.init(L);state='play';ov.classList.remove('on');playMusic(L.mode);
 }
 function win(bonus=50,msg){if(G.done)return;G.done=true;setTimeout(()=>levelDone(bonus),700);SFX.win();pop(W/2,200,msg||'Geschafft!',msg?'#ffcf1f':'#7dff9b',48)}
-function lose(msg){if(G.done)return;G.done=true;G.loseMsg=msg;setTimeout(()=>{if(!G.practice&&G.lv<LEVELS.length-1)levelFailed();else endGame(false)},900);SFX.fail()}
+function lose(msg){if(G.done)return;if(G.M.endless){G.endMsg=msg;win(0,'Schicht vorbei!');return}G.done=true;G.loseMsg=msg;setTimeout(()=>{if(!G.practice&&G.lv<LEVELS.length-1)levelFailed();else endGame(false)},900);SFX.fail()}
 // Im Spiel geht es nach einer Niederlage trotzdem weiter, nur ohne Level-Bonus
 function levelFailed(){
   playMusic('menu');state='between';const N=LEVELS[G.lv+1];
@@ -1377,7 +1382,7 @@ function levelDone(bonus){
   addPts(bonus);
   if(G.practice){
     state='between';
-    showOv(`<div class="card"><h2>Level ${G.lv+1} geschafft!</h2><p>${esc(G.L.done||'')}</p><p class="note">Übungsrunde, die Punkte zählen nicht für die Bestenliste.</p>
+    showOv(`<div class="card"><h2>Level ${G.lv+1} ${G.endMsg?'– Schicht vorbei!':'geschafft!'}</h2><p>${esc((G.endMsg?G.endMsg+' ':'')+(G.L.done||''))}</p><p class="note">Übungsrunde, die Punkte zählen nicht für die Bestenliste.</p>
      <div class="stats"><span>Punkte in diesem Level</span><b>${G.lvScore}</b></div>
      <div class="row"><button id="again">Nochmal</button>${G.lv<LEVELS.length-1?'<button id="nextp">Nächstes Level üben</button>':''}<button class="ghost" id="tomenu" style="color:#eef6f7">Zur Auswahl</button></div></div>`);
     document.getElementById('again').onclick=()=>practice(G.lv);document.getElementById('tomenu').onclick=menu;
@@ -1387,8 +1392,8 @@ function levelDone(bonus){
   if(G.lv>=LEVELS.length-1){endGame(true,bonus);return}
   state='between';
   const N=LEVELS[G.lv+1];
-  showOv(`<div class="card"><h2>Level ${G.lv+1} geschafft!</h2>
-   <p>${esc(G.L.done)}</p>
+  showOv(`<div class="card"><h2>Level ${G.lv+1} ${G.endMsg?'– Schicht vorbei!':'geschafft!'}</h2>
+   <p>${esc((G.endMsg?G.endMsg+' ':'')+(G.L.done||''))}</p>
    <div class="stats"><span>Punkte in diesem Level</span><b>${G.lvScore}</b><span>davon Level-Bonus</span><b>+${bonus}</b><span>Punkte gesamt</span><b>${G.score}</b></div>
    <p class="note">Als Nächstes: Level ${G.lv+2}, ${esc(N.name)} (${esc(N.short)})</p>
    <div class="row"><button id="go">Weiter zu Level ${G.lv+2}</button></div></div>`);

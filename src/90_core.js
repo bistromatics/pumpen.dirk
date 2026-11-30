@@ -17,13 +17,13 @@ function hurt(msg){
 function newGame(){G={lv:0,score:0,fixed:0,practice:false};startLevel(0)}
 function practice(i){G={lv:i,score:0,fixed:0,practice:true};startLevel(i)}
 function startLevel(i){
-  const L=LEVELS[i];G.lv=i;G.L=L;G.M=MODES[L.mode];G.time=L.timer?L.time:0;G.lvFixed=0;G.lvScore=0;G.parts=[];G.pops=[];
+  const L=LEVELS[i];G.lv=i;G.L=L;G.M=MODES[L.mode];G.time=L.timer?L.time:0;G.lvFixed=0;G.lvScore=0;G.endMsg='';G.parts=[];G.pops=[];
   G.intro=1;G.go=false;G.flash=0;G.red=0;G.inv=0;G.lives=3;G.done=false;
   for(const k in inp)inp[k]=0;
   G.M.init(L);state='play';ov.classList.remove('on');playMusic(L.mode);
 }
 function win(bonus=50,msg){if(G.done)return;G.done=true;setTimeout(()=>levelDone(bonus),700);SFX.win();pop(W/2,200,msg||'Geschafft!',msg?'#ffcf1f':'#7dff9b',48)}
-function lose(msg){if(G.done)return;G.done=true;G.loseMsg=msg;setTimeout(()=>{if(!G.practice&&G.lv<LEVELS.length-1)levelFailed();else endGame(false)},900);SFX.fail()}
+function lose(msg){if(G.done)return;if(G.M.endless){G.endMsg=msg;win(0,'Schicht vorbei!');return}G.done=true;G.loseMsg=msg;setTimeout(()=>{if(!G.practice&&G.lv<LEVELS.length-1)levelFailed();else endGame(false)},900);SFX.fail()}
 // Im Spiel geht es nach einer Niederlage trotzdem weiter, nur ohne Level-Bonus
 function levelFailed(){
   playMusic('menu');state='between';const N=LEVELS[G.lv+1];
@@ -50,7 +50,7 @@ function levelDone(bonus){
   addPts(bonus);
   if(G.practice){
     state='between';
-    showOv(`<div class="card"><h2>Level ${G.lv+1} geschafft!</h2><p>${esc(G.L.done||'')}</p><p class="note">Übungsrunde, die Punkte zählen nicht für die Bestenliste.</p>
+    showOv(`<div class="card"><h2>Level ${G.lv+1} ${G.endMsg?'– Schicht vorbei!':'geschafft!'}</h2><p>${esc((G.endMsg?G.endMsg+' ':'')+(G.L.done||''))}</p><p class="note">Übungsrunde, die Punkte zählen nicht für die Bestenliste.</p>
      <div class="stats"><span>Punkte in diesem Level</span><b>${G.lvScore}</b></div>
      <div class="row"><button id="again">Nochmal</button>${G.lv<LEVELS.length-1?'<button id="nextp">Nächstes Level üben</button>':''}<button class="ghost" id="tomenu" style="color:#eef6f7">Zur Auswahl</button></div></div>`);
     document.getElementById('again').onclick=()=>practice(G.lv);document.getElementById('tomenu').onclick=menu;
@@ -60,8 +60,8 @@ function levelDone(bonus){
   if(G.lv>=LEVELS.length-1){endGame(true,bonus);return}
   state='between';
   const N=LEVELS[G.lv+1];
-  showOv(`<div class="card"><h2>Level ${G.lv+1} geschafft!</h2>
-   <p>${esc(G.L.done)}</p>
+  showOv(`<div class="card"><h2>Level ${G.lv+1} ${G.endMsg?'– Schicht vorbei!':'geschafft!'}</h2>
+   <p>${esc((G.endMsg?G.endMsg+' ':'')+(G.L.done||''))}</p>
    <div class="stats"><span>Punkte in diesem Level</span><b>${G.lvScore}</b><span>davon Level-Bonus</span><b>+${bonus}</b><span>Punkte gesamt</span><b>${G.score}</b></div>
    <p class="note">Als Nächstes: Level ${G.lv+2}, ${esc(N.name)} (${esc(N.short)})</p>
    <div class="row"><button id="go">Weiter zu Level ${G.lv+2}</button></div></div>`);

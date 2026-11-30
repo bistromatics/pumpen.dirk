@@ -2,7 +2,7 @@
 const CF=[515,430,345,260,175];
 const CLAD=[[0,300],[0,780],[1,180],[1,620],[2,430],[2,830],[3,240],[3,520]]; // [unteres Stockwerk, x]
 MODES.climb={
-  lives:true,survive:true,bonus:()=>0,btns:['left','right','up','down','a'],aLabel:'Springen',
+  lives:true,endless:true,btns:['left','right','up','down','a'],aLabel:'Springen',
   init(){G.c={round:1,vx:660,barrels:[],next:1.5};this.reset()},
   reset(){const c=G.c;Object.assign(c,{x:260,y:CF[0],fl:0,st:'walk',vy:0,face:1,run:0,
     items:[0,1,2,3,4].map(fl=>({k:'seal',x:rnd(120,840),fl})).concat([{k:'seal',x:rnd(120,840),fl:rnd(0,4)|0},{k:'duck',x:rnd(100,860),fl:1+(Math.random()*3|0)}])})},
