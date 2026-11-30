@@ -88,7 +88,7 @@ ol.hslist .l{font-size:13px;opacity:.7;margin-left:6px}
         <li><b>4 Brenzingen:</b> Kart-Rennen gegen Enzo und Janosch nach Lehmbach, mit Item-Kisten, Enten zum Werfen, Boost-Feldern und Drift-Turbo.</li>
         <li><b>5 Lehmbach:</b> Mit dem Spülschlauch so viele Lecks wie möglich abdichten, bis er gegen Wand oder sich selbst stößt.</li>
         <li><b>6 Overath:</b> Anrückende Kackhaufen mit dem Hochdruckreiniger wegspritzen (Leertaste oder Spritz-Knopf).</li>
-        <li><b>7 Bruch:</b> Ersatzteile sortieren, drei gleiche reparieren eine Pumpe.</li>
+        <li><b>7 Bruch:</b> 60 Sekunden lang Ersatzteile sortieren, drei gleiche reparieren eine Pumpe.</li>
         <li><b>8 Schönenthal:</b> Dirk wirft nichts weg! Kisten ordentlich ins Lager stapeln.</li>
         <li><b>9 Ufersmühle:</b> Über Straße und Becken zu den kaputten Pumpen. Jede Runde wird schneller, bis die Zeit um ist.</li>
         <li><b>10 Krummenohl:</b> Letzter Arbeitstag im Gewitter: drei Abschnitte mit Rohren, Werkzeugkisten und Ratten bis zur Hauptpumpe.</li>
@@ -302,8 +302,8 @@ const LEVELS=[
   tip:'Steuere den Schlauch zu den Lecks (Pfeile, Wischen oder Knöpfe). Jedes Leck macht den Schlauch länger und schneller. Das Level endet erst, wenn du gegen die Wand oder den eigenen Schlauch fährst!'},
  {mode:'shoot',name:'Kläranlage Overath',sub:'Nachts in Overath: Aus dem Rechen marschiert eine Armee aus Kackhaufen heran. Dirk greift zum Hochdruckreiniger.',done:'Die Kackhaufen sind weggespült, aber dabei ist in Bruch einiges zu Bruch gegangen.',short:'Kackhaufen-Invasion',th:'nacht',time:70,
   tip:'Bewegen mit links/rechts oder Finger ziehen. Spritzen mit Leertaste oder dem Spritz-Knopf, immer ein Strahl auf einmal. Hinter den Mauern bist du sicher, aber sie bröckeln. Lass die Kackhaufen nicht bis nach unten kommen!'},
- {mode:'match',timer:1,name:'Kläranlage Bruch',sub:'In Bruch liegt alles in Einzelteilen. Dirk sortiert die Ersatzteile und baut die Pumpen wieder zusammen.',done:'Alles läuft wieder, doch übrig sind Kisten voller Teile. Wegwerfen? Niemals!',short:'Drei gewinnt',th:'schnee',time:80,goal:15,
-  tip:'Tausche zwei benachbarte Ersatzteile (antippen oder wischen). Drei gleiche in einer Reihe reparieren eine Pumpe. Fünf in einer Reihe: Superkombi!'},
+ {mode:'match',timer:1,name:'Kläranlage Bruch',sub:'In Bruch liegt alles in Einzelteilen. Dirk sortiert die Ersatzteile und baut die Pumpen wieder zusammen.',done:'Alles läuft wieder, doch übrig sind Kisten voller Teile. Wegwerfen? Niemals!',short:'Drei gewinnt',th:'schnee',time:60,
+  tip:'Tausche zwei benachbarte Ersatzteile (antippen oder wischen). Drei gleiche in einer Reihe reparieren eine Pumpe. Fünf in einer Reihe: Superkombi! Du hast 60 Sekunden, sammle so viele Punkte wie möglich.'},
  {mode:'blocks',name:'Kläranlage Schönenthal',sub:'Dirk wirft nichts weg! Jede Kiste kommt ordentlich ins Lager nach Schönenthal, man kann ja alles noch gebrauchen.',done:'Das Lager ist picobello. Nur die Pumpen in Ufersmühle stehen still, und die sind auf der anderen Seite von Straße und Becken.',short:'Lager aufräumen',th:'regen',time:150,goal:6,
   tip:'Dirk wirft nichts weg! Staple die Kisten zu vollen Reihen, dann sortiert er sie ins Regal. Links/rechts schieben, „Drehen“ (Pfeil hoch), runter schneller, „Abstellen“ (Leertaste) setzt die Kiste ab.'},
  {mode:'cross',timer:1,name:'Kläranlage Ufersmühle',sub:'Die kaputten Pumpen in Ufersmühle stehen am anderen Ufer. Dirk muss über die Straße und übers Becken.',done:'Geschafft! Morgen ist Dirks letzter Arbeitstag. Und ausgerechnet dann zieht ein Gewitter über Krummenohl auf …',short:'Übers Ufer',th:'nacht',time:90,goal:3,
@@ -969,6 +969,7 @@ const PIECES=[
   (x,y)=>{ctx.fillStyle='#6fbf73';ctx.beginPath();for(let i=0;i<6;i++){const a=i*1.047;ctx.lineTo(x+Math.cos(a)*17,y+Math.sin(a)*17)}ctx.fill();ctx.fillStyle='#2f6b3a';ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.fill()} // Mutter
 ];
 MODES.match={
+  survive:true,bonus:()=>0,
   init(){const m={g:[],sel:null,busy:0,got:0,combo:0};G.mt=m;
     for(let c=0;c<MCOLS;c++){m.g[c]=[];for(let r=0;r<MROWS;r++){let t;do{t=Math.floor(Math.random()*6)}while((c>1&&m.g[c-1][r].t===t&&m.g[c-2][r].t===t)||(r>1&&m.g[c][r-1].t===t&&m.g[c][r-2].t===t));m.g[c][r]={t,oy:-(MROWS-r)*MS-200*Math.random()}}}},
   cell(p){const c=Math.floor((p.x-MGX)/MS),r=Math.floor((p.y-MGY)/MS);return c>=0&&r>=0&&c<MCOLS&&r<MROWS?{c,r}:null},
@@ -992,7 +993,6 @@ MODES.match={
     for(const k of kill){const[c,r]=k.split(',').map(Number);burst(MGX+(c+.5)*MS,MGY+(r+.5)*MS,'#ffffff',6);m.g[c][r]=null}
     for(let c=0;c<MCOLS;c++){const col=m.g[c].filter(Boolean),miss=MROWS-col.length;const fresh=Array.from({length:miss},(_,i)=>({t:Math.floor(Math.random()*6),oy:-(miss)*MS-40}));
       const nc=fresh.concat(col);nc.forEach((p,r)=>{const old=m.g[c].indexOf(p);if(old>=0)p.oy+=(old-r)*MS});m.g[c]=nc}
-    if(m.got>=G.L.goal)win(timeBonus());
   },
   update(dt){const m=G.mt;let moving=false;
     for(const col of m.g)for(const p of col)if(p&&p.oy<0){p.oy=Math.min(0,p.oy+900*dt);moving=true}
@@ -1011,7 +1011,7 @@ MODES.match={
     ctx.fillStyle='#fff';ctx.font='800 15px Nunito,sans-serif';ctx.textAlign='center';wrapText('Drei gleiche Teile in einer Reihe reparieren eine Pumpe.',110,190,190,20);
     drawWeather(th);drawParts();
   },
-  hud(){return{label:'Pumpen repariert',frac:G.mt.got/G.L.goal,good:1,text:G.mt.got+' / '+G.L.goal}}
+  hud(){return{label:'Pumpen repariert',text:G.mt.got+''}}
 };
 
 /* ---------- Level 8: Dirks Lager aufräumen ---------- */

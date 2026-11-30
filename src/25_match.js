@@ -9,6 +9,7 @@ const PIECES=[
   (x,y)=>{ctx.fillStyle='#6fbf73';ctx.beginPath();for(let i=0;i<6;i++){const a=i*1.047;ctx.lineTo(x+Math.cos(a)*17,y+Math.sin(a)*17)}ctx.fill();ctx.fillStyle='#2f6b3a';ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.fill()} // Mutter
 ];
 MODES.match={
+  survive:true,bonus:()=>0,
   init(){const m={g:[],sel:null,busy:0,got:0,combo:0};G.mt=m;
     for(let c=0;c<MCOLS;c++){m.g[c]=[];for(let r=0;r<MROWS;r++){let t;do{t=Math.floor(Math.random()*6)}while((c>1&&m.g[c-1][r].t===t&&m.g[c-2][r].t===t)||(r>1&&m.g[c][r-1].t===t&&m.g[c][r-2].t===t));m.g[c][r]={t,oy:-(MROWS-r)*MS-200*Math.random()}}}},
   cell(p){const c=Math.floor((p.x-MGX)/MS),r=Math.floor((p.y-MGY)/MS);return c>=0&&r>=0&&c<MCOLS&&r<MROWS?{c,r}:null},
@@ -32,7 +33,6 @@ MODES.match={
     for(const k of kill){const[c,r]=k.split(',').map(Number);burst(MGX+(c+.5)*MS,MGY+(r+.5)*MS,'#ffffff',6);m.g[c][r]=null}
     for(let c=0;c<MCOLS;c++){const col=m.g[c].filter(Boolean),miss=MROWS-col.length;const fresh=Array.from({length:miss},(_,i)=>({t:Math.floor(Math.random()*6),oy:-(miss)*MS-40}));
       const nc=fresh.concat(col);nc.forEach((p,r)=>{const old=m.g[c].indexOf(p);if(old>=0)p.oy+=(old-r)*MS});m.g[c]=nc}
-    if(m.got>=G.L.goal)win(timeBonus());
   },
   update(dt){const m=G.mt;let moving=false;
     for(const col of m.g)for(const p of col)if(p&&p.oy<0){p.oy=Math.min(0,p.oy+900*dt);moving=true}
@@ -51,5 +51,5 @@ MODES.match={
     ctx.fillStyle='#fff';ctx.font='800 15px Nunito,sans-serif';ctx.textAlign='center';wrapText('Drei gleiche Teile in einer Reihe reparieren eine Pumpe.',110,190,190,20);
     drawWeather(th);drawParts();
   },
-  hud(){return{label:'Pumpen repariert',frac:G.mt.got/G.L.goal,good:1,text:G.mt.got+' / '+G.L.goal}}
+  hud(){return{label:'Pumpen repariert',text:G.mt.got+''}}
 };
