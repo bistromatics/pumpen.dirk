@@ -20,7 +20,7 @@ function startLevel(i){
   const L=LEVELS[i];G.lv=i;G.L=L;G.M=MODES[L.mode];G.time=L.timer?L.time:0;G.lvFixed=0;G.lvScore=0;G.parts=[];G.pops=[];
   G.intro=1;G.go=false;G.flash=0;G.red=0;G.inv=0;G.lives=3;G.done=false;
   for(const k in inp)inp[k]=0;
-  G.M.init(L);state='play';ov.classList.remove('on');
+  G.M.init(L);state='play';ov.classList.remove('on');playMusic(L.mode);
 }
 function win(bonus=50,msg){if(G.done)return;G.done=true;setTimeout(()=>levelDone(bonus),700);SFX.win();pop(W/2,200,msg||'Geschafft!',msg?'#ffcf1f':'#7dff9b',48)}
 function lose(msg){if(G.done)return;G.done=true;G.loseMsg=msg;setTimeout(()=>endGame(false),900);SFX.fail()}
@@ -36,6 +36,7 @@ function update(dt){
   G.M.update(dt);
 }
 function levelDone(bonus){
+  playMusic('menu');
   addPts(bonus);
   if(G.practice){
     state='between';
@@ -140,7 +141,7 @@ function showOv(html){ov.innerHTML=html;ov.classList.add('on');ov.scrollTop=0}
 function hsHTML(){return hsDocs.length?`<ol class="hslist">${hsList()}</ol>`:'<p class="note">Noch keine Einträge. Sei die oder der Erste!</p>'}
 function hsList(){return hsDocs.slice(0,10).map(h=>`<li><span class="n">${esc(h.name||'Unbekannt')}<span class="l">Level ${esc(h.level||1)}</span></span><span class="s">${esc(h.score)}</span></li>`).join('')}
 function menu(){
-  state='menu';G=null;
+  state='menu';G=null;playMusic('menu');
   showOv(`<div class="card"><h2>Dirk und die Pumpen</h2>
   <p>Dirks letzte Woche vor dem Ruhestand, und ausgerechnet jetzt spielen die Kläranlagen verrückt! Hilf ihm von Notfall zu Notfall. Jede Kläranlage ist ein anderes Spiel, und am Ende wartet der Ruhestand.</p>
   <form id="f"><label for="nm">Dein Name für die Bestenliste</label><div class="row" style="margin-top:6px"><input id="nm" maxlength="16" autocomplete="nickname" placeholder="z. B. Papa" value="${esc(name)}"><button type="submit">Alle 10 Level spielen</button></div></form>
@@ -152,6 +153,7 @@ function menu(){
   ov.querySelectorAll('.lvb').forEach(b=>b.onclick=()=>{getName();practice(+b.dataset.i)});
 }
 async function endGame(won,bonus=0){
+  playMusic('menu');
   state='over';
   if(G.practice&&!won){
     showOv(`<div class="card"><h2>Dirk hat Feierabend!</h2><p>${esc(G.loseMsg||'')} Übungsrunde, nichts wird gespeichert.</p>
@@ -215,7 +217,10 @@ function noDB(){const b=ls.get('dirk-best',0);document.getElementById('hsState')
 
 /* ---------- Buttons ---------- */
 const mb=document.getElementById('mute');const setM=()=>{mb.textContent=muted?'Ton aus':'Ton an'};setM();
-mb.onclick=()=>{muted=!muted;ls.set('dirk-mute',muted);setM()};
+mb.onclick=()=>{muted=!muted;ls.set('dirk-mute',muted);setM();refreshMusic()};
+const mub=document.getElementById('music');const setMu=()=>{mub.textContent=musOn?'Musik an':'Musik aus'};setMu();
+mub.onclick=()=>{musOn=!musOn;ls.set('dirk-music',musOn);setMu();refreshMusic()};
+addEventListener('pointerdown',()=>{try{if(ac&&ac.state==='suspended')ac.resume();else if(!ac&&musOn&&!muted)refreshMusic()}catch{}},{capture:true});
 document.getElementById('fs').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await stage.requestFullscreen()}catch{document.getElementById('fs').textContent='Vollbild n. v.'}};
 
 menu();initDB();requestAnimationFrame(loop);
