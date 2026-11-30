@@ -39,6 +39,6 @@ const SFX={
 
 function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
 function drawTitle(text,y,max,size){ctx.font=`400 ${size}px "Lilita One",sans-serif`;let w=ctx.measureText(text).width;if(w>max){size=Math.floor(size*max/w);ctx.font=`400 ${size}px "Lilita One",sans-serif`}ctx.fillText(text,W/2,y)}
-function wrapText(text,x,y,max,lh){const words=text.split(' ');let line='';for(const w of words){const t=line?line+' '+w:w;if(ctx.measureText(t).width>max&&line){ctx.fillText(line,x,y);y+=lh;line=w}else line=t}ctx.fillText(line,x,y)}
+function wrapText(text,x,y,max,lh){const words=text.split(' ');let line='';for(const w of words){const t=line?line+' '+w:w;if(ctx.measureText(t).width>max&&line){ctx.fillText(line,x,y);y+=lh;line=w}else line=t}ctx.fillText(line,x,y);return y}
 function pop(x,y,text,col='#fff',size=26){G.pops.push({x,y,text,col,size,life:1})}
 function burst(x,y,col,n=14){for(let i=0;i<n;i++){const a=rnd(0,6.28),v=rnd(80,260);G.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,g:400,life:.7,col,r:rnd(2,4),fade:1.6})}}

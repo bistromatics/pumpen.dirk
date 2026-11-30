@@ -18,7 +18,7 @@ function newGame(){G={lv:0,score:0,fixed:0,practice:false};startLevel(0)}
 function practice(i){G={lv:i,score:0,fixed:0,practice:true};startLevel(i)}
 function startLevel(i){
   const L=LEVELS[i];G.lv=i;G.L=L;G.M=MODES[L.mode];G.time=L.time;G.lvFixed=0;G.lvScore=0;G.parts=[];G.pops=[];
-  G.intro=3.6;G.flash=0;G.red=0;G.inv=0;G.lives=3;G.done=false;
+  G.intro=6;G.flash=0;G.red=0;G.inv=0;G.lives=3;G.done=false;
   for(const k in inp)inp[k]=0;
   G.M.init(L);state='play';ov.classList.remove('on');
 }
@@ -40,7 +40,7 @@ function levelDone(bonus){
   addPts(bonus);
   if(G.practice){
     state='between';
-    showOv(`<div class="card"><h2>Level ${G.lv+1} geschafft!</h2><p>${esc(G.L.name)} läuft wieder. Übungsrunde, die Punkte zählen nicht für die Bestenliste.</p>
+    showOv(`<div class="card"><h2>Level ${G.lv+1} geschafft!</h2><p>${esc(G.L.done||'')}</p><p class="note">Übungsrunde, die Punkte zählen nicht für die Bestenliste.</p>
      <div class="stats"><span>Punkte in diesem Level</span><b>${G.lvScore}</b></div>
      <div class="row"><button id="again">Nochmal</button>${G.lv<LEVELS.length-1?'<button id="nextp">Nächstes Level üben</button>':''}<button class="ghost" id="tomenu" style="color:#eef6f7">Zur Auswahl</button></div></div>`);
     document.getElementById('again').onclick=()=>practice(G.lv);document.getElementById('tomenu').onclick=menu;
@@ -51,9 +51,9 @@ function levelDone(bonus){
   state='between';
   const N=LEVELS[G.lv+1];
   showOv(`<div class="card"><h2>Level ${G.lv+1} geschafft!</h2>
-   <p>${esc(G.L.name)} läuft wieder. Gute Arbeit, Dirk!</p>
+   <p>${esc(G.L.done)}</p>
    <div class="stats"><span>Punkte in diesem Level</span><b>${G.lvScore}</b><span>davon Level-Bonus</span><b>+${bonus}</b><span>Punkte gesamt</span><b>${G.score}</b></div>
-   <p class="note">Als Nächstes: Level ${G.lv+2}, ${esc(N.name)} (${esc(N.sub)})</p>
+   <p class="note">Als Nächstes: Level ${G.lv+2}, ${esc(N.name)} (${esc(N.short)})</p>
    <div class="row"><button id="go">Weiter zu Level ${G.lv+2}</button></div></div>`);
   document.getElementById('go').onclick=()=>startLevel(G.lv+1);
 }
@@ -66,7 +66,7 @@ function btnAt(p){const bs=G&&G.M.btns;if(!bs)return null;for(const id of bs){co
 function pressBtn(id){if(!inp[id]){inp[id]=1;G.M.press&&G.M.press(id)}}
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('pointerdown',e=>{
-  e.preventDefault();if(state!=='play'||G.intro>0||G.done)return;
+  e.preventDefault();if(state==='play'&&G&&G.intro>.6){G.intro=.6;return}if(state!=='play'||G.intro>0||G.done)return;
   try{cv.setPointerCapture(e.pointerId)}catch{}
   const p=toWorld(e);
   if(e.button===2){pressBtn('a');inp.a=0;return}
@@ -107,11 +107,11 @@ function drawHUD(){
 }
 function drawTitleCard(){
   const L=G.L;
-  ctx.fillStyle='#0b1e24d8';ctx.fillRect(0,140,W,250);ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillStyle='#ffcf1f';
-  drawTitle('Level '+(G.lv+1)+': '+L.name,214,900,48);
-  ctx.fillStyle='#cfe0e3';ctx.font='800 19px Nunito,sans-serif';ctx.fillText(L.sub,W/2,248);
-  ctx.fillStyle='#fff';ctx.font='800 21px Nunito,sans-serif';wrapText(L.tip,W/2,288,840,27);
-  ctx.fillStyle='#ffcf1f';ctx.font='400 30px "Lilita One",sans-serif';ctx.fillText(G.intro>.6?Math.ceil(G.intro-.6)+' …':'Los!',W/2,372);
+  ctx.fillStyle='#0b1e24e0';ctx.fillRect(0,110,W,330);ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillStyle='#ffcf1f';
+  drawTitle('Level '+(G.lv+1)+': '+L.name,170,900,44);
+  ctx.fillStyle='#ffe9a0';ctx.font='italic 700 20px Nunito,sans-serif';let y=wrapText(L.sub,W/2,208,820,26);
+  ctx.fillStyle='#cfe0e3';ctx.font='700 17px Nunito,sans-serif';y=wrapText(L.tip,W/2,y+38,820,23);
+  ctx.fillStyle='#ffcf1f';ctx.font='400 30px "Lilita One",sans-serif';ctx.fillText(G.intro>.6?Math.ceil(G.intro-.6)+' …':'Los!',W/2,Math.min(425,y+48));
 }
 function render(){
   const r=stage.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),cw=Math.round(r.width*dpr),ch=Math.round(r.height*dpr);
@@ -140,11 +140,11 @@ function hsList(){return hsDocs.slice(0,10).map(h=>`<li><span class="n">${esc(h.
 function menu(){
   state='menu';G=null;
   showOv(`<div class="card"><h2>Dirk und die Pumpen</h2>
-  <p>Die Kläranlagen im Aggertal spielen verrückt! Hilf Dirk im Blaumann durch zehn Kläranlagen. Jede ist ein anderes Spiel, bis er endlich in den Ruhestand darf.</p>
+  <p>Dirks letzte Woche vor dem Ruhestand, und ausgerechnet jetzt spielen die Kläranlagen verrückt! Hilf ihm von Notfall zu Notfall. Jede Kläranlage ist ein anderes Spiel, und am Ende wartet der Ruhestand.</p>
   <form id="f"><label for="nm">Dein Name für die Bestenliste</label><div class="row" style="margin-top:6px"><input id="nm" maxlength="16" autocomplete="nickname" placeholder="z. B. Papa" value="${esc(name)}"><button type="submit">Alle 10 Level spielen</button></div></form>
   <h3 style="margin:18px 0 6px;font:400 20px 'Lilita One',sans-serif;color:#ffcf1f">Einzelnes Level üben</h3>
   <p class="note" style="margin:0 0 8px">Ohne Bestenliste, zum Anschauen und Ausprobieren.</p>
-  <div class="lvgrid">${LEVELS.map((l,i)=>`<button type="button" class="ghost lvb" data-i="${i}"><b>${i+1}</b> ${esc(l.name.replace('Kläranlage ',''))}<small>${esc(l.sub.split(' · ').pop())}</small></button>`).join('')}</div></div>`);
+  <div class="lvgrid">${LEVELS.map((l,i)=>`<button type="button" class="ghost lvb" data-i="${i}"><b>${i+1}</b> ${esc(l.name.replace('Kläranlage ',''))}<small>${esc(l.short)}</small></button>`).join('')}</div></div>`);
   const getName=()=>{name=document.getElementById('nm').value.trim().slice(0,16)||'Anonym';ls.set('dirk-name',name);try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}};
   document.getElementById('f').onsubmit=e=>{e.preventDefault();getName();newGame()};
   ov.querySelectorAll('.lvb').forEach(b=>b.onclick=()=>{getName();practice(+b.dataset.i)});
